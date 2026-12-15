@@ -1,0 +1,248 @@
+Compiled from "ThreesideTextDiffViewerEx.java"
+public class com.intellij.diff.tools.simple.ThreesideTextDiffViewerEx$MyPrevNextDifferenceIterable extends com.intellij.diff.tools.util.PrevNextDifferenceIterableBase<com.intellij.diff.tools.simple.ThreesideDiffChangeBase> {
+  final com.intellij.diff.tools.simple.ThreesideTextDiffViewerEx this$0;
+
+  protected com.intellij.diff.tools.simple.ThreesideTextDiffViewerEx$MyPrevNextDifferenceIterable(com.intellij.diff.tools.simple.ThreesideTextDiffViewerEx);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #1                  // Field this$0:Lcom/intellij/diff/tools/simple/ThreesideTextDiffViewerEx;
+       5: aload_0
+       6: invokespecial #7                  // Method com/intellij/diff/tools/util/PrevNextDifferenceIterableBase."<init>":()V
+       9: return
+
+  protected java.util.List<? extends com.intellij.diff.tools.simple.ThreesideDiffChangeBase> getChanges();
+    Code:
+       0: aload_0
+       1: getfield      #1                  // Field this$0:Lcom/intellij/diff/tools/simple/ThreesideTextDiffViewerEx;
+       4: invokevirtual #13                 // Method com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx.getChanges:()Ljava/util/List;
+       7: astore_1
+       8: aload_0
+       9: getfield      #1                  // Field this$0:Lcom/intellij/diff/tools/simple/ThreesideTextDiffViewerEx;
+      12: invokevirtual #19                 // Method com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx.getCurrentSide:()Lcom/intellij/diff/util/ThreeSide;
+      15: astore_2
+      16: aload_2
+      17: getstatic     #23                 // Field com/intellij/diff/util/ThreeSide.BASE:Lcom/intellij/diff/util/ThreeSide;
+      20: if_acmpne     33
+      23: aload_1
+      24: dup
+      25: ifnonnull     32
+      28: iconst_0
+      29: invokestatic  #126                // Method $$$reportNull$$$0:(I)V
+      32: areturn
+      33: aload_1
+      34: aload_2
+      35: invokedynamic #29,  0             // InvokeDynamic #0:value:(Lcom/intellij/diff/util/ThreeSide;)Lcom/intellij/openapi/util/Condition;
+      40: invokestatic  #33                 // Method com/intellij/util/containers/ContainerUtil.filter:(Ljava/util/Collection;Lcom/intellij/openapi/util/Condition;)Ljava/util/List;
+      43: dup
+      44: ifnonnull     51
+      47: iconst_1
+      48: invokestatic  #126                // Method $$$reportNull$$$0:(I)V
+      51: areturn
+
+  protected com.intellij.openapi.editor.ex.EditorEx getEditor();
+    Code:
+       0: aload_0
+       1: getfield      #1                  // Field this$0:Lcom/intellij/diff/tools/simple/ThreesideTextDiffViewerEx;
+       4: invokevirtual #39                 // Method com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx.getCurrentEditor:()Lcom/intellij/openapi/editor/ex/EditorEx;
+       7: dup
+       8: ifnonnull     15
+      11: iconst_2
+      12: invokestatic  #126                // Method $$$reportNull$$$0:(I)V
+      15: areturn
+
+  protected int getStartLine(com.intellij.diff.tools.simple.ThreesideDiffChangeBase);
+    Code:
+       0: aload_1
+       1: ifnonnull     8
+       4: iconst_3
+       5: invokestatic  #126                // Method $$$reportNull$$$0:(I)V
+       8: aload_1
+       9: aload_0
+      10: getfield      #1                  // Field this$0:Lcom/intellij/diff/tools/simple/ThreesideTextDiffViewerEx;
+      13: invokevirtual #19                 // Method com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx.getCurrentSide:()Lcom/intellij/diff/util/ThreeSide;
+      16: invokevirtual #43                 // Method com/intellij/diff/tools/simple/ThreesideDiffChangeBase.getStartLine:(Lcom/intellij/diff/util/ThreeSide;)I
+      19: ireturn
+
+  protected int getEndLine(com.intellij.diff.tools.simple.ThreesideDiffChangeBase);
+    Code:
+       0: aload_1
+       1: ifnonnull     8
+       4: iconst_4
+       5: invokestatic  #126                // Method $$$reportNull$$$0:(I)V
+       8: aload_1
+       9: aload_0
+      10: getfield      #1                  // Field this$0:Lcom/intellij/diff/tools/simple/ThreesideTextDiffViewerEx;
+      13: invokevirtual #19                 // Method com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx.getCurrentSide:()Lcom/intellij/diff/util/ThreeSide;
+      16: invokevirtual #49                 // Method com/intellij/diff/tools/simple/ThreesideDiffChangeBase.getEndLine:(Lcom/intellij/diff/util/ThreeSide;)I
+      19: ireturn
+
+  protected void scrollToChange(com.intellij.diff.tools.simple.ThreesideDiffChangeBase);
+    Code:
+       0: aload_1
+       1: ifnonnull     8
+       4: iconst_5
+       5: invokestatic  #126                // Method $$$reportNull$$$0:(I)V
+       8: aload_0
+       9: getfield      #1                  // Field this$0:Lcom/intellij/diff/tools/simple/ThreesideTextDiffViewerEx;
+      12: aload_1
+      13: iconst_1
+      14: invokevirtual #52                 // Method com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx.doScrollToChange:(Lcom/intellij/diff/tools/simple/ThreesideDiffChangeBase;Z)V
+      17: return
+
+  protected void scrollToChange(java.lang.Object);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: checkcast     #44                 // class com/intellij/diff/tools/simple/ThreesideDiffChangeBase
+       5: invokevirtual #56                 // Method scrollToChange:(Lcom/intellij/diff/tools/simple/ThreesideDiffChangeBase;)V
+       8: return
+
+  protected int getEndLine(java.lang.Object);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: checkcast     #44                 // class com/intellij/diff/tools/simple/ThreesideDiffChangeBase
+       5: invokevirtual #60                 // Method getEndLine:(Lcom/intellij/diff/tools/simple/ThreesideDiffChangeBase;)I
+       8: ireturn
+
+  protected int getStartLine(java.lang.Object);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: checkcast     #44                 // class com/intellij/diff/tools/simple/ThreesideDiffChangeBase
+       5: invokevirtual #63                 // Method getStartLine:(Lcom/intellij/diff/tools/simple/ThreesideDiffChangeBase;)I
+       8: ireturn
+
+  private static boolean lambda$getChanges$0(com.intellij.diff.util.ThreeSide, com.intellij.diff.tools.simple.ThreesideDiffChangeBase);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokevirtual #65                 // Method com/intellij/diff/tools/simple/ThreesideDiffChangeBase.isChange:(Lcom/intellij/diff/util/ThreeSide;)Z
+       5: ireturn
+
+  private static void $$$reportNull$$$0(int);
+    Code:
+       0: iload_0
+       1: tableswitch   { // 0 to 5
+                     0: 40
+                     1: 40
+                     2: 40
+                     3: 45
+                     4: 45
+                     5: 45
+               default: 40
+          }
+      40: ldc           #130                // String @NotNull method %s.%s must not return null
+      42: goto          50
+      45: ldc           #132                // String Argument for @NotNull parameter \'%s\' of %s.%s must not be null
+      47: goto          50
+      50: iload_0
+      51: tableswitch   { // 0 to 5
+                     0: 88
+                     1: 88
+                     2: 88
+                     3: 92
+                     4: 92
+                     5: 92
+               default: 88
+          }
+      88: iconst_2
+      89: goto          96
+      92: iconst_3
+      93: goto          96
+      96: anewarray     #134                // class java/lang/Object
+      99: iload_0
+     100: tableswitch   { // 0 to 5
+                     0: 140
+                     1: 140
+                     2: 140
+                     3: 148
+                     4: 148
+                     5: 148
+               default: 140
+          }
+     140: dup
+     141: iconst_0
+     142: ldc           #135                // String com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyPrevNextDifferenceIterable
+     144: aastore
+     145: goto          156
+     148: dup
+     149: iconst_0
+     150: ldc           #136                // String change
+     152: aastore
+     153: goto          156
+     156: iload_0
+     157: tableswitch   { // 0 to 5
+                     0: 196
+                     1: 196
+                     2: 204
+                     3: 212
+                     4: 212
+                     5: 212
+               default: 196
+          }
+     196: dup
+     197: iconst_1
+     198: ldc           #137                // String getChanges
+     200: aastore
+     201: goto          220
+     204: dup
+     205: iconst_1
+     206: ldc           #138                // String getEditor
+     208: aastore
+     209: goto          220
+     212: dup
+     213: iconst_1
+     214: ldc           #135                // String com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyPrevNextDifferenceIterable
+     216: aastore
+     217: goto          220
+     220: iload_0
+     221: tableswitch   { // 0 to 5
+                     0: 260
+                     1: 260
+                     2: 260
+                     3: 263
+                     4: 271
+                     5: 279
+               default: 260
+          }
+     260: goto          287
+     263: dup
+     264: iconst_2
+     265: ldc           #139                // String getStartLine
+     267: aastore
+     268: goto          287
+     271: dup
+     272: iconst_2
+     273: ldc           #140                // String getEndLine
+     275: aastore
+     276: goto          287
+     279: dup
+     280: iconst_2
+     281: ldc           #141                // String scrollToChange
+     283: aastore
+     284: goto          287
+     287: invokestatic  #147                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     290: iload_0
+     291: tableswitch   { // 0 to 5
+                     0: 328
+                     1: 328
+                     2: 328
+                     3: 339
+                     4: 339
+                     5: 339
+               default: 328
+          }
+     328: new           #149                // class java/lang/IllegalStateException
+     331: dup_x1
+     332: swap
+     333: invokespecial #152                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+     336: goto          350
+     339: new           #154                // class java/lang/IllegalArgumentException
+     342: dup_x1
+     343: swap
+     344: invokespecial #155                // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+     347: goto          350
+     350: athrow
+}

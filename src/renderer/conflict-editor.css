@@ -1,0 +1,155 @@
+.conflict-dialog.conflict-editor {
+  --chunk-left: #302425;
+  --chunk-right: #193029;
+  --mark-left: #6b3d3b;
+  --mark-right: #256448;
+  gap: 10px;
+}
+.conflict-dialog.text-conflict {
+  width: min(100%, 1680px);
+  height: calc(100dvh - 58px);
+  max-height: calc(100dvh - 58px);
+  padding: 14px 18px;
+}
+.conflict-backdrop.expanded {
+  inset: 33px 0 0;
+  padding: 0;
+}
+.conflict-backdrop.expanded .conflict-dialog {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  border-radius: 0;
+}
+:root[data-theme=light] .conflict-editor {
+  --chunk-left: #fff0ed;
+  --chunk-right: #e7f6ee;
+  --mark-left: #ffc4b7;
+  --mark-right: #a7dfba;
+}
+.conflict-editor .modal-header { margin-bottom: 0; }
+.conflict-editor .modal-header h2 { overflow-wrap: anywhere; }
+.conflict-window-actions { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; }
+.conflict-navigation, .conflict-nav-actions, .merge-column header, .conflict-whole-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.conflict-navigation {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--text);
+}
+.conflict-navigation > span, .conflict-editor-note { color: var(--muted); font-size: var(--font-sm); }
+.conflict-nav-actions { margin-left: auto; }
+.merge-three-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  flex: 1 1 auto;
+  gap: 8px;
+  min-height: 200px;
+}
+.merge-column {
+  --merge-line: var(--chunk-left);
+  --merge-inline: var(--mark-left);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+}
+.merge-column.theirs { --merge-line: var(--chunk-right); --merge-inline: var(--mark-right); }
+.merge-column.result {
+  --merge-line: #222e45;
+  --merge-inline: #344c76;
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+}
+:root[data-theme=light] .merge-column.result { --merge-line: #eaf0fc; --merge-inline: #bfd4fa; }
+.merge-column header {
+  justify-content: space-between;
+  height: 49px;
+  padding: 4px 10px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  flex-wrap: nowrap;
+}
+.merge-column header h3 {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+  font-size: var(--font-sm);
+}
+.merge-column header button { flex-shrink: 0; }
+.merge-document { min-width: 0; min-height: 0; }
+.merge-document .cm-editor { height: 100%; color: var(--text); }
+.merge-document .cm-scroller {
+  overflow: scroll;
+  scrollbar-gutter: stable;
+  font: 13px/22px 'Cascadia Code', Consolas, monospace;
+}
+.merge-document .cm-scroller::-webkit-scrollbar-corner { background: var(--bg); }
+.merge-document .cm-content, .merge-document .cm-gutter { line-height: 22px; }
+.merge-document .cm-content { padding: 4px 0; caret-color: var(--text); }
+.merge-document .cm-line { padding: 0 8px; }
+.merge-document .cm-cursor { border-left-color: var(--text); }
+.merge-document .cm-gutters {
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  color: var(--muted);
+}
+.merge-document .cm-lineNumbers .cm-gutterElement { padding: 0 8px 0 4px; }
+.merge-document .cm-selectionBackground { background: color-mix(in srgb, var(--accent) 36%, transparent) !important; }
+.merge-alignment-gap {
+  background: repeating-linear-gradient(135deg, transparent 0 7px, color-mix(in srgb, var(--line) 40%, transparent) 7px 8px);
+}
+.merge-highlight { background: var(--merge-line); }
+.merge-highlight.current { box-shadow: inset 2px 0 color-mix(in srgb, var(--accent) 65%, var(--line)); }
+.merge-inline-change { background: var(--merge-inline); border-radius: 2px; }
+.merge-pending-label { color: var(--muted); padding: 0 4px; user-select: none; }
+.merge-document .merge-apply-gutter { min-width: 27px; }
+.merge-apply-gutter .cm-gutterElement { display: flex; align-items: center; justify-content: center; }
+.merge-apply-arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 21px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--panel);
+  color: var(--accent);
+  font: 700 17px/1 sans-serif;
+}
+.merge-apply-arrow:not(:disabled):hover { background: var(--accent); color: var(--bg); }
+.merge-apply-arrow:disabled { opacity: .45; }
+.merge-applied-side { text-align: center; width: 24px; color: var(--accent); }
+.conflict-versions, .conflict-chunk-base { color: var(--muted); font-size: var(--font-sm); }
+.conflict-editor summary { cursor: pointer; }
+.conflict-versions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.conflict-editor pre {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/22px 'Cascadia Code', Consolas, monospace;
+  tab-size: 4;
+  padding: 8px 12px;
+}
+.conflict-editor pre { margin: 6px 0 0; max-height: 180px; overflow: auto; }
+.conflict-editor .modal-actions { flex-shrink: 0; margin-top: 0; padding-top: 10px; }

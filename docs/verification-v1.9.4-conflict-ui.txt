@@ -1,0 +1,12 @@
+{
+  "version": "1.9.4",
+  "status": "passed",
+  "mode": "packaged",
+  "checks": [
+    "Two diff3 blocks with 11-character markers: highlights within lines, navigation, mixed side choices and undo; no disk writes until save; unchanged and auto-merged lines retained",
+    "Local dev merge automatically saves three dirty configuration files and untracked WIP; merge commit excludes private WIP",
+    "Branch conflict -> merge commit -> separate WIP conflict -> edit and finish; staged split explicitly checked and adjusted after restore conflict; source tip, untracked file and backups preserved; no renderer errors"
+  ],
+  "fullRegressionRun": false,
+  "fixtureRemoved": true
+}

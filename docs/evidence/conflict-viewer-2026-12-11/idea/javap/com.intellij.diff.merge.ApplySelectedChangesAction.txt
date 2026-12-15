@@ -1,0 +1,105 @@
+Compiled from "MergeThreesideViewerActions.kt"
+public final class com.intellij.diff.merge.ApplySelectedChangesAction extends com.intellij.diff.merge.ApplySelectedChangesActionBase {
+  private final com.intellij.diff.util.Side side;
+
+  public com.intellij.diff.merge.ApplySelectedChangesAction(com.intellij.diff.merge.MergeThreesideViewer, com.intellij.diff.util.Side);
+    Code:
+       0: aload_1
+       1: ldc           #9                  // String viewer
+       3: invokestatic  #15                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_2
+       7: ldc           #17                 // String side
+       9: invokestatic  #15                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      12: aload_0
+      13: aload_1
+      14: invokespecial #20                 // Method com/intellij/diff/merge/ApplySelectedChangesActionBase."<init>":(Lcom/intellij/diff/merge/MergeThreesideViewer;)V
+      17: aload_0
+      18: aload_2
+      19: putfield      #23                 // Field side:Lcom/intellij/diff/util/Side;
+      22: nop
+      23: aload_0
+      24: checkcast     #25                 // class com/intellij/openapi/actionSystem/AnAction
+      27: aload_0
+      28: getfield      #23                 // Field side:Lcom/intellij/diff/util/Side;
+      31: ldc           #27                 // String Diff.ApplyLeftSide
+      33: ldc           #29                 // String Diff.ApplyRightSide
+      35: invokevirtual #35                 // Method com/intellij/diff/util/Side.select:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      38: checkcast     #37                 // class java/lang/String
+      41: invokestatic  #43                 // Method com/intellij/openapi/actionSystem/ex/ActionUtil.copyFrom:(Lcom/intellij/openapi/actionSystem/AnAction;Ljava/lang/String;)Lcom/intellij/openapi/actionSystem/AnAction;
+      44: pop
+      45: nop
+      46: return
+
+  protected void apply(com.intellij.diff.util.ThreeSide, java.util.List<com.intellij.diff.merge.TextMergeChange>);
+    Code:
+       0: aload_1
+       1: ldc           #17                 // String side
+       3: invokestatic  #15                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_2
+       7: ldc           #51                 // String changes
+       9: invokestatic  #15                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      12: aload_0
+      13: invokevirtual #55                 // Method getViewer:()Lcom/intellij/diff/merge/MergeThreesideViewer;
+      16: aload_2
+      17: aload_0
+      18: getfield      #23                 // Field side:Lcom/intellij/diff/util/Side;
+      21: iconst_0
+      22: invokestatic  #61                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      25: invokevirtual #67                 // Method com/intellij/diff/merge/MergeThreesideViewer.replaceChanges:(Ljava/util/List;Lcom/intellij/diff/util/Side;Ljava/lang/Boolean;)V
+      28: return
+
+  protected java.lang.String getText(com.intellij.diff.util.ThreeSide);
+    Code:
+       0: aload_1
+       1: ldc           #17                 // String side
+       3: invokestatic  #15                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_1
+       7: getstatic     #77                 // Field com/intellij/diff/util/ThreeSide.BASE:Lcom/intellij/diff/util/ThreeSide;
+      10: if_acmpeq     25
+      13: ldc           #79                 // String action.presentation.diff.accept.text
+      15: iconst_0
+      16: anewarray     #81                 // class java/lang/Object
+      19: invokestatic  #87                 // Method com/intellij/openapi/diff/DiffBundle.message:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      22: goto          32
+      25: aload_0
+      26: invokevirtual #91                 // Method getTemplatePresentation:()Lcom/intellij/openapi/actionSystem/Presentation;
+      29: invokevirtual #96                 // Method com/intellij/openapi/actionSystem/Presentation.getText:()Ljava/lang/String;
+      32: areturn
+
+  protected boolean isVisible(com.intellij.diff.util.ThreeSide);
+    Code:
+       0: aload_1
+       1: ldc           #17                 // String side
+       3: invokestatic  #15                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_1
+       7: getstatic     #77                 // Field com/intellij/diff/util/ThreeSide.BASE:Lcom/intellij/diff/util/ThreeSide;
+      10: if_acmpne     15
+      13: iconst_1
+      14: ireturn
+      15: aload_1
+      16: aload_0
+      17: getfield      #23                 // Field side:Lcom/intellij/diff/util/Side;
+      20: getstatic     #101                // Field com/intellij/diff/util/ThreeSide.LEFT:Lcom/intellij/diff/util/ThreeSide;
+      23: getstatic     #104                // Field com/intellij/diff/util/ThreeSide.RIGHT:Lcom/intellij/diff/util/ThreeSide;
+      26: invokevirtual #35                 // Method com/intellij/diff/util/Side.select:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      29: if_acmpne     36
+      32: iconst_1
+      33: goto          37
+      36: iconst_0
+      37: ireturn
+
+  protected boolean isEnabled(com.intellij.diff.merge.TextMergeChange);
+    Code:
+       0: aload_1
+       1: ldc           #108                // String change
+       3: invokestatic  #15                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_1
+       7: aload_0
+       8: getfield      #23                 // Field side:Lcom/intellij/diff/util/Side;
+      11: invokevirtual #114                // Method com/intellij/diff/merge/TextMergeChange.isResolved:(Lcom/intellij/diff/util/Side;)Z
+      14: ifne          21
+      17: iconst_1
+      18: goto          22
+      21: iconst_0
+      22: ireturn
+}

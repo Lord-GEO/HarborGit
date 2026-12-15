@@ -3,6 +3,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { createReadStream } from 'node:fs';
 import * as fs from 'node:fs/promises';
 import path from 'node:path';
+import { hasConflictMarkers } from '../shared/conflict-blocks';
 import type { Activity, Branch, Commit, CommitFile, Conflict, Diff, Failure, FileChange, GitTag, Remote, Repository, RepositoryOperation, RebaseSavedChanges, Requests, Responses, MergeWorkspace, MergeIntoResult, StagedSnapshot, AiSuggestion } from '../shared/types';
 
 export class GitError extends Error {
@@ -1256,7 +1257,13 @@ export class GitService {
     let working = '';
     try { const r = await this.readSmall(await this.safeFile(p)); working = r.buffer.toString('utf8'); binary ||= r.buffer.includes(0); truncated ||= r.truncated; }
     catch (e) { if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e; }
-    return { path: p, base: contents[0], ours: contents[1], theirs: contents[2], worktree: working, binary, truncated };
+    const attr = await this.git(['check-attr', '-z', 'conflict-marker-size', '--', p]);
+    const value = attr.stdout.split('\0')[2];
+    const markerSize = Number(value);
+    return {
+      path: p, base: contents[0], ours: contents[1], theirs: contents[2], worktree: working, binary, truncated,
+      markerSize: Number.isSafeInteger(markerSize) && markerSize > 0 ? markerSize : undefined,
+    };
   }
   private async resolve(p: string, choice: string, content?: string) {
     filePath(p);
@@ -1266,7 +1273,7 @@ export class GitService {
       const conflict = await this.conflict(p);
       if (conflict.binary || conflict.truncated) throw new GitError({ message: '二进制或过大的文件请在外部工具解决后暂存' });
       if (typeof content !== 'string' || content.includes('\0') || Buffer.byteLength(content) > MAX_TEXT) throw new GitError({ message: '解决内容无效或超过 2 MiB' });
-      if (/^(<<<<<<< |=======$|>>>>>>> )/m.test(content)) throw new GitError({ message: '请先清除所有冲突标记' });
+      if (hasConflictMarkers(content, conflict.markerSize)) throw new GitError({ message: '请先清除所有冲突标记' });
       await fs.writeFile(await this.safeFile(p, true), content, 'utf8');
       await this.git(['add', '--', p]);
     } else if (choice === 'ours' || choice === 'theirs') {

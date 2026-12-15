@@ -1,0 +1,14 @@
+✔ three-way rows stay aligned around insertions and unequal conflict sides (6.2267ms)
+✔ manual insertions and deletions move gaps without shifting matching context (1.021ms)
+✔ conflict chunks preserve surrounding edits and CRLF when applying different sides (2.2872ms)
+✔ custom-size diff3 supports empty sides and an end marker without newline (0.3655ms)
+✔ marker-free pending blocks follow edits and each arrow changes only its own block (7.8729ms)
+✔ manual edits keep a block pending until confirmed and undo restores its range (0.8331ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 491.7979

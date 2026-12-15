@@ -1,0 +1,92 @@
+Compiled from "TextMergeViewer.kt"
+public final class com.intellij.diff.merge.TextMergeViewer$Companion {
+  private com.intellij.diff.merge.TextMergeViewer$Companion();
+    Code:
+       0: aload_0
+       1: invokespecial #8                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  private final java.util.List<com.intellij.diff.contents.DiffContent> getDiffContents(com.intellij.diff.merge.TextMergeRequest);
+    Code:
+       0: aload_1
+       1: invokevirtual #19                 // Method com/intellij/diff/merge/TextMergeRequest.getContents:()Ljava/util/List;
+       4: dup
+       5: ldc           #21                 // String getContents(...)
+       7: invokestatic  #27                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      10: astore_2
+      11: getstatic     #33                 // Field com/intellij/diff/util/ThreeSide.LEFT:Lcom/intellij/diff/util/ThreeSide;
+      14: aload_2
+      15: invokevirtual #37                 // Method com/intellij/diff/util/ThreeSide.select:(Ljava/util/List;)Ljava/lang/Object;
+      18: checkcast     #39                 // class com/intellij/diff/contents/DocumentContent
+      21: astore_3
+      22: getstatic     #42                 // Field com/intellij/diff/util/ThreeSide.RIGHT:Lcom/intellij/diff/util/ThreeSide;
+      25: aload_2
+      26: invokevirtual #37                 // Method com/intellij/diff/util/ThreeSide.select:(Ljava/util/List;)Ljava/lang/Object;
+      29: checkcast     #39                 // class com/intellij/diff/contents/DocumentContent
+      32: astore        4
+      34: aload_1
+      35: invokevirtual #46                 // Method com/intellij/diff/merge/TextMergeRequest.getOutputContent:()Lcom/intellij/diff/contents/DocumentContent;
+      38: dup
+      39: ldc           #48                 // String getOutputContent(...)
+      41: invokestatic  #27                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      44: astore        5
+      46: iconst_3
+      47: anewarray     #50                 // class com/intellij/diff/contents/DiffContent
+      50: astore        6
+      52: aload         6
+      54: iconst_0
+      55: aload_3
+      56: aastore
+      57: aload         6
+      59: iconst_1
+      60: aload         5
+      62: aastore
+      63: aload         6
+      65: iconst_2
+      66: aload         4
+      68: aastore
+      69: aload         6
+      71: invokestatic  #56                 // Method kotlin/collections/CollectionsKt.listOf:([Ljava/lang/Object;)Ljava/util/List;
+      74: areturn
+
+  private final java.util.List<java.lang.String> getDiffContentTitles(com.intellij.diff.merge.TextMergeRequest);
+    Code:
+       0: aload_1
+       1: invokevirtual #69                 // Method com/intellij/diff/merge/TextMergeRequest.getContentTitles:()Ljava/util/List;
+       4: invokestatic  #75                 // Method com/intellij/diff/merge/MergeUtil.notNullizeContentTitles:(Ljava/util/List;)Ljava/util/List;
+       7: dup
+       8: ldc           #77                 // String notNullizeContentTitles(...)
+      10: invokestatic  #27                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      13: astore_2
+      14: aload_2
+      15: getstatic     #80                 // Field com/intellij/diff/util/ThreeSide.BASE:Lcom/intellij/diff/util/ThreeSide;
+      18: invokevirtual #84                 // Method com/intellij/diff/util/ThreeSide.getIndex:()I
+      21: ldc           #86                 // String merge.version.title.merged.result
+      23: iconst_0
+      24: anewarray     #4                  // class java/lang/Object
+      27: invokestatic  #92                 // Method com/intellij/openapi/diff/DiffBundle.message:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      30: invokeinterface #98,  3           // InterfaceMethod java/util/List.set:(ILjava/lang/Object;)Ljava/lang/Object;
+      35: pop
+      36: aload_2
+      37: areturn
+
+  public static final java.util.List access$getDiffContents(com.intellij.diff.merge.TextMergeViewer$Companion, com.intellij.diff.merge.TextMergeRequest);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #103                // Method getDiffContents:(Lcom/intellij/diff/merge/TextMergeRequest;)Ljava/util/List;
+       5: areturn
+
+  public static final java.util.List access$getDiffContentTitles(com.intellij.diff.merge.TextMergeViewer$Companion, com.intellij.diff.merge.TextMergeRequest);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #107                // Method getDiffContentTitles:(Lcom/intellij/diff/merge/TextMergeRequest;)Ljava/util/List;
+       5: areturn
+
+  public com.intellij.diff.merge.TextMergeViewer$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+    Code:
+       0: aload_0
+       1: invokespecial #109                // Method "<init>":()V
+       4: return
+}

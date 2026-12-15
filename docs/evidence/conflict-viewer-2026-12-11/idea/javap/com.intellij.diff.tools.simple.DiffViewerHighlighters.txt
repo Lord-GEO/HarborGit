@@ -1,0 +1,465 @@
+Compiled from "DiffViewerHighlighters.kt"
+public abstract class com.intellij.diff.tools.simple.DiffViewerHighlighters {
+  public static final com.intellij.diff.tools.simple.DiffViewerHighlighters$Companion Companion;
+
+  private final com.intellij.diff.tools.simple.ThreesideDiffChangeBase change;
+
+  private com.intellij.diff.tools.util.text.MergeInnerDifferences innerFragments;
+
+  private final kotlin.jvm.functions.Function1<com.intellij.diff.util.ThreeSide, com.intellij.openapi.editor.ex.EditorEx> editorProvider;
+
+  private final java.util.List<com.intellij.openapi.editor.markup.RangeHighlighter> _highlighters;
+
+  private final java.util.List<com.intellij.openapi.editor.markup.RangeHighlighter> _innerHighlighters;
+
+  private final java.util.List<com.intellij.diff.util.DiffGutterOperation> _operations;
+
+  public com.intellij.diff.tools.simple.DiffViewerHighlighters(com.intellij.diff.tools.simple.ThreesideDiffChangeBase, com.intellij.diff.tools.util.text.MergeInnerDifferences, kotlin.jvm.functions.Function1<? super com.intellij.diff.util.ThreeSide, ? extends com.intellij.openapi.editor.ex.EditorEx>);
+    Code:
+       0: aload_1
+       1: ldc           #11                 // String change
+       3: invokestatic  #17                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_3
+       7: ldc           #19                 // String editorProvider
+       9: invokestatic  #17                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      12: aload_0
+      13: invokespecial #22                 // Method java/lang/Object."<init>":()V
+      16: aload_0
+      17: aload_1
+      18: putfield      #25                 // Field change:Lcom/intellij/diff/tools/simple/ThreesideDiffChangeBase;
+      21: aload_0
+      22: aload_2
+      23: putfield      #29                 // Field innerFragments:Lcom/intellij/diff/tools/util/text/MergeInnerDifferences;
+      26: aload_0
+      27: aload_3
+      28: putfield      #32                 // Field editorProvider:Lkotlin/jvm/functions/Function1;
+      31: aload_0
+      32: new           #34                 // class java/util/ArrayList
+      35: dup
+      36: invokespecial #35                 // Method java/util/ArrayList."<init>":()V
+      39: checkcast     #37                 // class java/util/List
+      42: putfield      #41                 // Field _highlighters:Ljava/util/List;
+      45: aload_0
+      46: new           #34                 // class java/util/ArrayList
+      49: dup
+      50: invokespecial #35                 // Method java/util/ArrayList."<init>":()V
+      53: checkcast     #37                 // class java/util/List
+      56: putfield      #44                 // Field _innerHighlighters:Ljava/util/List;
+      59: aload_0
+      60: new           #34                 // class java/util/ArrayList
+      63: dup
+      64: invokespecial #35                 // Method java/util/ArrayList."<init>":()V
+      67: checkcast     #37                 // class java/util/List
+      70: putfield      #47                 // Field _operations:Ljava/util/List;
+      73: return
+
+  protected com.intellij.diff.tools.simple.ThreesideDiffChangeBase getChange();
+    Code:
+       0: aload_0
+       1: getfield      #25                 // Field change:Lcom/intellij/diff/tools/simple/ThreesideDiffChangeBase;
+       4: areturn
+
+  protected com.intellij.diff.tools.util.text.MergeInnerDifferences getInnerFragments();
+    Code:
+       0: aload_0
+       1: getfield      #29                 // Field innerFragments:Lcom/intellij/diff/tools/util/text/MergeInnerDifferences;
+       4: areturn
+
+  protected void setInnerFragments(com.intellij.diff.tools.util.text.MergeInnerDifferences);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #29                 // Field innerFragments:Lcom/intellij/diff/tools/util/text/MergeInnerDifferences;
+       5: return
+
+  protected final kotlin.jvm.functions.Function1<com.intellij.diff.util.ThreeSide, com.intellij.openapi.editor.ex.EditorEx> getEditorProvider();
+    Code:
+       0: aload_0
+       1: getfield      #32                 // Field editorProvider:Lkotlin/jvm/functions/Function1;
+       4: areturn
+
+  protected final void addOperation(com.intellij.diff.util.DiffGutterOperation);
+    Code:
+       0: aload_1
+       1: dup
+       2: ifnull        22
+       5: astore_2
+       6: iconst_0
+       7: istore_3
+       8: aload_0
+       9: getfield      #47                 // Field _operations:Ljava/util/List;
+      12: aload_2
+      13: invokeinterface #66,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      18: pop
+      19: goto          24
+      22: pop
+      23: nop
+      24: return
+
+  protected final void installHighlighters();
+    Code:
+       0: aload_0
+       1: getfield      #41                 // Field _highlighters:Ljava/util/List;
+       4: invokeinterface #78,  1           // InterfaceMethod java/util/List.isEmpty:()Z
+       9: istore_1
+      10: getstatic     #84                 // Field kotlin/_Assertions.ENABLED:Z
+      13: ifeq          32
+      16: iload_1
+      17: ifne          32
+      20: ldc           #86                 // String Assertion failed
+      22: astore_2
+      23: new           #88                 // class java/lang/AssertionError
+      26: dup
+      27: aload_2
+      28: invokespecial #91                 // Method java/lang/AssertionError."<init>":(Ljava/lang/Object;)V
+      31: athrow
+      32: aload_0
+      33: getstatic     #97                 // Field com/intellij/diff/util/ThreeSide.BASE:Lcom/intellij/diff/util/ThreeSide;
+      36: invokespecial #101                // Method createHighlighter:(Lcom/intellij/diff/util/ThreeSide;)V
+      39: aload_0
+      40: invokevirtual #103                // Method getChange:()Lcom/intellij/diff/tools/simple/ThreesideDiffChangeBase;
+      43: getstatic     #109                // Field com/intellij/diff/util/Side.LEFT:Lcom/intellij/diff/util/Side;
+      46: invokevirtual #115                // Method com/intellij/diff/tools/simple/ThreesideDiffChangeBase.isChange:(Lcom/intellij/diff/util/Side;)Z
+      49: ifeq          59
+      52: aload_0
+      53: getstatic     #117                // Field com/intellij/diff/util/ThreeSide.LEFT:Lcom/intellij/diff/util/ThreeSide;
+      56: invokespecial #101                // Method createHighlighter:(Lcom/intellij/diff/util/ThreeSide;)V
+      59: aload_0
+      60: invokevirtual #103                // Method getChange:()Lcom/intellij/diff/tools/simple/ThreesideDiffChangeBase;
+      63: getstatic     #120                // Field com/intellij/diff/util/Side.RIGHT:Lcom/intellij/diff/util/Side;
+      66: invokevirtual #115                // Method com/intellij/diff/tools/simple/ThreesideDiffChangeBase.isChange:(Lcom/intellij/diff/util/Side;)Z
+      69: ifeq          79
+      72: aload_0
+      73: getstatic     #122                // Field com/intellij/diff/util/ThreeSide.RIGHT:Lcom/intellij/diff/util/ThreeSide;
+      76: invokespecial #101                // Method createHighlighter:(Lcom/intellij/diff/util/ThreeSide;)V
+      79: return
+
+  protected final void installInnerHighlighters();
+    Code:
+       0: aload_0
+       1: getfield      #44                 // Field _innerHighlighters:Ljava/util/List;
+       4: invokeinterface #78,  1           // InterfaceMethod java/util/List.isEmpty:()Z
+       9: istore_1
+      10: getstatic     #84                 // Field kotlin/_Assertions.ENABLED:Z
+      13: ifeq          32
+      16: iload_1
+      17: ifne          32
+      20: ldc           #86                 // String Assertion failed
+      22: astore_2
+      23: new           #88                 // class java/lang/AssertionError
+      26: dup
+      27: aload_2
+      28: invokespecial #91                 // Method java/lang/AssertionError."<init>":(Ljava/lang/Object;)V
+      31: athrow
+      32: aload_0
+      33: getstatic     #97                 // Field com/intellij/diff/util/ThreeSide.BASE:Lcom/intellij/diff/util/ThreeSide;
+      36: invokespecial #126                // Method createInnerHighlighter:(Lcom/intellij/diff/util/ThreeSide;)V
+      39: aload_0
+      40: invokevirtual #103                // Method getChange:()Lcom/intellij/diff/tools/simple/ThreesideDiffChangeBase;
+      43: getstatic     #109                // Field com/intellij/diff/util/Side.LEFT:Lcom/intellij/diff/util/Side;
+      46: invokevirtual #115                // Method com/intellij/diff/tools/simple/ThreesideDiffChangeBase.isChange:(Lcom/intellij/diff/util/Side;)Z
+      49: ifeq          59
+      52: aload_0
+      53: getstatic     #117                // Field com/intellij/diff/util/ThreeSide.LEFT:Lcom/intellij/diff/util/ThreeSide;
+      56: invokespecial #126                // Method createInnerHighlighter:(Lcom/intellij/diff/util/ThreeSide;)V
+      59: aload_0
+      60: invokevirtual #103                // Method getChange:()Lcom/intellij/diff/tools/simple/ThreesideDiffChangeBase;
+      63: getstatic     #120                // Field com/intellij/diff/util/Side.RIGHT:Lcom/intellij/diff/util/Side;
+      66: invokevirtual #115                // Method com/intellij/diff/tools/simple/ThreesideDiffChangeBase.isChange:(Lcom/intellij/diff/util/Side;)Z
+      69: ifeq          79
+      72: aload_0
+      73: getstatic     #122                // Field com/intellij/diff/util/ThreeSide.RIGHT:Lcom/intellij/diff/util/ThreeSide;
+      76: invokespecial #126                // Method createInnerHighlighter:(Lcom/intellij/diff/util/ThreeSide;)V
+      79: return
+
+  public abstract void installOperations();
+
+  public final void destroy();
+    Code:
+       0: aload_0
+       1: invokevirtual #131                // Method destroyHighlighters:()V
+       4: aload_0
+       5: invokevirtual #134                // Method destroyInnerHighlighters:()V
+       8: aload_0
+       9: invokevirtual #137                // Method destroyOperations:()V
+      12: return
+
+  protected final void destroyHighlighters();
+    Code:
+       0: getstatic     #141                // Field Companion:Lcom/intellij/diff/tools/simple/DiffViewerHighlighters$Companion;
+       3: aload_0
+       4: getfield      #41                 // Field _highlighters:Ljava/util/List;
+       7: checkcast     #143                // class java/util/Collection
+      10: getstatic     #149                // Field com/intellij/diff/tools/simple/DiffViewerHighlighters$destroyHighlighters$1.INSTANCE:Lcom/intellij/diff/tools/simple/DiffViewerHighlighters$destroyHighlighters$1;
+      13: checkcast     #151                // class kotlin/jvm/functions/Function1
+      16: invokestatic  #157                // Method com/intellij/diff/tools/simple/DiffViewerHighlighters$Companion.access$disposeAndClear:(Lcom/intellij/diff/tools/simple/DiffViewerHighlighters$Companion;Ljava/util/Collection;Lkotlin/jvm/functions/Function1;)V
+      19: return
+
+  public final void destroyInnerHighlighters();
+    Code:
+       0: getstatic     #141                // Field Companion:Lcom/intellij/diff/tools/simple/DiffViewerHighlighters$Companion;
+       3: aload_0
+       4: getfield      #44                 // Field _innerHighlighters:Ljava/util/List;
+       7: checkcast     #143                // class java/util/Collection
+      10: getstatic     #162                // Field com/intellij/diff/tools/simple/DiffViewerHighlighters$destroyInnerHighlighters$1.INSTANCE:Lcom/intellij/diff/tools/simple/DiffViewerHighlighters$destroyInnerHighlighters$1;
+      13: checkcast     #151                // class kotlin/jvm/functions/Function1
+      16: invokestatic  #157                // Method com/intellij/diff/tools/simple/DiffViewerHighlighters$Companion.access$disposeAndClear:(Lcom/intellij/diff/tools/simple/DiffViewerHighlighters$Companion;Ljava/util/Collection;Lkotlin/jvm/functions/Function1;)V
+      19: return
+
+  public final void destroyInnerHighlighters(com.intellij.openapi.editor.ex.DocumentEx);
+    Code:
+       0: aload_1
+       1: ldc           #165                // String document
+       3: invokestatic  #17                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: getfield      #44                 // Field _innerHighlighters:Ljava/util/List;
+      10: aload_1
+      11: invokedynamic #185,  0            // InvokeDynamic #0:invoke:(Lcom/intellij/openapi/editor/ex/DocumentEx;)Lkotlin/jvm/functions/Function1;
+      16: invokestatic  #191                // Method kotlin/collections/CollectionsKt.removeAll:(Ljava/util/List;Lkotlin/jvm/functions/Function1;)Z
+      19: pop
+      20: return
+
+  protected final void destroyOperations();
+    Code:
+       0: getstatic     #141                // Field Companion:Lcom/intellij/diff/tools/simple/DiffViewerHighlighters$Companion;
+       3: aload_0
+       4: getfield      #47                 // Field _operations:Ljava/util/List;
+       7: checkcast     #143                // class java/util/Collection
+      10: getstatic     #197                // Field com/intellij/diff/tools/simple/DiffViewerHighlighters$destroyOperations$1.INSTANCE:Lcom/intellij/diff/tools/simple/DiffViewerHighlighters$destroyOperations$1;
+      13: checkcast     #151                // class kotlin/jvm/functions/Function1
+      16: invokestatic  #157                // Method com/intellij/diff/tools/simple/DiffViewerHighlighters$Companion.access$disposeAndClear:(Lcom/intellij/diff/tools/simple/DiffViewerHighlighters$Companion;Ljava/util/Collection;Lkotlin/jvm/functions/Function1;)V
+      19: return
+
+  public void reinstallAll();
+    Code:
+       0: aload_0
+       1: invokevirtual #131                // Method destroyHighlighters:()V
+       4: aload_0
+       5: invokevirtual #200                // Method installHighlighters:()V
+       8: aload_0
+       9: invokevirtual #134                // Method destroyInnerHighlighters:()V
+      12: aload_0
+      13: invokevirtual #202                // Method installInnerHighlighters:()V
+      16: aload_0
+      17: invokevirtual #137                // Method destroyOperations:()V
+      20: aload_0
+      21: invokevirtual #204                // Method installOperations:()V
+      24: return
+
+  private final void createInnerHighlighter(com.intellij.diff.util.ThreeSide);
+    Code:
+       0: aload_0
+       1: invokevirtual #103                // Method getChange:()Lcom/intellij/diff/tools/simple/ThreesideDiffChangeBase;
+       4: aload_1
+       5: invokevirtual #208                // Method com/intellij/diff/tools/simple/ThreesideDiffChangeBase.isResolved:(Lcom/intellij/diff/util/ThreeSide;)Z
+       8: ifeq          12
+      11: return
+      12: aload_0
+      13: invokevirtual #210                // Method getInnerFragments:()Lcom/intellij/diff/tools/util/text/MergeInnerDifferences;
+      16: dup
+      17: ifnonnull     22
+      20: pop
+      21: return
+      22: astore_2
+      23: aload_2
+      24: aload_1
+      25: invokevirtual #216                // Method com/intellij/diff/tools/util/text/MergeInnerDifferences.get:(Lcom/intellij/diff/util/ThreeSide;)Ljava/util/List;
+      28: dup
+      29: ifnonnull     34
+      32: pop
+      33: return
+      34: astore_3
+      35: aload_0
+      36: getfield      #32                 // Field editorProvider:Lkotlin/jvm/functions/Function1;
+      39: aload_1
+      40: invokeinterface #218,  2          // InterfaceMethod kotlin/jvm/functions/Function1.invoke:(Ljava/lang/Object;)Ljava/lang/Object;
+      45: checkcast     #220                // class com/intellij/openapi/editor/ex/EditorEx
+      48: astore        4
+      50: aload         4
+      52: invokeinterface #224,  1          // InterfaceMethod com/intellij/openapi/editor/ex/EditorEx.getDocument:()Lcom/intellij/openapi/editor/ex/DocumentEx;
+      57: checkcast     #226                // class com/intellij/openapi/editor/Document
+      60: aload_0
+      61: invokevirtual #103                // Method getChange:()Lcom/intellij/diff/tools/simple/ThreesideDiffChangeBase;
+      64: aload_1
+      65: invokevirtual #230                // Method com/intellij/diff/tools/simple/ThreesideDiffChangeBase.getStartLine:(Lcom/intellij/diff/util/ThreeSide;)I
+      68: aload_0
+      69: invokevirtual #103                // Method getChange:()Lcom/intellij/diff/tools/simple/ThreesideDiffChangeBase;
+      72: aload_1
+      73: invokevirtual #233                // Method com/intellij/diff/tools/simple/ThreesideDiffChangeBase.getEndLine:(Lcom/intellij/diff/util/ThreeSide;)I
+      76: invokestatic  #239                // Method com/intellij/diff/util/DiffUtil.getLinesRange:(Lcom/intellij/openapi/editor/Document;II)Lcom/intellij/openapi/util/TextRange;
+      79: invokevirtual #245                // Method com/intellij/openapi/util/TextRange.getStartOffset:()I
+      82: istore        5
+      84: aload_3
+      85: invokeinterface #249,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      90: astore        6
+      92: aload         6
+      94: invokeinterface #254,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      99: ifeq          176
+     102: aload         6
+     104: invokeinterface #258,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     109: checkcast     #241                // class com/intellij/openapi/util/TextRange
+     112: astore        7
+     114: iload         5
+     116: aload         7
+     118: invokevirtual #245                // Method com/intellij/openapi/util/TextRange.getStartOffset:()I
+     121: iadd
+     122: istore        8
+     124: iload         5
+     126: aload         7
+     128: invokevirtual #261                // Method com/intellij/openapi/util/TextRange.getEndOffset:()I
+     131: iadd
+     132: istore        9
+     134: aload_0
+     135: getfield      #44                 // Field _innerHighlighters:Ljava/util/List;
+     138: aload         4
+     140: checkcast     #263                // class com/intellij/openapi/editor/Editor
+     143: iload         8
+     145: iload         9
+     147: aload_0
+     148: invokevirtual #103                // Method getChange:()Lcom/intellij/diff/tools/simple/ThreesideDiffChangeBase;
+     151: invokevirtual #267                // Method com/intellij/diff/tools/simple/ThreesideDiffChangeBase.getDiffType:()Lcom/intellij/diff/util/TextDiffType;
+     154: invokestatic  #273                // Method com/intellij/diff/util/DiffDrawUtil.createInlineHighlighter:(Lcom/intellij/openapi/editor/Editor;IILcom/intellij/diff/util/TextDiffType;)Ljava/util/List;
+     157: dup
+     158: ldc_w         #275                // String createInlineHighlighter(...)
+     161: invokestatic  #278                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+     164: checkcast     #143                // class java/util/Collection
+     167: invokeinterface #282,  2          // InterfaceMethod java/util/List.addAll:(Ljava/util/Collection;)Z
+     172: pop
+     173: goto          92
+     176: return
+
+  private final void createHighlighter(com.intellij.diff.util.ThreeSide);
+    Code:
+       0: aload_0
+       1: getfield      #32                 // Field editorProvider:Lkotlin/jvm/functions/Function1;
+       4: aload_1
+       5: invokeinterface #218,  2          // InterfaceMethod kotlin/jvm/functions/Function1.invoke:(Ljava/lang/Object;)Ljava/lang/Object;
+      10: checkcast     #220                // class com/intellij/openapi/editor/ex/EditorEx
+      13: astore_2
+      14: aload_0
+      15: invokevirtual #103                // Method getChange:()Lcom/intellij/diff/tools/simple/ThreesideDiffChangeBase;
+      18: invokevirtual #267                // Method com/intellij/diff/tools/simple/ThreesideDiffChangeBase.getDiffType:()Lcom/intellij/diff/util/TextDiffType;
+      21: astore_3
+      22: aload_0
+      23: invokevirtual #103                // Method getChange:()Lcom/intellij/diff/tools/simple/ThreesideDiffChangeBase;
+      26: aload_1
+      27: invokevirtual #230                // Method com/intellij/diff/tools/simple/ThreesideDiffChangeBase.getStartLine:(Lcom/intellij/diff/util/ThreeSide;)I
+      30: istore        4
+      32: aload_0
+      33: invokevirtual #103                // Method getChange:()Lcom/intellij/diff/tools/simple/ThreesideDiffChangeBase;
+      36: aload_1
+      37: invokevirtual #233                // Method com/intellij/diff/tools/simple/ThreesideDiffChangeBase.getEndLine:(Lcom/intellij/diff/util/ThreeSide;)I
+      40: istore        5
+      42: aload_0
+      43: invokevirtual #103                // Method getChange:()Lcom/intellij/diff/tools/simple/ThreesideDiffChangeBase;
+      46: aload_1
+      47: invokevirtual #208                // Method com/intellij/diff/tools/simple/ThreesideDiffChangeBase.isResolved:(Lcom/intellij/diff/util/ThreeSide;)Z
+      50: istore        6
+      52: iload         6
+      54: ifne          68
+      57: aload_0
+      58: invokevirtual #210                // Method getInnerFragments:()Lcom/intellij/diff/tools/util/text/MergeInnerDifferences;
+      61: ifnull        68
+      64: iconst_1
+      65: goto          69
+      68: iconst_0
+      69: istore        7
+      71: aload_1
+      72: getstatic     #97                 // Field com/intellij/diff/util/ThreeSide.BASE:Lcom/intellij/diff/util/ThreeSide;
+      75: if_acmpne     108
+      78: aload_0
+      79: invokevirtual #103                // Method getChange:()Lcom/intellij/diff/tools/simple/ThreesideDiffChangeBase;
+      82: getstatic     #109                // Field com/intellij/diff/util/Side.LEFT:Lcom/intellij/diff/util/Side;
+      85: invokevirtual #115                // Method com/intellij/diff/tools/simple/ThreesideDiffChangeBase.isChange:(Lcom/intellij/diff/util/Side;)Z
+      88: ifne          108
+      91: aload_0
+      92: invokevirtual #103                // Method getChange:()Lcom/intellij/diff/tools/simple/ThreesideDiffChangeBase;
+      95: getstatic     #120                // Field com/intellij/diff/util/Side.RIGHT:Lcom/intellij/diff/util/Side;
+      98: invokevirtual #115                // Method com/intellij/diff/tools/simple/ThreesideDiffChangeBase.isChange:(Lcom/intellij/diff/util/Side;)Z
+     101: ifeq          108
+     104: iconst_1
+     105: goto          109
+     108: iconst_0
+     109: istore        8
+     111: aload_0
+     112: getfield      #41                 // Field _highlighters:Ljava/util/List;
+     115: new           #293                // class com/intellij/diff/util/DiffDrawUtil$LineHighlighterBuilder
+     118: dup
+     119: aload_2
+     120: checkcast     #263                // class com/intellij/openapi/editor/Editor
+     123: iload         4
+     125: iload         5
+     127: aload_3
+     128: invokespecial #296                // Method com/intellij/diff/util/DiffDrawUtil$LineHighlighterBuilder."<init>":(Lcom/intellij/openapi/editor/Editor;IILcom/intellij/diff/util/TextDiffType;)V
+     131: iload         7
+     133: invokevirtual #300                // Method com/intellij/diff/util/DiffDrawUtil$LineHighlighterBuilder.withIgnored:(Z)Lcom/intellij/diff/util/DiffDrawUtil$LineHighlighterBuilder;
+     136: iload         6
+     138: invokevirtual #303                // Method com/intellij/diff/util/DiffDrawUtil$LineHighlighterBuilder.withResolved:(Z)Lcom/intellij/diff/util/DiffDrawUtil$LineHighlighterBuilder;
+     141: iload         8
+     143: invokevirtual #306                // Method com/intellij/diff/util/DiffDrawUtil$LineHighlighterBuilder.withHideWithoutLineNumbers:(Z)Lcom/intellij/diff/util/DiffDrawUtil$LineHighlighterBuilder;
+     146: aload_1
+     147: getstatic     #97                 // Field com/intellij/diff/util/ThreeSide.BASE:Lcom/intellij/diff/util/ThreeSide;
+     150: if_acmpne     157
+     153: iconst_1
+     154: goto          158
+     157: iconst_0
+     158: invokevirtual #309                // Method com/intellij/diff/util/DiffDrawUtil$LineHighlighterBuilder.withHideStripeMarkers:(Z)Lcom/intellij/diff/util/DiffDrawUtil$LineHighlighterBuilder;
+     161: invokevirtual #313                // Method com/intellij/diff/util/DiffDrawUtil$LineHighlighterBuilder.done:()Ljava/util/List;
+     164: dup
+     165: ldc_w         #315                // String done(...)
+     168: invokestatic  #278                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+     171: checkcast     #143                // class java/util/Collection
+     174: invokeinterface #282,  2          // InterfaceMethod java/util/List.addAll:(Ljava/util/Collection;)Z
+     179: pop
+     180: return
+
+  public final void updateOperations(boolean);
+    Code:
+       0: aload_0
+       1: getfield      #47                 // Field _operations:Ljava/util/List;
+       4: invokeinterface #249,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       9: astore_2
+      10: aload_2
+      11: invokeinterface #254,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      16: ifeq          37
+      19: aload_2
+      20: invokeinterface #258,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      25: checkcast     #73                 // class com/intellij/diff/util/DiffGutterOperation
+      28: astore_3
+      29: aload_3
+      30: iload_1
+      31: invokevirtual #329                // Method com/intellij/diff/util/DiffGutterOperation.update:(Z)V
+      34: goto          10
+      37: return
+
+  private static final boolean destroyInnerHighlighters$lambda$0(com.intellij.openapi.editor.ex.DocumentEx, com.intellij.openapi.editor.markup.RangeHighlighter);
+    Code:
+       0: aload_1
+       1: ldc_w         #332                // String highlighter
+       4: invokestatic  #17                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       7: aload_1
+       8: invokeinterface #337,  1          // InterfaceMethod com/intellij/openapi/editor/markup/RangeHighlighter.getDocument:()Lcom/intellij/openapi/editor/Document;
+      13: aload_0
+      14: invokestatic  #341                // Method kotlin/jvm/internal/Intrinsics.areEqual:(Ljava/lang/Object;Ljava/lang/Object;)Z
+      17: istore_2
+      18: iload_2
+      19: istore_3
+      20: iconst_0
+      21: istore        4
+      23: iload_3
+      24: ifeq          33
+      27: aload_1
+      28: invokeinterface #344,  1          // InterfaceMethod com/intellij/openapi/editor/markup/RangeHighlighter.dispose:()V
+      33: nop
+      34: iload_2
+      35: ireturn
+
+  static {};
+    Code:
+       0: new           #153                // class com/intellij/diff/tools/simple/DiffViewerHighlighters$Companion
+       3: dup
+       4: aconst_null
+       5: invokespecial #352                // Method com/intellij/diff/tools/simple/DiffViewerHighlighters$Companion."<init>":(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+       8: putstatic     #141                // Field Companion:Lcom/intellij/diff/tools/simple/DiffViewerHighlighters$Companion;
+      11: return
+}

@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "version": "1.9.7",
+  "setup": "HarborGit-1.9.7-Setup-x64.exe",
+  "bytes": 129129541,
+  "sha256": "dd27570414251612a2486d681be1a0b36ef64ad0b26b775e736dec7f4e6aa32c",
+  "sha512": "r1HO087ZAo/YQxBhF/H49kyTDiwSoDsgRo2AJ3x1Hg15Vdv8VCEr4i9FfnirUdSvInTrqIkzAEFZ4AHNyMrl+w==",
+  "feed": {
+    "owner": "Lord-GEO",
+    "repo": "HarborGit",
+    "provider": "github",
+    "releaseType": "release",
+    "channel": "latest",
+    "updaterCacheDirName": "harbor-git-updater"
+  },
+  "metadata": {
+    "version": "1.9.7",
+    "files": [
+      {
+        "url": "HarborGit-1.9.7-Setup-x64.exe",
+        "sha512": "r1HO087ZAo/YQxBhF/H49kyTDiwSoDsgRo2AJ3x1Hg15Vdv8VCEr4i9FfnirUdSvInTrqIkzAEFZ4AHNyMrl+w==",
+        "size": 129129541
+      }
+    ],
+    "path": "HarborGit-1.9.7-Setup-x64.exe",
+    "sha512": "r1HO087ZAo/YQxBhF/H49kyTDiwSoDsgRo2AJ3x1Hg15Vdv8VCEr4i9FfnirUdSvInTrqIkzAEFZ4AHNyMrl+w==",
+    "releaseNotes": "# HarborGit v1.9.7\r\n\r\n- 同一文本冲突块可先应用一侧再追加另一侧。结果按点击顺序排列，已编辑的内容也会保留。\r\n- 只想保留首次取用的内容时，可点“完成此块”。支持逐步撤销，全部处理完才可保存并暂存。\r\n",
+    "releaseDate": "2026-12-11T12:51:52.299Z"
+  },
+  "note": "Verified actual installer bytes against published metadata; no upload performed."
+}

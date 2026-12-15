@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "version": "1.9.6",
+  "setup": "HarborGit-1.9.6-Setup-x64.exe",
+  "bytes": 129128391,
+  "sha256": "2e38312083c82d86c4967fbf8062e799fd3e1ff33f1a4b281de36e3cbf1ffec8",
+  "sha512": "07deIlOwR9HcCVzx6chN1jennhHrM+xnIrit6nBXkTnkCSXzH+oLJjIiziannfO8CQlT3zRQZjoZW0/GpeswPQ==",
+  "feed": {
+    "owner": "Lord-GEO",
+    "repo": "HarborGit",
+    "provider": "github",
+    "releaseType": "release",
+    "channel": "latest",
+    "updaterCacheDirName": "harbor-git-updater"
+  },
+  "metadata": {
+    "version": "1.9.6",
+    "files": [
+      {
+        "url": "HarborGit-1.9.6-Setup-x64.exe",
+        "sha512": "07deIlOwR9HcCVzx6chN1jennhHrM+xnIrit6nBXkTnkCSXzH+oLJjIiziannfO8CQlT3zRQZjoZW0/GpeswPQ==",
+        "size": 129128391
+      }
+    ],
+    "path": "HarborGit-1.9.6-Setup-x64.exe",
+    "sha512": "07deIlOwR9HcCVzx6chN1jennhHrM+xnIrit6nBXkTnkCSXzH+oLJjIiziannfO8CQlT3zRQZjoZW0/GpeswPQ==",
+    "releaseNotes": "# HarborGit v1.9.6\r\n\r\n- 中栏直接展示合并结果，待处理块用占位提示，避免显示 Git 的冲突标记。\r\n- 每块两侧都有向中栏取用内容的箭头。支持一次处理一块、手工确认和撤销。\r\n- 编辑区随窗口拉高，并提供最大化。三栏继续自动对齐和同步纵向滚动。\r\n",
+    "releaseDate": "2026-12-11T09:26:15.449Z"
+  },
+  "note": "Verified actual installer bytes against published metadata; no upload performed."
+}

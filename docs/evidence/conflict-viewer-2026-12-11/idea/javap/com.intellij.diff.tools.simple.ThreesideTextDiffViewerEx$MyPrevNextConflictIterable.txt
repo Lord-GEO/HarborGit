@@ -1,0 +1,55 @@
+Compiled from "ThreesideTextDiffViewerEx.java"
+class com.intellij.diff.tools.simple.ThreesideTextDiffViewerEx$MyPrevNextConflictIterable extends com.intellij.diff.tools.simple.ThreesideTextDiffViewerEx$MyPrevNextDifferenceIterable {
+  final com.intellij.diff.tools.simple.ThreesideTextDiffViewerEx this$0;
+
+  private com.intellij.diff.tools.simple.ThreesideTextDiffViewerEx$MyPrevNextConflictIterable(com.intellij.diff.tools.simple.ThreesideTextDiffViewerEx);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #1                  // Field this$0:Lcom/intellij/diff/tools/simple/ThreesideTextDiffViewerEx;
+       5: aload_0
+       6: aload_1
+       7: invokespecial #7                  // Method com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyPrevNextDifferenceIterable."<init>":(Lcom/intellij/diff/tools/simple/ThreesideTextDiffViewerEx;)V
+      10: return
+
+  protected java.util.List<? extends com.intellij.diff.tools.simple.ThreesideDiffChangeBase> getChanges();
+    Code:
+       0: aload_0
+       1: getfield      #1                  // Field this$0:Lcom/intellij/diff/tools/simple/ThreesideTextDiffViewerEx;
+       4: invokevirtual #13                 // Method com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx.getChanges:()Ljava/util/List;
+       7: astore_1
+       8: aload_1
+       9: invokedynamic #19,  0             // InvokeDynamic #0:value:()Lcom/intellij/openapi/util/Condition;
+      14: invokestatic  #23                 // Method com/intellij/util/containers/ContainerUtil.filter:(Ljava/util/Collection;Lcom/intellij/openapi/util/Condition;)Ljava/util/List;
+      17: dup
+      18: ifnonnull     25
+      21: iconst_0
+      22: invokestatic  #82                 // Method $$$reportNull$$$0:(I)V
+      25: areturn
+
+  private static boolean lambda$getChanges$0(com.intellij.diff.tools.simple.ThreesideDiffChangeBase);
+    Code:
+       0: aload_0
+       1: invokevirtual #29                 // Method com/intellij/diff/tools/simple/ThreesideDiffChangeBase.isConflict:()Z
+       4: ireturn
+
+  private static void $$$reportNull$$$0(int);
+    Code:
+       0: ldc           #86                 // String @NotNull method %s.%s must not return null
+       2: iconst_2
+       3: anewarray     #88                 // class java/lang/Object
+       6: dup
+       7: iconst_0
+       8: ldc           #89                 // String com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyPrevNextConflictIterable
+      10: aastore
+      11: dup
+      12: iconst_1
+      13: ldc           #90                 // String getChanges
+      15: aastore
+      16: invokestatic  #96                 // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      19: new           #98                 // class java/lang/IllegalStateException
+      22: dup_x1
+      23: swap
+      24: invokespecial #101                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+      27: athrow
+}

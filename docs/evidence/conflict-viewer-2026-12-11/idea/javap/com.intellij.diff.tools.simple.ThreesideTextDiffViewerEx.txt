@@ -1,0 +1,798 @@
+Compiled from "ThreesideTextDiffViewerEx.java"
+public abstract class com.intellij.diff.tools.simple.ThreesideTextDiffViewerEx extends com.intellij.diff.tools.util.side.ThreesideTextDiffViewer {
+  private final com.intellij.diff.tools.util.SyncScrollSupport$SyncScrollable mySyncScrollable1;
+
+  private final com.intellij.diff.tools.util.SyncScrollSupport$SyncScrollable mySyncScrollable2;
+
+  private final com.intellij.diff.tools.util.PrevNextDifferenceIterable myPrevNextDifferenceIterable;
+
+  private final com.intellij.diff.tools.util.PrevNextDifferenceIterable myPrevNextConflictIterable;
+
+  protected final com.intellij.diff.tools.util.StatusPanel myStatusPanel;
+
+  protected final com.intellij.diff.tools.simple.ThreesideTextDiffViewerEx$MyFoldingModel myFoldingModel;
+
+  protected final com.intellij.diff.tools.simple.ThreesideTextDiffViewerEx$MyInitialScrollHelper myInitialScrollHelper;
+
+  private int myChangesCount;
+
+  private int myConflictsCount;
+
+  public com.intellij.diff.tools.simple.ThreesideTextDiffViewerEx(com.intellij.diff.DiffContext, com.intellij.diff.requests.ContentDiffRequest);
+    Code:
+       0: aload_1
+       1: ifnonnull     8
+       4: iconst_0
+       5: invokestatic  #475                // Method $$$reportNull$$$0:(I)V
+       8: aload_2
+       9: ifnonnull     16
+      12: iconst_1
+      13: invokestatic  #475                // Method $$$reportNull$$$0:(I)V
+      16: aload_0
+      17: aload_1
+      18: aload_2
+      19: invokespecial #1                  // Method com/intellij/diff/tools/util/side/ThreesideTextDiffViewer."<init>":(Lcom/intellij/diff/DiffContext;Lcom/intellij/diff/requests/ContentDiffRequest;)V
+      22: aload_0
+      23: new           #7                  // class com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyInitialScrollHelper
+      26: dup
+      27: aload_0
+      28: invokespecial #9                  // Method com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyInitialScrollHelper."<init>":(Lcom/intellij/diff/tools/simple/ThreesideTextDiffViewerEx;)V
+      31: putfield      #12                 // Field myInitialScrollHelper:Lcom/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyInitialScrollHelper;
+      34: aload_0
+      35: iconst_m1
+      36: putfield      #18                 // Field myChangesCount:I
+      39: aload_0
+      40: iconst_m1
+      41: putfield      #22                 // Field myConflictsCount:I
+      44: aload_0
+      45: new           #25                 // class com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MySyncScrollable
+      48: dup
+      49: aload_0
+      50: getstatic     #27                 // Field com/intellij/diff/util/Side.LEFT:Lcom/intellij/diff/util/Side;
+      53: invokespecial #33                 // Method com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MySyncScrollable."<init>":(Lcom/intellij/diff/tools/simple/ThreesideTextDiffViewerEx;Lcom/intellij/diff/util/Side;)V
+      56: putfield      #36                 // Field mySyncScrollable1:Lcom/intellij/diff/tools/util/SyncScrollSupport$SyncScrollable;
+      59: aload_0
+      60: new           #25                 // class com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MySyncScrollable
+      63: dup
+      64: aload_0
+      65: getstatic     #40                 // Field com/intellij/diff/util/Side.RIGHT:Lcom/intellij/diff/util/Side;
+      68: invokespecial #33                 // Method com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MySyncScrollable."<init>":(Lcom/intellij/diff/tools/simple/ThreesideTextDiffViewerEx;Lcom/intellij/diff/util/Side;)V
+      71: putfield      #43                 // Field mySyncScrollable2:Lcom/intellij/diff/tools/util/SyncScrollSupport$SyncScrollable;
+      74: aload_0
+      75: new           #46                 // class com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyPrevNextDifferenceIterable
+      78: dup
+      79: aload_0
+      80: invokespecial #48                 // Method com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyPrevNextDifferenceIterable."<init>":(Lcom/intellij/diff/tools/simple/ThreesideTextDiffViewerEx;)V
+      83: putfield      #49                 // Field myPrevNextDifferenceIterable:Lcom/intellij/diff/tools/util/PrevNextDifferenceIterable;
+      86: aload_0
+      87: new           #53                 // class com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyPrevNextConflictIterable
+      90: dup
+      91: aload_0
+      92: invokespecial #55                 // Method com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyPrevNextConflictIterable."<init>":(Lcom/intellij/diff/tools/simple/ThreesideTextDiffViewerEx;)V
+      95: putfield      #56                 // Field myPrevNextConflictIterable:Lcom/intellij/diff/tools/util/PrevNextDifferenceIterable;
+      98: aload_0
+      99: aload_0
+     100: invokevirtual #59                 // Method createStatusPanel:()Lcom/intellij/diff/tools/util/StatusPanel;
+     103: putfield      #63                 // Field myStatusPanel:Lcom/intellij/diff/tools/util/StatusPanel;
+     106: aload_0
+     107: new           #67                 // class com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyFoldingModel
+     110: dup
+     111: aload_0
+     112: invokevirtual #69                 // Method getProject:()Lcom/intellij/openapi/project/Project;
+     115: aload_0
+     116: invokevirtual #73                 // Method getEditors:()Ljava/util/List;
+     119: iconst_0
+     120: anewarray     #77                 // class com/intellij/openapi/editor/ex/EditorEx
+     123: invokeinterface #79,  2           // InterfaceMethod java/util/List.toArray:([Ljava/lang/Object;)[Ljava/lang/Object;
+     128: checkcast     #85                 // class "[Lcom/intellij/openapi/editor/ex/EditorEx;"
+     131: aload_0
+     132: getfield      #87                 // Field myContentPanel:Lcom/intellij/diff/tools/util/side/ThreesideContentPanel;
+     135: aload_0
+     136: invokespecial #91                 // Method com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyFoldingModel."<init>":(Lcom/intellij/openapi/project/Project;[Lcom/intellij/openapi/editor/ex/EditorEx;Lcom/intellij/diff/tools/util/side/ThreesideContentPanel;Lcom/intellij/openapi/Disposable;)V
+     139: putfield      #94                 // Field myFoldingModel:Lcom/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyFoldingModel;
+     142: invokestatic  #98                 // Method com/intellij/diff/util/ThreeSide.values:()[Lcom/intellij/diff/util/ThreeSide;
+     145: astore_3
+     146: aload_3
+     147: arraylength
+     148: istore        4
+     150: iconst_0
+     151: istore        5
+     153: iload         5
+     155: iload         4
+     157: if_icmpge     196
+     160: aload_3
+     161: iload         5
+     163: aaload
+     164: astore        6
+     166: aload_0
+     167: aload         6
+     169: invokevirtual #104                // Method getEditor:(Lcom/intellij/diff/util/ThreeSide;)Lcom/intellij/openapi/editor/ex/EditorEx;
+     172: aload_0
+     173: aload         6
+     175: invokevirtual #108                // Method getContent:(Lcom/intellij/diff/util/ThreeSide;)Lcom/intellij/diff/contents/DocumentContent;
+     178: aload_0
+     179: getfield      #94                 // Field myFoldingModel:Lcom/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyFoldingModel;
+     182: aload         6
+     184: invokevirtual #112                // Method com/intellij/diff/util/ThreeSide.getIndex:()I
+     187: invokestatic  #116                // Method com/intellij/diff/util/DiffUtil.installLineConvertor:(Lcom/intellij/openapi/editor/ex/EditorEx;Lcom/intellij/diff/contents/DocumentContent;Lcom/intellij/diff/tools/util/FoldingModelSupport;I)V
+     190: iinc          5, 1
+     193: goto          153
+     196: new           #122                // class com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$PrevConflictAction
+     199: dup
+     200: aload_0
+     201: invokespecial #124                // Method com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$PrevConflictAction."<init>":(Lcom/intellij/diff/tools/simple/ThreesideTextDiffViewerEx;)V
+     204: aload_0
+     205: getfield      #125                // Field myPanel:Lcom/intellij/diff/tools/util/SimpleDiffPanel;
+     208: invokestatic  #129                // Method com/intellij/diff/util/DiffUtil.registerAction:(Lcom/intellij/openapi/actionSystem/AnAction;Ljavax/swing/JComponent;)V
+     211: new           #133                // class com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$NextConflictAction
+     214: dup
+     215: aload_0
+     216: invokespecial #135                // Method com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$NextConflictAction."<init>":(Lcom/intellij/diff/tools/simple/ThreesideTextDiffViewerEx;)V
+     219: aload_0
+     220: getfield      #125                // Field myPanel:Lcom/intellij/diff/tools/util/SimpleDiffPanel;
+     223: invokestatic  #129                // Method com/intellij/diff/util/DiffUtil.registerAction:(Lcom/intellij/openapi/actionSystem/AnAction;Ljavax/swing/JComponent;)V
+     226: return
+
+  protected com.intellij.diff.tools.util.StatusPanel createStatusPanel();
+    Code:
+       0: new           #136                // class com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyStatusPanel
+       3: dup
+       4: aload_0
+       5: invokespecial #138                // Method com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyStatusPanel."<init>":(Lcom/intellij/diff/tools/simple/ThreesideTextDiffViewerEx;)V
+       8: areturn
+
+  protected void onInit();
+    Code:
+       0: invokestatic  #471                // Method com/intellij/util/concurrency/ThreadingAssertions.assertEventDispatchThread:()V
+       3: aload_0
+       4: invokespecial #139                // Method com/intellij/diff/tools/util/side/ThreesideTextDiffViewer.onInit:()V
+       7: aload_0
+       8: getfield      #87                 // Field myContentPanel:Lcom/intellij/diff/tools/util/side/ThreesideContentPanel;
+      11: new           #143                // class com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyDividerPainter
+      14: dup
+      15: aload_0
+      16: getstatic     #27                 // Field com/intellij/diff/util/Side.LEFT:Lcom/intellij/diff/util/Side;
+      19: invokespecial #145                // Method com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyDividerPainter."<init>":(Lcom/intellij/diff/tools/simple/ThreesideTextDiffViewerEx;Lcom/intellij/diff/util/Side;)V
+      22: getstatic     #27                 // Field com/intellij/diff/util/Side.LEFT:Lcom/intellij/diff/util/Side;
+      25: invokevirtual #146                // Method com/intellij/diff/tools/util/side/ThreesideContentPanel.setPainter:(Lcom/intellij/diff/tools/util/DiffSplitter$Painter;Lcom/intellij/diff/util/Side;)V
+      28: aload_0
+      29: getfield      #87                 // Field myContentPanel:Lcom/intellij/diff/tools/util/side/ThreesideContentPanel;
+      32: new           #143                // class com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyDividerPainter
+      35: dup
+      36: aload_0
+      37: getstatic     #40                 // Field com/intellij/diff/util/Side.RIGHT:Lcom/intellij/diff/util/Side;
+      40: invokespecial #145                // Method com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyDividerPainter."<init>":(Lcom/intellij/diff/tools/simple/ThreesideTextDiffViewerEx;Lcom/intellij/diff/util/Side;)V
+      43: getstatic     #40                 // Field com/intellij/diff/util/Side.RIGHT:Lcom/intellij/diff/util/Side;
+      46: invokevirtual #146                // Method com/intellij/diff/tools/util/side/ThreesideContentPanel.setPainter:(Lcom/intellij/diff/tools/util/DiffSplitter$Painter;Lcom/intellij/diff/util/Side;)V
+      49: return
+
+  protected void processContextHints();
+    Code:
+       0: invokestatic  #471                // Method com/intellij/util/concurrency/ThreadingAssertions.assertEventDispatchThread:()V
+       3: aload_0
+       4: invokespecial #152                // Method com/intellij/diff/tools/util/side/ThreesideTextDiffViewer.processContextHints:()V
+       7: aload_0
+       8: getfield      #12                 // Field myInitialScrollHelper:Lcom/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyInitialScrollHelper;
+      11: aload_0
+      12: getfield      #155                // Field myRequest:Lcom/intellij/diff/requests/ContentDiffRequest;
+      15: invokevirtual #159                // Method com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyInitialScrollHelper.processContext:(Lcom/intellij/diff/requests/DiffRequest;)V
+      18: return
+
+  protected void updateContextHints();
+    Code:
+       0: invokestatic  #471                // Method com/intellij/util/concurrency/ThreadingAssertions.assertEventDispatchThread:()V
+       3: aload_0
+       4: invokespecial #163                // Method com/intellij/diff/tools/util/side/ThreesideTextDiffViewer.updateContextHints:()V
+       7: aload_0
+       8: getfield      #94                 // Field myFoldingModel:Lcom/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyFoldingModel;
+      11: aload_0
+      12: getfield      #155                // Field myRequest:Lcom/intellij/diff/requests/ContentDiffRequest;
+      15: aload_0
+      16: invokevirtual #166                // Method getFoldingModelSettings:()Lcom/intellij/diff/tools/util/FoldingModelSupport$Settings;
+      19: invokevirtual #170                // Method com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyFoldingModel.updateContext:(Lcom/intellij/openapi/util/UserDataHolder;Lcom/intellij/diff/tools/util/FoldingModelSupport$Settings;)V
+      22: aload_0
+      23: getfield      #12                 // Field myInitialScrollHelper:Lcom/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyInitialScrollHelper;
+      26: aload_0
+      27: getfield      #155                // Field myRequest:Lcom/intellij/diff/requests/ContentDiffRequest;
+      30: invokevirtual #174                // Method com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyInitialScrollHelper.updateContext:(Lcom/intellij/diff/requests/DiffRequest;)V
+      33: return
+
+  public com.intellij.diff.tools.util.FoldingModelSupport$Settings getFoldingModelSettings();
+    Code:
+       0: aload_0
+       1: getfield      #176                // Field myContext:Lcom/intellij/diff/DiffContext;
+       4: invokestatic  #180                // Method com/intellij/diff/tools/util/base/TextDiffViewerUtil.getFoldingModelSettings:(Lcom/intellij/diff/DiffContext;)Lcom/intellij/diff/tools/util/FoldingModelSupport$Settings;
+       7: dup
+       8: ifnonnull     15
+      11: iconst_2
+      12: invokestatic  #475                // Method $$$reportNull$$$0:(I)V
+      15: areturn
+
+  protected java.lang.Runnable applyNotification(javax.swing.JComponent);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokedynamic #185,  0            // InvokeDynamic #0:run:(Lcom/intellij/diff/tools/simple/ThreesideTextDiffViewerEx;Ljavax/swing/JComponent;)Ljava/lang/Runnable;
+       7: dup
+       8: ifnonnull     15
+      11: iconst_3
+      12: invokestatic  #475                // Method $$$reportNull$$$0:(I)V
+      15: areturn
+
+  protected void clearDiffPresentation();
+    Code:
+       0: invokestatic  #471                // Method com/intellij/util/concurrency/ThreadingAssertions.assertEventDispatchThread:()V
+       3: aload_0
+       4: getfield      #63                 // Field myStatusPanel:Lcom/intellij/diff/tools/util/StatusPanel;
+       7: iconst_0
+       8: invokevirtual #189                // Method com/intellij/diff/tools/util/StatusPanel.setBusy:(Z)V
+      11: aload_0
+      12: getfield      #125                // Field myPanel:Lcom/intellij/diff/tools/util/SimpleDiffPanel;
+      15: invokevirtual #195                // Method com/intellij/diff/tools/util/SimpleDiffPanel.resetNotifications:()V
+      18: aload_0
+      19: invokevirtual #200                // Method destroyChangedBlocks:()V
+      22: aload_0
+      23: getfield      #87                 // Field myContentPanel:Lcom/intellij/diff/tools/util/side/ThreesideContentPanel;
+      26: invokevirtual #203                // Method com/intellij/diff/tools/util/side/ThreesideContentPanel.repaintDividers:()V
+      29: aload_0
+      30: getfield      #63                 // Field myStatusPanel:Lcom/intellij/diff/tools/util/StatusPanel;
+      33: invokevirtual #206                // Method com/intellij/diff/tools/util/StatusPanel.update:()V
+      36: return
+
+  protected void destroyChangedBlocks();
+    Code:
+       0: invokestatic  #471                // Method com/intellij/util/concurrency/ThreadingAssertions.assertEventDispatchThread:()V
+       3: return
+
+  protected boolean doScrollToChange(com.intellij.diff.util.DiffUserDataKeysEx$ScrollToPolicy);
+    Code:
+       0: aload_1
+       1: ifnonnull     8
+       4: iconst_4
+       5: invokestatic  #475                // Method $$$reportNull$$$0:(I)V
+       8: invokestatic  #471                // Method com/intellij/util/concurrency/ThreadingAssertions.assertEventDispatchThread:()V
+      11: aload_1
+      12: aload_0
+      13: invokevirtual #209                // Method getChanges:()Ljava/util/List;
+      16: invokevirtual #212                // Method com/intellij/diff/util/DiffUserDataKeysEx$ScrollToPolicy.select:(Ljava/util/List;)Ljava/lang/Object;
+      19: checkcast     #218                // class com/intellij/diff/tools/simple/ThreesideDiffChangeBase
+      22: astore_2
+      23: aload_2
+      24: ifnonnull     29
+      27: iconst_0
+      28: ireturn
+      29: aload_0
+      30: aload_2
+      31: iconst_0
+      32: invokevirtual #220                // Method doScrollToChange:(Lcom/intellij/diff/tools/simple/ThreesideDiffChangeBase;Z)V
+      35: iconst_1
+      36: ireturn
+
+  protected void doScrollToChange(com.intellij.diff.tools.simple.ThreesideDiffChangeBase, boolean);
+    Code:
+       0: aload_1
+       1: ifnonnull     8
+       4: iconst_5
+       5: invokestatic  #475                // Method $$$reportNull$$$0:(I)V
+       8: iconst_3
+       9: newarray       int
+      11: astore_3
+      12: iconst_3
+      13: newarray       int
+      15: astore        4
+      17: iconst_0
+      18: istore        5
+      20: iload         5
+      22: iconst_3
+      23: if_icmpge     73
+      26: iload         5
+      28: invokestatic  #224                // Method com/intellij/diff/util/ThreeSide.fromIndex:(I)Lcom/intellij/diff/util/ThreeSide;
+      31: astore        6
+      33: aload_3
+      34: iload         5
+      36: aload_1
+      37: aload         6
+      39: invokevirtual #228                // Method com/intellij/diff/tools/simple/ThreesideDiffChangeBase.getStartLine:(Lcom/intellij/diff/util/ThreeSide;)I
+      42: iastore
+      43: aload         4
+      45: iload         5
+      47: aload_1
+      48: aload         6
+      50: invokevirtual #232                // Method com/intellij/diff/tools/simple/ThreesideDiffChangeBase.getEndLine:(Lcom/intellij/diff/util/ThreeSide;)I
+      53: iastore
+      54: aload_0
+      55: aload         6
+      57: invokevirtual #104                // Method getEditor:(Lcom/intellij/diff/util/ThreeSide;)Lcom/intellij/openapi/editor/ex/EditorEx;
+      60: aload_3
+      61: iload         5
+      63: iaload
+      64: invokestatic  #235                // Method com/intellij/diff/util/DiffUtil.moveCaret:(Lcom/intellij/openapi/editor/Editor;I)V
+      67: iinc          5, 1
+      70: goto          20
+      73: aload_0
+      74: invokevirtual #239                // Method getSyncScrollSupport:()Lcom/intellij/diff/tools/util/SyncScrollSupport$ThreesideSyncScrollSupport;
+      77: aload_0
+      78: invokevirtual #243                // Method getCurrentSide:()Lcom/intellij/diff/util/ThreeSide;
+      81: aload_3
+      82: aload         4
+      84: iload_2
+      85: invokevirtual #247                // Method com/intellij/diff/tools/util/SyncScrollSupport$ThreesideSyncScrollSupport.makeVisible:(Lcom/intellij/diff/util/ThreeSide;[I[IZ)V
+      88: return
+
+  public int getChangesCount();
+    Code:
+       0: aload_0
+       1: getfield      #18                 // Field myChangesCount:I
+       4: ireturn
+
+  public int getConflictsCount();
+    Code:
+       0: aload_0
+       1: getfield      #22                 // Field myConflictsCount:I
+       4: ireturn
+
+  protected void resetChangeCounters();
+    Code:
+       0: aload_0
+       1: iconst_0
+       2: putfield      #18                 // Field myChangesCount:I
+       5: aload_0
+       6: iconst_0
+       7: putfield      #22                 // Field myConflictsCount:I
+      10: return
+
+  protected void onChangeAdded(com.intellij.diff.tools.simple.ThreesideDiffChangeBase);
+    Code:
+       0: aload_1
+       1: ifnonnull     9
+       4: bipush        6
+       6: invokestatic  #475                // Method $$$reportNull$$$0:(I)V
+       9: aload_1
+      10: invokevirtual #253                // Method com/intellij/diff/tools/simple/ThreesideDiffChangeBase.isConflict:()Z
+      13: ifeq          29
+      16: aload_0
+      17: dup
+      18: getfield      #22                 // Field myConflictsCount:I
+      21: iconst_1
+      22: iadd
+      23: putfield      #22                 // Field myConflictsCount:I
+      26: goto          39
+      29: aload_0
+      30: dup
+      31: getfield      #18                 // Field myChangesCount:I
+      34: iconst_1
+      35: iadd
+      36: putfield      #18                 // Field myChangesCount:I
+      39: aload_0
+      40: getfield      #63                 // Field myStatusPanel:Lcom/intellij/diff/tools/util/StatusPanel;
+      43: invokevirtual #206                // Method com/intellij/diff/tools/util/StatusPanel.update:()V
+      46: return
+
+  protected void onChangeRemoved(com.intellij.diff.tools.simple.ThreesideDiffChangeBase);
+    Code:
+       0: aload_1
+       1: ifnonnull     9
+       4: bipush        7
+       6: invokestatic  #475                // Method $$$reportNull$$$0:(I)V
+       9: aload_1
+      10: invokevirtual #253                // Method com/intellij/diff/tools/simple/ThreesideDiffChangeBase.isConflict:()Z
+      13: ifeq          29
+      16: aload_0
+      17: dup
+      18: getfield      #22                 // Field myConflictsCount:I
+      21: iconst_1
+      22: isub
+      23: putfield      #22                 // Field myConflictsCount:I
+      26: goto          39
+      29: aload_0
+      30: dup
+      31: getfield      #18                 // Field myChangesCount:I
+      34: iconst_1
+      35: isub
+      36: putfield      #18                 // Field myChangesCount:I
+      39: aload_0
+      40: getfield      #63                 // Field myStatusPanel:Lcom/intellij/diff/tools/util/StatusPanel;
+      43: invokevirtual #206                // Method com/intellij/diff/tools/util/StatusPanel.update:()V
+      46: return
+
+  protected abstract com.intellij.diff.util.DiffDividerDrawUtil$DividerPaintable getDividerPaintable(com.intellij.diff.util.Side);
+
+  public java.util.List<? extends com.intellij.diff.tools.simple.ThreesideDiffChangeBase> getAllChanges();
+    Code:
+       0: aload_0
+       1: invokevirtual #209                // Method getChanges:()Ljava/util/List;
+       4: dup
+       5: ifnonnull     13
+       8: bipush        8
+      10: invokestatic  #475                // Method $$$reportNull$$$0:(I)V
+      13: areturn
+
+  protected abstract java.util.List<? extends com.intellij.diff.tools.simple.ThreesideDiffChangeBase> getChanges();
+
+  protected com.intellij.diff.tools.util.SyncScrollSupport$SyncScrollable getSyncScrollable(com.intellij.diff.util.Side);
+    Code:
+       0: aload_1
+       1: ifnonnull     9
+       4: bipush        9
+       6: invokestatic  #475                // Method $$$reportNull$$$0:(I)V
+       9: aload_1
+      10: aload_0
+      11: getfield      #36                 // Field mySyncScrollable1:Lcom/intellij/diff/tools/util/SyncScrollSupport$SyncScrollable;
+      14: aload_0
+      15: getfield      #43                 // Field mySyncScrollable2:Lcom/intellij/diff/tools/util/SyncScrollSupport$SyncScrollable;
+      18: invokevirtual #257                // Method com/intellij/diff/util/Side.select:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      21: checkcast     #260                // class com/intellij/diff/tools/util/SyncScrollSupport$SyncScrollable
+      24: dup
+      25: ifnonnull     33
+      28: bipush        10
+      30: invokestatic  #475                // Method $$$reportNull$$$0:(I)V
+      33: areturn
+
+  protected javax.swing.JComponent getStatusPanel();
+    Code:
+       0: aload_0
+       1: getfield      #63                 // Field myStatusPanel:Lcom/intellij/diff/tools/util/StatusPanel;
+       4: dup
+       5: ifnonnull     13
+       8: bipush        11
+      10: invokestatic  #475                // Method $$$reportNull$$$0:(I)V
+      13: areturn
+
+  public com.intellij.diff.tools.util.SyncScrollSupport$ThreesideSyncScrollSupport getSyncScrollSupport();
+    Code:
+       0: aload_0
+       1: getfield      #262                // Field mySyncScrollSupport:Lcom/intellij/diff/tools/util/SyncScrollSupport$ThreesideSyncScrollSupport;
+       4: dup
+       5: ifnonnull     13
+       8: bipush        12
+      10: invokestatic  #475                // Method $$$reportNull$$$0:(I)V
+      13: areturn
+
+  protected com.intellij.diff.tools.simple.ThreesideDiffChangeBase getSelectedChange(com.intellij.diff.util.ThreeSide);
+    Code:
+       0: aload_1
+       1: ifnonnull     9
+       4: bipush        13
+       6: invokestatic  #475                // Method $$$reportNull$$$0:(I)V
+       9: invokestatic  #471                // Method com/intellij/util/concurrency/ThreadingAssertions.assertEventDispatchThread:()V
+      12: aload_0
+      13: aload_1
+      14: invokevirtual #104                // Method getEditor:(Lcom/intellij/diff/util/ThreeSide;)Lcom/intellij/openapi/editor/ex/EditorEx;
+      17: invokeinterface #266,  1          // InterfaceMethod com/intellij/openapi/editor/ex/EditorEx.getCaretModel:()Lcom/intellij/openapi/editor/CaretModel;
+      22: invokeinterface #270,  1          // InterfaceMethod com/intellij/openapi/editor/CaretModel.getLogicalPosition:()Lcom/intellij/openapi/editor/LogicalPosition;
+      27: getfield      #276                // Field com/intellij/openapi/editor/LogicalPosition.line:I
+      30: istore_2
+      31: aload_0
+      32: invokevirtual #209                // Method getChanges:()Ljava/util/List;
+      35: invokeinterface #281,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      40: astore_3
+      41: aload_3
+      42: invokeinterface #285,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      47: ifeq          94
+      50: aload_3
+      51: invokeinterface #290,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      56: checkcast     #218                // class com/intellij/diff/tools/simple/ThreesideDiffChangeBase
+      59: astore        4
+      61: aload         4
+      63: aload_1
+      64: invokevirtual #228                // Method com/intellij/diff/tools/simple/ThreesideDiffChangeBase.getStartLine:(Lcom/intellij/diff/util/ThreeSide;)I
+      67: istore        5
+      69: aload         4
+      71: aload_1
+      72: invokevirtual #232                // Method com/intellij/diff/tools/simple/ThreesideDiffChangeBase.getEndLine:(Lcom/intellij/diff/util/ThreeSide;)I
+      75: istore        6
+      77: iload_2
+      78: iload         5
+      80: iload         6
+      82: invokestatic  #294                // Method com/intellij/diff/util/DiffUtil.isSelectedByLine:(III)Z
+      85: ifeq          91
+      88: aload         4
+      90: areturn
+      91: goto          41
+      94: aconst_null
+      95: areturn
+
+  public com.intellij.diff.tools.util.PrevNextDifferenceIterable getDifferenceIterable();
+    Code:
+       0: aload_0
+       1: getfield      #49                 // Field myPrevNextDifferenceIterable:Lcom/intellij/diff/tools/util/PrevNextDifferenceIterable;
+       4: areturn
+
+  public void uiDataSnapshot(com.intellij.openapi.actionSystem.DataSink);
+    Code:
+       0: aload_1
+       1: ifnonnull     9
+       4: bipush        14
+       6: invokestatic  #475                // Method $$$reportNull$$$0:(I)V
+       9: aload_0
+      10: aload_1
+      11: invokespecial #298                // Method com/intellij/diff/tools/util/side/ThreesideTextDiffViewer.uiDataSnapshot:(Lcom/intellij/openapi/actionSystem/DataSink;)V
+      14: aload_0
+      15: aload_0
+      16: invokevirtual #243                // Method getCurrentSide:()Lcom/intellij/diff/util/ThreeSide;
+      19: invokevirtual #302                // Method getSelectedChange:(Lcom/intellij/diff/util/ThreeSide;)Lcom/intellij/diff/tools/simple/ThreesideDiffChangeBase;
+      22: astore_2
+      23: aload_2
+      24: ifnull        59
+      27: aload_1
+      28: getstatic     #306                // Field com/intellij/diff/tools/util/DiffDataKeys.CURRENT_CHANGE_RANGE:Lcom/intellij/openapi/actionSystem/DataKey;
+      31: new           #312                // class com/intellij/diff/util/LineRange
+      34: dup
+      35: aload_2
+      36: aload_0
+      37: invokevirtual #243                // Method getCurrentSide:()Lcom/intellij/diff/util/ThreeSide;
+      40: invokevirtual #228                // Method com/intellij/diff/tools/simple/ThreesideDiffChangeBase.getStartLine:(Lcom/intellij/diff/util/ThreeSide;)I
+      43: aload_2
+      44: aload_0
+      45: invokevirtual #243                // Method getCurrentSide:()Lcom/intellij/diff/util/ThreeSide;
+      48: invokevirtual #232                // Method com/intellij/diff/tools/simple/ThreesideDiffChangeBase.getEndLine:(Lcom/intellij/diff/util/ThreeSide;)I
+      51: invokespecial #314                // Method com/intellij/diff/util/LineRange."<init>":(II)V
+      54: invokeinterface #317,  3          // InterfaceMethod com/intellij/openapi/actionSystem/DataSink.set:(Lcom/intellij/openapi/actionSystem/DataKey;Ljava/lang/Object;)V
+      59: aload_1
+      60: getstatic     #323                // Field com/intellij/diff/tools/util/DiffDataKeys.EDITOR_CHANGED_RANGE_PROVIDER:Lcom/intellij/openapi/actionSystem/DataKey;
+      63: new           #326                // class com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyChangedRangeProvider
+      66: dup
+      67: aload_0
+      68: invokespecial #328                // Method com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyChangedRangeProvider."<init>":(Lcom/intellij/diff/tools/simple/ThreesideTextDiffViewerEx;)V
+      71: invokeinterface #317,  3          // InterfaceMethod com/intellij/openapi/actionSystem/DataSink.set:(Lcom/intellij/openapi/actionSystem/DataKey;Ljava/lang/Object;)V
+      76: return
+
+  private void lambda$applyNotification$0(javax.swing.JComponent);
+    Code:
+       0: aload_0
+       1: invokevirtual #329                // Method clearDiffPresentation:()V
+       4: aload_0
+       5: getfield      #94                 // Field myFoldingModel:Lcom/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyFoldingModel;
+       8: invokevirtual #332                // Method com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyFoldingModel.destroy:()V
+      11: aload_1
+      12: ifnull        23
+      15: aload_0
+      16: getfield      #125                // Field myPanel:Lcom/intellij/diff/tools/util/SimpleDiffPanel;
+      19: aload_1
+      20: invokevirtual #335                // Method com/intellij/diff/tools/util/SimpleDiffPanel.addNotification:(Ljavax/swing/JComponent;)V
+      23: return
+
+  private static void $$$reportNull$$$0(int);
+    Code:
+       0: iload_0
+       1: tableswitch   { // 0 to 14
+                     0: 76
+                     1: 76
+                     2: 82
+                     3: 82
+                     4: 76
+                     5: 76
+                     6: 76
+                     7: 76
+                     8: 82
+                     9: 76
+                    10: 82
+                    11: 82
+                    12: 82
+                    13: 76
+                    14: 76
+               default: 76
+          }
+      76: ldc_w         #479                // String Argument for @NotNull parameter \'%s\' of %s.%s must not be null
+      79: goto          88
+      82: ldc_w         #481                // String @NotNull method %s.%s must not return null
+      85: goto          88
+      88: iload_0
+      89: tableswitch   { // 0 to 14
+                     0: 164
+                     1: 164
+                     2: 168
+                     3: 168
+                     4: 164
+                     5: 164
+                     6: 164
+                     7: 164
+                     8: 168
+                     9: 164
+                    10: 168
+                    11: 168
+                    12: 168
+                    13: 164
+                    14: 164
+               default: 164
+          }
+     164: iconst_3
+     165: goto          172
+     168: iconst_2
+     169: goto          172
+     172: anewarray     #483                // class java/lang/Object
+     175: iload_0
+     176: tableswitch   { // 0 to 14
+                     0: 252
+                     1: 261
+                     2: 270
+                     3: 270
+                     4: 279
+                     5: 288
+                     6: 288
+                     7: 288
+                     8: 270
+                     9: 297
+                    10: 270
+                    11: 270
+                    12: 270
+                    13: 297
+                    14: 306
+               default: 252
+          }
+     252: dup
+     253: iconst_0
+     254: ldc_w         #484                // String context
+     257: aastore
+     258: goto          315
+     261: dup
+     262: iconst_0
+     263: ldc_w         #485                // String request
+     266: aastore
+     267: goto          315
+     270: dup
+     271: iconst_0
+     272: ldc_w         #486                // String com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx
+     275: aastore
+     276: goto          315
+     279: dup
+     280: iconst_0
+     281: ldc_w         #487                // String scrollToPolicy
+     284: aastore
+     285: goto          315
+     288: dup
+     289: iconst_0
+     290: ldc_w         #488                // String change
+     293: aastore
+     294: goto          315
+     297: dup
+     298: iconst_0
+     299: ldc_w         #489                // String side
+     302: aastore
+     303: goto          315
+     306: dup
+     307: iconst_0
+     308: ldc_w         #490                // String sink
+     311: aastore
+     312: goto          315
+     315: iload_0
+     316: tableswitch   { // 0 to 14
+                     0: 392
+                     1: 392
+                     2: 401
+                     3: 410
+                     4: 392
+                     5: 392
+                     6: 392
+                     7: 392
+                     8: 419
+                     9: 392
+                    10: 428
+                    11: 437
+                    12: 446
+                    13: 392
+                    14: 392
+               default: 392
+          }
+     392: dup
+     393: iconst_1
+     394: ldc_w         #486                // String com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx
+     397: aastore
+     398: goto          455
+     401: dup
+     402: iconst_1
+     403: ldc_w         #491                // String getFoldingModelSettings
+     406: aastore
+     407: goto          455
+     410: dup
+     411: iconst_1
+     412: ldc_w         #492                // String applyNotification
+     415: aastore
+     416: goto          455
+     419: dup
+     420: iconst_1
+     421: ldc_w         #493                // String getAllChanges
+     424: aastore
+     425: goto          455
+     428: dup
+     429: iconst_1
+     430: ldc_w         #494                // String getSyncScrollable
+     433: aastore
+     434: goto          455
+     437: dup
+     438: iconst_1
+     439: ldc_w         #495                // String getStatusPanel
+     442: aastore
+     443: goto          455
+     446: dup
+     447: iconst_1
+     448: ldc_w         #496                // String getSyncScrollSupport
+     451: aastore
+     452: goto          455
+     455: iload_0
+     456: tableswitch   { // 0 to 14
+                     0: 532
+                     1: 532
+                     2: 541
+                     3: 541
+                     4: 544
+                     5: 544
+                     6: 553
+                     7: 562
+                     8: 541
+                     9: 571
+                    10: 541
+                    11: 541
+                    12: 541
+                    13: 580
+                    14: 589
+               default: 532
+          }
+     532: dup
+     533: iconst_2
+     534: ldc_w         #497                // String <init>
+     537: aastore
+     538: goto          598
+     541: goto          598
+     544: dup
+     545: iconst_2
+     546: ldc_w         #498                // String doScrollToChange
+     549: aastore
+     550: goto          598
+     553: dup
+     554: iconst_2
+     555: ldc_w         #499                // String onChangeAdded
+     558: aastore
+     559: goto          598
+     562: dup
+     563: iconst_2
+     564: ldc_w         #500                // String onChangeRemoved
+     567: aastore
+     568: goto          598
+     571: dup
+     572: iconst_2
+     573: ldc_w         #494                // String getSyncScrollable
+     576: aastore
+     577: goto          598
+     580: dup
+     581: iconst_2
+     582: ldc_w         #501                // String getSelectedChange
+     585: aastore
+     586: goto          598
+     589: dup
+     590: iconst_2
+     591: ldc_w         #502                // String uiDataSnapshot
+     594: aastore
+     595: goto          598
+     598: invokestatic  #508                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     601: iload_0
+     602: tableswitch   { // 0 to 14
+                     0: 676
+                     1: 676
+                     2: 687
+                     3: 687
+                     4: 676
+                     5: 676
+                     6: 676
+                     7: 676
+                     8: 687
+                     9: 676
+                    10: 687
+                    11: 687
+                    12: 687
+                    13: 676
+                    14: 676
+               default: 676
+          }
+     676: new           #510                // class java/lang/IllegalArgumentException
+     679: dup_x1
+     680: swap
+     681: invokespecial #513                // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+     684: goto          698
+     687: new           #515                // class java/lang/IllegalStateException
+     690: dup_x1
+     691: swap
+     692: invokespecial #516                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+     695: goto          698
+     698: athrow
+}

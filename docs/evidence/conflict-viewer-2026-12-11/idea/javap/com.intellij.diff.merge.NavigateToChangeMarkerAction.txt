@@ -1,0 +1,110 @@
+Compiled from "NavigateToChangeMarkerAction.kt"
+public final class com.intellij.diff.merge.NavigateToChangeMarkerAction extends com.intellij.openapi.project.DumbAwareAction {
+  private final com.intellij.diff.merge.MergeThreesideViewer viewer;
+
+  private final boolean goToNext;
+
+  public com.intellij.diff.merge.NavigateToChangeMarkerAction(com.intellij.diff.merge.MergeThreesideViewer, boolean);
+    Code:
+       0: aload_1
+       1: ldc           #9                  // String viewer
+       3: invokestatic  #15                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: invokespecial #18                 // Method com/intellij/openapi/project/DumbAwareAction."<init>":()V
+      10: aload_0
+      11: aload_1
+      12: putfield      #21                 // Field viewer:Lcom/intellij/diff/merge/MergeThreesideViewer;
+      15: aload_0
+      16: iload_2
+      17: putfield      #25                 // Field goToNext:Z
+      20: nop
+      21: aload_0
+      22: checkcast     #27                 // class com/intellij/openapi/actionSystem/AnAction
+      25: aload_0
+      26: getfield      #25                 // Field goToNext:Z
+      29: ifeq          37
+      32: ldc           #29                 // String VcsShowNextChangeMarker
+      34: goto          39
+      37: ldc           #31                 // String VcsShowPrevChangeMarker
+      39: invokestatic  #37                 // Method com/intellij/openapi/actionSystem/ex/ActionUtil.copyFrom:(Lcom/intellij/openapi/actionSystem/AnAction;Ljava/lang/String;)Lcom/intellij/openapi/actionSystem/AnAction;
+      42: pop
+      43: nop
+      44: return
+
+  public com.intellij.openapi.actionSystem.ActionUpdateThread getActionUpdateThread();
+    Code:
+       0: getstatic     #51                 // Field com/intellij/openapi/actionSystem/ActionUpdateThread.EDT:Lcom/intellij/openapi/actionSystem/ActionUpdateThread;
+       3: areturn
+
+  public void update(com.intellij.openapi.actionSystem.AnActionEvent);
+    Code:
+       0: aload_1
+       1: ldc           #55                 // String e
+       3: invokestatic  #15                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_1
+       7: invokevirtual #61                 // Method com/intellij/openapi/actionSystem/AnActionEvent.getPresentation:()Lcom/intellij/openapi/actionSystem/Presentation;
+      10: aload_0
+      11: getfield      #21                 // Field viewer:Lcom/intellij/diff/merge/MergeThreesideViewer;
+      14: invokevirtual #65                 // Method com/intellij/diff/merge/MergeThreesideViewer.getTextSettings:()Lcom/intellij/diff/tools/util/base/TextDiffSettingsHolder$TextDiffSettings;
+      17: invokevirtual #71                 // Method com/intellij/diff/tools/util/base/TextDiffSettingsHolder$TextDiffSettings.isEnableLstGutterMarkersInMerge:()Z
+      20: invokevirtual #77                 // Method com/intellij/openapi/actionSystem/Presentation.setEnabled:(Z)V
+      23: return
+
+  public void actionPerformed(com.intellij.openapi.actionSystem.AnActionEvent);
+    Code:
+       0: aload_1
+       1: ldc           #55                 // String e
+       3: invokestatic  #15                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: getfield      #21                 // Field viewer:Lcom/intellij/diff/merge/MergeThreesideViewer;
+      10: getfield      #83                 // Field com/intellij/diff/merge/MergeThreesideViewer.myLineStatusTracker:Lcom/intellij/openapi/vcs/ex/SimpleLineStatusTracker;
+      13: invokevirtual #88                 // Method com/intellij/openapi/vcs/ex/SimpleLineStatusTracker.isValid:()Z
+      16: ifne          20
+      19: return
+      20: aload_0
+      21: getfield      #21                 // Field viewer:Lcom/intellij/diff/merge/MergeThreesideViewer;
+      24: invokevirtual #92                 // Method com/intellij/diff/merge/MergeThreesideViewer.getEditor:()Lcom/intellij/openapi/editor/ex/EditorEx;
+      27: invokeinterface #98,  1           // InterfaceMethod com/intellij/openapi/editor/ex/EditorEx.getCaretModel:()Lcom/intellij/openapi/editor/CaretModel;
+      32: invokeinterface #104,  1          // InterfaceMethod com/intellij/openapi/editor/CaretModel.getLogicalPosition:()Lcom/intellij/openapi/editor/LogicalPosition;
+      37: getfield      #110                // Field com/intellij/openapi/editor/LogicalPosition.line:I
+      40: istore_2
+      41: aload_0
+      42: getfield      #25                 // Field goToNext:Z
+      45: ifeq          62
+      48: aload_0
+      49: getfield      #21                 // Field viewer:Lcom/intellij/diff/merge/MergeThreesideViewer;
+      52: getfield      #83                 // Field com/intellij/diff/merge/MergeThreesideViewer.myLineStatusTracker:Lcom/intellij/openapi/vcs/ex/SimpleLineStatusTracker;
+      55: iload_2
+      56: invokevirtual #114                // Method com/intellij/openapi/vcs/ex/SimpleLineStatusTracker.getNextRange:(I)Lcom/intellij/openapi/vcs/ex/Range;
+      59: goto          73
+      62: aload_0
+      63: getfield      #21                 // Field viewer:Lcom/intellij/diff/merge/MergeThreesideViewer;
+      66: getfield      #83                 // Field com/intellij/diff/merge/MergeThreesideViewer.myLineStatusTracker:Lcom/intellij/openapi/vcs/ex/SimpleLineStatusTracker;
+      69: iload_2
+      70: invokevirtual #117                // Method com/intellij/openapi/vcs/ex/SimpleLineStatusTracker.getPrevRange:(I)Lcom/intellij/openapi/vcs/ex/Range;
+      73: astore_3
+      74: aload_3
+      75: ifnull        125
+      78: new           #119                // class com/intellij/diff/merge/MergeThreesideLineStatusMarkerRenderer
+      81: dup
+      82: aload_0
+      83: getfield      #21                 // Field viewer:Lcom/intellij/diff/merge/MergeThreesideViewer;
+      86: getfield      #83                 // Field com/intellij/diff/merge/MergeThreesideViewer.myLineStatusTracker:Lcom/intellij/openapi/vcs/ex/SimpleLineStatusTracker;
+      89: dup
+      90: ldc           #120                // String myLineStatusTracker
+      92: invokestatic  #123                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      95: checkcast     #125                // class com/intellij/openapi/vcs/ex/LineStatusTrackerBase
+      98: aload_0
+      99: getfield      #21                 // Field viewer:Lcom/intellij/diff/merge/MergeThreesideViewer;
+     102: invokespecial #128                // Method com/intellij/diff/merge/MergeThreesideLineStatusMarkerRenderer."<init>":(Lcom/intellij/openapi/vcs/ex/LineStatusTrackerBase;Lcom/intellij/diff/merge/MergeThreesideViewer;)V
+     105: aload_0
+     106: getfield      #21                 // Field viewer:Lcom/intellij/diff/merge/MergeThreesideViewer;
+     109: invokevirtual #92                 // Method com/intellij/diff/merge/MergeThreesideViewer.getEditor:()Lcom/intellij/openapi/editor/ex/EditorEx;
+     112: dup
+     113: ldc           #130                // String getEditor(...)
+     115: invokestatic  #123                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+     118: checkcast     #132                // class com/intellij/openapi/editor/Editor
+     121: aload_3
+     122: invokevirtual #136                // Method com/intellij/diff/merge/MergeThreesideLineStatusMarkerRenderer.scrollAndShow:(Lcom/intellij/openapi/editor/Editor;Lcom/intellij/openapi/vcs/ex/Range;)V
+     125: return
+}

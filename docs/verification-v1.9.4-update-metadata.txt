@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "version": "1.9.4",
+  "setup": "HarborGit-1.9.4-Setup-x64.exe",
+  "bytes": 128372853,
+  "sha256": "09eca87a7b5b3990742dc9caa4ab047ad37716d22a82713d01a7d6e40399c926",
+  "sha512": "ucMTa6MGUzDZrvqxQWM7zBKv0wljVsDKLG/0isCoWeEsV/lBgHxax0FJPXLyNCFQPHYArSGAr+eaX3HHtGn3Jw==",
+  "feed": {
+    "owner": "Lord-GEO",
+    "repo": "HarborGit",
+    "provider": "github",
+    "releaseType": "release",
+    "channel": "latest",
+    "updaterCacheDirName": "harbor-git-updater"
+  },
+  "metadata": {
+    "version": "1.9.4",
+    "files": [
+      {
+        "url": "HarborGit-1.9.4-Setup-x64.exe",
+        "sha512": "ucMTa6MGUzDZrvqxQWM7zBKv0wljVsDKLG/0isCoWeEsV/lBgHxax0FJPXLyNCFQPHYArSGAr+eaX3HHtGn3Jw==",
+        "size": 128372853
+      }
+    ],
+    "path": "HarborGit-1.9.4-Setup-x64.exe",
+    "sha512": "ucMTa6MGUzDZrvqxQWM7zBKv0wljVsDKLG/0isCoWeEsV/lBgHxax0FJPXLyNCFQPHYArSGAr+eaX3HHtGn3Jw==",
+    "releaseNotes": "# HarborGit v1.9.4\r\n\r\n- 冲突编辑器显示具体冲突块和结果行号，左右并排比较，突出每行内不同的字符。\r\n- 在多处冲突之间导航，逐块取用左右内容，可撤销最近一次取用并手动编辑结果。\r\n- 从分支合并或改动恢复提示直接打开冲突文件。核对结果后统一保存并暂存。\r\n",
+    "releaseDate": "2026-12-11T08:56:44.329Z"
+  },
+  "note": "Verified actual installer bytes against published metadata; no upload performed."
+}

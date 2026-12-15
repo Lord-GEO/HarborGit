@@ -1,0 +1,10 @@
+{
+  "version": "1.9.7",
+  "status": "passed",
+  "mode": "packaged",
+  "checks": [
+    "Packaged editor appended both sides to one conflict in click order. Undo restored the append arrow. A second block was resolved using one side. Exact staged file contents and synchronized panes verified."
+  ],
+  "fullRegressionRun": false,
+  "fixtureRemoved": true
+}

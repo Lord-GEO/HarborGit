@@ -1,0 +1,50 @@
+Compiled from "ThreesideMergeHighlighters.kt"
+public final class com.intellij.diff.merge.ThreesideMergeHighlighters$Companion {
+  private com.intellij.diff.merge.ThreesideMergeHighlighters$Companion();
+    Code:
+       0: aload_0
+       1: invokespecial #8                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public final com.intellij.openapi.editor.markup.GutterIconRenderer createIconRenderer$intellij_platform_diff_impl(java.lang.String, javax.swing.Icon, boolean, java.lang.Runnable);
+    Code:
+       0: aload_1
+       1: ldc           #15                 // String text
+       3: invokestatic  #21                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_2
+       7: ldc           #23                 // String icon
+       9: invokestatic  #21                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      12: aload         4
+      14: ldc           #25                 // String perform
+      16: invokestatic  #21                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      19: iload_3
+      20: ifeq          35
+      23: ldc           #27                 // String tooltip.merge.ctrl.click.to.resolve.conflict
+      25: iconst_0
+      26: anewarray     #4                  // class java/lang/Object
+      29: invokestatic  #33                 // Method com/intellij/openapi/diff/DiffBundle.message:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      32: goto          36
+      35: aconst_null
+      36: astore        5
+      38: aload_1
+      39: aload         5
+      41: invokestatic  #39                 // Method com/intellij/diff/util/DiffUtil.createTooltipText:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      44: dup
+      45: ldc           #41                 // String createTooltipText(...)
+      47: invokestatic  #44                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      50: astore        6
+      52: new           #46                 // class com/intellij/diff/merge/ThreesideMergeHighlighters$Companion$createIconRenderer$1
+      55: dup
+      56: aload_2
+      57: aload         6
+      59: aload         4
+      61: invokespecial #49                 // Method com/intellij/diff/merge/ThreesideMergeHighlighters$Companion$createIconRenderer$1."<init>":(Ljavax/swing/Icon;Ljava/lang/String;Ljava/lang/Runnable;)V
+      64: checkcast     #51                 // class com/intellij/openapi/editor/markup/GutterIconRenderer
+      67: areturn
+
+  public com.intellij.diff.merge.ThreesideMergeHighlighters$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+    Code:
+       0: aload_0
+       1: invokespecial #62                 // Method "<init>":()V
+       4: return
+}

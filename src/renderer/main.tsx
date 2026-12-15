@@ -10,5 +10,6 @@ import './tags.css';
 import './terminal.css';
 import './layout.css';
 import './bulk-selection.css';
+import './conflict-editor.css';
 
 createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);

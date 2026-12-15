@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "artifact_hashes": 3,
+  "class_and_disassembly_pairs": 19,
+  "resource_hashes": 1,
+  "local_links": 26,
+  "rea_operations_in_this_subtask": 0,
+  "ui_actions": 0,
+  "git_repository_mutations": 0,
+  "app_code_changes": 0,
+  "method": "Read-only ZIP member hashing and existing JDK javap. REA handled independently by parent investigation."
+}

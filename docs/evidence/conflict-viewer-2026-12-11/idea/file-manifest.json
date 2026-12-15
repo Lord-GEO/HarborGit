@@ -1,0 +1,137 @@
+[
+  {
+    "path": "collect.py",
+    "sha256": "ed4fdab590055f03cfa0b77ed8e091e0adafce4fc3fd205c3fddcac50041f290",
+    "bytes": 3511
+  },
+  {
+    "path": "IDEA-FINDINGS.md",
+    "sha256": "a40c670c59c91346a82c54e54a546a2d93d0e1559a20679f2a4420ebd2910237",
+    "bytes": 11653
+  },
+  {
+    "path": "javap/com.intellij.diff.merge.ApplySelectedChangesAction.txt",
+    "sha256": "5e7ae9204ff9975c0ab962246a121218793333db6085aaec0cce2a9a1a2d95f9",
+    "bytes": 6238
+  },
+  {
+    "path": "javap/com.intellij.diff.merge.ApplySelectedChangesActionBase.txt",
+    "sha256": "690307d43b2789cc43d89d3ff21801ff203c66b69d11d3ef72b35333275d7351",
+    "bytes": 18613
+  },
+  {
+    "path": "javap/com.intellij.diff.merge.IgnoreSelectedChangesSideAction.txt",
+    "sha256": "733c7223a633f7e49b6ce8d534c0ec6362c32339390c7c43ff70920aac4223d9",
+    "bytes": 6493
+  },
+  {
+    "path": "javap/com.intellij.diff.merge.MergeConflictModel.txt",
+    "sha256": "774c0f9f242f614724d2c610243096e33573cbc1fa3e527d0fce5eeb581a1a0a",
+    "bytes": 81165
+  },
+  {
+    "path": "javap/com.intellij.diff.merge.MergeDiffBuilder.txt",
+    "sha256": "2fc78c1d91286c79d4acd44c82d4b129278dbd82f6fd098a73ccde98a2c19a7c",
+    "bytes": 51083
+  },
+  {
+    "path": "javap/com.intellij.diff.merge.MergeModelBase.txt",
+    "sha256": "11cac13732b1a84590bc4942e6c96633273ef2a71f506bd31d2fa82aa0ef82ad",
+    "bytes": 37664
+  },
+  {
+    "path": "javap/com.intellij.diff.merge.MergeThreesideViewer.txt",
+    "sha256": "f7d2c2724c2535675267fe8544976b508768392e2be9567abc71585ce5941a5c",
+    "bytes": 176054
+  },
+  {
+    "path": "javap/com.intellij.diff.merge.NavigateToChangeMarkerAction.txt",
+    "sha256": "87ef416f4f64ac6728a1ca5e67f7b0f18d0d9622c2dfb921d928631f7c7cc9b5",
+    "bytes": 7805
+  },
+  {
+    "path": "javap/com.intellij.diff.merge.TextMergeChange.txt",
+    "sha256": "bec270c7f8efaae754143cdef74eaaf067386f7498616d04a1184c0ffe964df2",
+    "bytes": 13297
+  },
+  {
+    "path": "javap/com.intellij.diff.merge.TextMergeViewer$Companion.txt",
+    "sha256": "a5e6960af1baec3fd4b51545ee457d57214aed04bab34e86662b9ffc4d2339f3",
+    "bytes": 5108
+  },
+  {
+    "path": "javap/com.intellij.diff.merge.TextMergeViewer.txt",
+    "sha256": "9985d0ce5b6c1c932f35769dce87e49bb97c530feb48d84f2cdd28d940ac96a5",
+    "bytes": 22751
+  },
+  {
+    "path": "javap/com.intellij.diff.merge.ThreesideMergeHighlighters$Companion.txt",
+    "sha256": "02ef2791fd389af726acc1e3b06c7dc88af94415291747a6d8e54a30ae9dfd15",
+    "bytes": 2978
+  },
+  {
+    "path": "javap/com.intellij.diff.merge.ThreesideMergeHighlighters.txt",
+    "sha256": "b01d5f75efc5a695c5e357e90692cdc38a1f5559db01a697fb9ce662a3affd72",
+    "bytes": 38130
+  },
+  {
+    "path": "javap/com.intellij.diff.tools.simple.DiffViewerHighlighters.txt",
+    "sha256": "3ed7b99bf091d5df484380851ca3b99fee6b47e0e670a26fe1a6779edca92c51",
+    "bytes": 27586
+  },
+  {
+    "path": "javap/com.intellij.diff.tools.simple.ThreesideTextDiffViewerEx$MyPrevNextConflictIterable.txt",
+    "sha256": "f5c3a21d201191afa5842ab3f5ff018f02ec2a9e631f089cecae057bf8f7d68c",
+    "bytes": 3034
+  },
+  {
+    "path": "javap/com.intellij.diff.tools.simple.ThreesideTextDiffViewerEx$MyPrevNextDifferenceIterable.txt",
+    "sha256": "1bc7825738dbf732c708793e65a85b52f108f9ed92fa252615d785f1aa469e79",
+    "bytes": 10795
+  },
+  {
+    "path": "javap/com.intellij.diff.tools.simple.ThreesideTextDiffViewerEx$NextConflictAction.txt",
+    "sha256": "69cc1b581e4813d153be723ede639ea2fbc2ad7af89a728ae0980b29cb890567",
+    "bytes": 3378
+  },
+  {
+    "path": "javap/com.intellij.diff.tools.simple.ThreesideTextDiffViewerEx$PrevConflictAction.txt",
+    "sha256": "e218f6ccdec285eaff90cd6c0899adb833264d74263ab3322fa5cdbb9bf6ec76",
+    "bytes": 3382
+  },
+  {
+    "path": "javap/com.intellij.diff.tools.simple.ThreesideTextDiffViewerEx.txt",
+    "sha256": "ce6012655704821680d0229a2f22fa3046c68d2de33dadcb9abc75205795a794",
+    "bytes": 40000
+  },
+  {
+    "path": "javap-provenance.json",
+    "sha256": "54bc7a52df002c902811af24ff7318abd455f05acb2fa6499930c6cbdc490e81",
+    "bytes": 14957
+  },
+  {
+    "path": "resource-excerpts.json",
+    "sha256": "22ca0be31bb49b17c992afcfad089c10e8e873d00135b5ee377e8291b4d5b9be",
+    "bytes": 13183
+  },
+  {
+    "path": "source-identities.json",
+    "sha256": "a1a3970fdb8e8d996d078ecde433d2cffcd30a0ddb066c5b6125e41a11f52eb7",
+    "bytes": 646
+  },
+  {
+    "path": "tool-identity.json",
+    "sha256": "b4d726201afa03b559c4640bf69d949991ab512471b18f85765ee5fb11a0f8f6",
+    "bytes": 184
+  },
+  {
+    "path": "verification.json",
+    "sha256": "9e8f0717087f56dd4dddcb25ad5036f1fea4aa819592f41bd57ae4382fe8a2aa",
+    "bytes": 372
+  },
+  {
+    "path": "verify.py",
+    "sha256": "9c02f9f8f25185a8104837e7b53b12f1ee2dbdf7f40ff08e544eae4a9c36a5d2",
+    "bytes": 1733
+  }
+]

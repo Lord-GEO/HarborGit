@@ -1,0 +1,569 @@
+Compiled from "ThreesideMergeHighlighters.kt"
+public final class com.intellij.diff.merge.ThreesideMergeHighlighters extends com.intellij.diff.tools.simple.DiffViewerHighlighters {
+  public static final com.intellij.diff.merge.ThreesideMergeHighlighters$Companion Companion;
+
+  private final com.intellij.diff.merge.TextMergeChange change;
+
+  private final com.intellij.diff.merge.MergeThreesideViewer viewer;
+
+  private com.intellij.diff.tools.util.text.MergeInnerDifferences innerFragments;
+
+  public com.intellij.diff.merge.ThreesideMergeHighlighters(com.intellij.diff.merge.TextMergeChange, com.intellij.diff.tools.util.text.MergeInnerDifferences, com.intellij.diff.merge.MergeThreesideViewer);
+    Code:
+       0: aload_1
+       1: ldc           #10                 // String change
+       3: invokestatic  #16                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_3
+       7: ldc           #18                 // String viewer
+       9: invokestatic  #16                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      12: aload_0
+      13: aload_1
+      14: checkcast     #20                 // class com/intellij/diff/tools/simple/ThreesideDiffChangeBase
+      17: aload_2
+      18: new           #22                 // class com/intellij/diff/merge/ThreesideMergeHighlighters$1
+      21: dup
+      22: aload_3
+      23: invokespecial #25                 // Method com/intellij/diff/merge/ThreesideMergeHighlighters$1."<init>":(Ljava/lang/Object;)V
+      26: checkcast     #27                 // class kotlin/jvm/functions/Function1
+      29: invokespecial #30                 // Method com/intellij/diff/tools/simple/DiffViewerHighlighters."<init>":(Lcom/intellij/diff/tools/simple/ThreesideDiffChangeBase;Lcom/intellij/diff/tools/util/text/MergeInnerDifferences;Lkotlin/jvm/functions/Function1;)V
+      32: aload_0
+      33: aload_1
+      34: putfield      #33                 // Field change:Lcom/intellij/diff/merge/TextMergeChange;
+      37: aload_0
+      38: aload_3
+      39: putfield      #36                 // Field viewer:Lcom/intellij/diff/merge/MergeThreesideViewer;
+      42: nop
+      43: aload_0
+      44: invokevirtual #40                 // Method reinstallAll:()V
+      47: nop
+      48: return
+
+  public com.intellij.diff.merge.ThreesideMergeHighlighters(com.intellij.diff.merge.TextMergeChange, com.intellij.diff.tools.util.text.MergeInnerDifferences, com.intellij.diff.merge.MergeThreesideViewer, int, kotlin.jvm.internal.DefaultConstructorMarker);
+    Code:
+       0: iload         4
+       2: iconst_2
+       3: iand
+       4: ifeq          9
+       7: aconst_null
+       8: astore_2
+       9: aload_0
+      10: aload_1
+      11: aload_2
+      12: aload_3
+      13: invokespecial #47                 // Method "<init>":(Lcom/intellij/diff/merge/TextMergeChange;Lcom/intellij/diff/tools/util/text/MergeInnerDifferences;Lcom/intellij/diff/merge/MergeThreesideViewer;)V
+      16: return
+
+  protected com.intellij.diff.merge.TextMergeChange getChange();
+    Code:
+       0: aload_0
+       1: getfield      #33                 // Field change:Lcom/intellij/diff/merge/TextMergeChange;
+       4: areturn
+
+  public com.intellij.diff.tools.util.text.MergeInnerDifferences getInnerFragments();
+    Code:
+       0: aload_0
+       1: getfield      #53                 // Field innerFragments:Lcom/intellij/diff/tools/util/text/MergeInnerDifferences;
+       4: areturn
+
+  public void setInnerFragments(com.intellij.diff.tools.util.text.MergeInnerDifferences);
+    Code:
+       0: aload_0
+       1: getfield      #53                 // Field innerFragments:Lcom/intellij/diff/tools/util/text/MergeInnerDifferences;
+       4: ifnonnull     12
+       7: aload_1
+       8: ifnonnull     12
+      11: return
+      12: aload_0
+      13: aload_1
+      14: putfield      #53                 // Field innerFragments:Lcom/intellij/diff/tools/util/text/MergeInnerDifferences;
+      17: aload_0
+      18: invokevirtual #40                 // Method reinstallAll:()V
+      21: aload_0
+      22: invokevirtual #59                 // Method destroyInnerHighlighters:()V
+      25: aload_0
+      26: invokevirtual #62                 // Method installInnerHighlighters:()V
+      29: return
+
+  public void reinstallAll();
+    Code:
+       0: aload_0
+       1: invokevirtual #65                 // Method destroyHighlighters:()V
+       4: aload_0
+       5: invokevirtual #68                 // Method installHighlighters:()V
+       8: aload_0
+       9: invokevirtual #71                 // Method destroyOperations:()V
+      12: aload_0
+      13: invokevirtual #74                 // Method installOperations:()V
+      16: aload_0
+      17: getfield      #36                 // Field viewer:Lcom/intellij/diff/merge/MergeThreesideViewer;
+      20: invokevirtual #79                 // Method com/intellij/diff/merge/MergeThreesideViewer.repaintDividers:()V
+      23: return
+
+  public void installOperations();
+    Code:
+       0: aload_0
+       1: getfield      #36                 // Field viewer:Lcom/intellij/diff/merge/MergeThreesideViewer;
+       4: invokevirtual #83                 // Method com/intellij/diff/merge/MergeThreesideViewer.isExternalOperationInProgress:()Z
+       7: ifeq          11
+      10: return
+      11: aload_0
+      12: aload_0
+      13: invokespecial #87                 // Method createResolveOperation:()Lcom/intellij/diff/util/DiffGutterOperation;
+      16: invokevirtual #91                 // Method addOperation:(Lcom/intellij/diff/util/DiffGutterOperation;)V
+      19: aload_0
+      20: aload_0
+      21: getstatic     #97                 // Field com/intellij/diff/util/Side.LEFT:Lcom/intellij/diff/util/Side;
+      24: getstatic     #103                // Field com/intellij/diff/merge/ThreesideMergeHighlighters$OperationType.APPLY:Lcom/intellij/diff/merge/ThreesideMergeHighlighters$OperationType;
+      27: invokespecial #107                // Method createAcceptOperation:(Lcom/intellij/diff/util/Side;Lcom/intellij/diff/merge/ThreesideMergeHighlighters$OperationType;)Lcom/intellij/diff/util/DiffGutterOperation;
+      30: invokevirtual #91                 // Method addOperation:(Lcom/intellij/diff/util/DiffGutterOperation;)V
+      33: aload_0
+      34: aload_0
+      35: getstatic     #97                 // Field com/intellij/diff/util/Side.LEFT:Lcom/intellij/diff/util/Side;
+      38: getstatic     #110                // Field com/intellij/diff/merge/ThreesideMergeHighlighters$OperationType.IGNORE:Lcom/intellij/diff/merge/ThreesideMergeHighlighters$OperationType;
+      41: invokespecial #107                // Method createAcceptOperation:(Lcom/intellij/diff/util/Side;Lcom/intellij/diff/merge/ThreesideMergeHighlighters$OperationType;)Lcom/intellij/diff/util/DiffGutterOperation;
+      44: invokevirtual #91                 // Method addOperation:(Lcom/intellij/diff/util/DiffGutterOperation;)V
+      47: aload_0
+      48: aload_0
+      49: getstatic     #113                // Field com/intellij/diff/util/Side.RIGHT:Lcom/intellij/diff/util/Side;
+      52: getstatic     #103                // Field com/intellij/diff/merge/ThreesideMergeHighlighters$OperationType.APPLY:Lcom/intellij/diff/merge/ThreesideMergeHighlighters$OperationType;
+      55: invokespecial #107                // Method createAcceptOperation:(Lcom/intellij/diff/util/Side;Lcom/intellij/diff/merge/ThreesideMergeHighlighters$OperationType;)Lcom/intellij/diff/util/DiffGutterOperation;
+      58: invokevirtual #91                 // Method addOperation:(Lcom/intellij/diff/util/DiffGutterOperation;)V
+      61: aload_0
+      62: aload_0
+      63: getstatic     #113                // Field com/intellij/diff/util/Side.RIGHT:Lcom/intellij/diff/util/Side;
+      66: getstatic     #110                // Field com/intellij/diff/merge/ThreesideMergeHighlighters$OperationType.IGNORE:Lcom/intellij/diff/merge/ThreesideMergeHighlighters$OperationType;
+      69: invokespecial #107                // Method createAcceptOperation:(Lcom/intellij/diff/util/Side;Lcom/intellij/diff/merge/ThreesideMergeHighlighters$OperationType;)Lcom/intellij/diff/util/DiffGutterOperation;
+      72: invokevirtual #91                 // Method addOperation:(Lcom/intellij/diff/util/DiffGutterOperation;)V
+      75: aload_0
+      76: aload_0
+      77: invokespecial #116                // Method createResetOperation:()Lcom/intellij/diff/util/DiffGutterOperation;
+      80: invokevirtual #91                 // Method addOperation:(Lcom/intellij/diff/util/DiffGutterOperation;)V
+      83: return
+
+  private final com.intellij.diff.util.DiffGutterOperation createOperation(com.intellij.diff.util.ThreeSide, com.intellij.diff.util.DiffGutterOperation$ModifiersRendererBuilder);
+    Code:
+       0: aload_0
+       1: invokevirtual #120                // Method getChange:()Lcom/intellij/diff/merge/TextMergeChange;
+       4: aload_1
+       5: invokevirtual #126                // Method com/intellij/diff/merge/TextMergeChange.isResolved:(Lcom/intellij/diff/util/ThreeSide;)Z
+       8: ifeq          13
+      11: aconst_null
+      12: areturn
+      13: aload_0
+      14: getfield      #36                 // Field viewer:Lcom/intellij/diff/merge/MergeThreesideViewer;
+      17: aload_1
+      18: invokevirtual #130                // Method com/intellij/diff/merge/MergeThreesideViewer.getEditor:(Lcom/intellij/diff/util/ThreeSide;)Lcom/intellij/openapi/editor/ex/EditorEx;
+      21: dup
+      22: ldc           #132                // String getEditor(...)
+      24: invokestatic  #135                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      27: astore_3
+      28: aload_3
+      29: checkcast     #137                // class com/intellij/openapi/editor/Editor
+      32: aload_0
+      33: invokevirtual #120                // Method getChange:()Lcom/intellij/diff/merge/TextMergeChange;
+      36: aload_1
+      37: invokevirtual #141                // Method com/intellij/diff/merge/TextMergeChange.getStartLine:(Lcom/intellij/diff/util/ThreeSide;)I
+      40: invokestatic  #147                // Method com/intellij/diff/util/DiffGutterOperation.lineToOffset:(Lcom/intellij/openapi/editor/Editor;I)I
+      43: istore        4
+      45: new           #149                // class com/intellij/diff/util/DiffGutterOperation$WithModifiers
+      48: dup
+      49: aload_3
+      50: checkcast     #137                // class com/intellij/openapi/editor/Editor
+      53: iload         4
+      55: aload_0
+      56: getfield      #36                 // Field viewer:Lcom/intellij/diff/merge/MergeThreesideViewer;
+      59: invokevirtual #153                // Method com/intellij/diff/merge/MergeThreesideViewer.getModifierProvider:()Lcom/intellij/diff/tools/util/KeyboardModifierListener;
+      62: aload_2
+      63: invokespecial #156                // Method com/intellij/diff/util/DiffGutterOperation$WithModifiers."<init>":(Lcom/intellij/openapi/editor/Editor;ILcom/intellij/diff/tools/util/KeyboardModifierListener;Lcom/intellij/diff/util/DiffGutterOperation$ModifiersRendererBuilder;)V
+      66: checkcast     #143                // class com/intellij/diff/util/DiffGutterOperation
+      69: areturn
+
+  private final com.intellij.diff.util.DiffGutterOperation createResolveOperation();
+    Code:
+       0: aload_0
+       1: getstatic     #169                // Field com/intellij/diff/util/ThreeSide.BASE:Lcom/intellij/diff/util/ThreeSide;
+       4: aload_0
+       5: invokedynamic #187,  0            // InvokeDynamic #0:createRenderer:(Lcom/intellij/diff/merge/ThreesideMergeHighlighters;)Lcom/intellij/diff/util/DiffGutterOperation$ModifiersRendererBuilder;
+      10: invokespecial #189                // Method createOperation:(Lcom/intellij/diff/util/ThreeSide;Lcom/intellij/diff/util/DiffGutterOperation$ModifiersRendererBuilder;)Lcom/intellij/diff/util/DiffGutterOperation;
+      13: areturn
+
+  private final com.intellij.diff.util.DiffGutterOperation createAcceptOperation(com.intellij.diff.util.Side, com.intellij.diff.merge.ThreesideMergeHighlighters$OperationType);
+    Code:
+       0: aload_1
+       1: getstatic     #191                // Field com/intellij/diff/util/ThreeSide.LEFT:Lcom/intellij/diff/util/ThreeSide;
+       4: getstatic     #193                // Field com/intellij/diff/util/ThreeSide.RIGHT:Lcom/intellij/diff/util/ThreeSide;
+       7: invokevirtual #197                // Method com/intellij/diff/util/Side.select:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      10: checkcast     #166                // class com/intellij/diff/util/ThreeSide
+      13: astore_3
+      14: aload_0
+      15: aload_3
+      16: aload_0
+      17: aload_1
+      18: aload_2
+      19: invokedynamic #205,  0            // InvokeDynamic #1:createRenderer:(Lcom/intellij/diff/merge/ThreesideMergeHighlighters;Lcom/intellij/diff/util/Side;Lcom/intellij/diff/merge/ThreesideMergeHighlighters$OperationType;)Lcom/intellij/diff/util/DiffGutterOperation$ModifiersRendererBuilder;
+      24: invokespecial #189                // Method createOperation:(Lcom/intellij/diff/util/ThreeSide;Lcom/intellij/diff/util/DiffGutterOperation$ModifiersRendererBuilder;)Lcom/intellij/diff/util/DiffGutterOperation;
+      27: areturn
+
+  private final com.intellij.diff.util.DiffGutterOperation createResetOperation();
+    Code:
+       0: aload_0
+       1: invokevirtual #120                // Method getChange:()Lcom/intellij/diff/merge/TextMergeChange;
+       4: invokevirtual #209                // Method com/intellij/diff/merge/TextMergeChange.isResolved:()Z
+       7: ifeq          20
+      10: aload_0
+      11: invokevirtual #120                // Method getChange:()Lcom/intellij/diff/merge/TextMergeChange;
+      14: invokevirtual #212                // Method com/intellij/diff/merge/TextMergeChange.isResolvedWithAI:()Z
+      17: ifne          22
+      20: aconst_null
+      21: areturn
+      22: aload_0
+      23: getfield      #36                 // Field viewer:Lcom/intellij/diff/merge/MergeThreesideViewer;
+      26: getstatic     #169                // Field com/intellij/diff/util/ThreeSide.BASE:Lcom/intellij/diff/util/ThreeSide;
+      29: invokevirtual #130                // Method com/intellij/diff/merge/MergeThreesideViewer.getEditor:(Lcom/intellij/diff/util/ThreeSide;)Lcom/intellij/openapi/editor/ex/EditorEx;
+      32: dup
+      33: ldc           #132                // String getEditor(...)
+      35: invokestatic  #135                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      38: astore_1
+      39: aload_1
+      40: checkcast     #137                // class com/intellij/openapi/editor/Editor
+      43: aload_0
+      44: invokevirtual #120                // Method getChange:()Lcom/intellij/diff/merge/TextMergeChange;
+      47: getstatic     #169                // Field com/intellij/diff/util/ThreeSide.BASE:Lcom/intellij/diff/util/ThreeSide;
+      50: invokevirtual #141                // Method com/intellij/diff/merge/TextMergeChange.getStartLine:(Lcom/intellij/diff/util/ThreeSide;)I
+      53: invokestatic  #147                // Method com/intellij/diff/util/DiffGutterOperation.lineToOffset:(Lcom/intellij/openapi/editor/Editor;I)I
+      56: istore_2
+      57: new           #214                // class com/intellij/diff/util/DiffGutterOperation$Simple
+      60: dup
+      61: aload_1
+      62: checkcast     #137                // class com/intellij/openapi/editor/Editor
+      65: iload_2
+      66: aload_0
+      67: invokedynamic #224,  0            // InvokeDynamic #2:createRenderer:(Lcom/intellij/diff/merge/ThreesideMergeHighlighters;)Lcom/intellij/diff/util/DiffGutterOperation$RendererBuilder;
+      72: invokespecial #227                // Method com/intellij/diff/util/DiffGutterOperation$Simple."<init>":(Lcom/intellij/openapi/editor/Editor;ILcom/intellij/diff/util/DiffGutterOperation$RendererBuilder;)V
+      75: checkcast     #143                // class com/intellij/diff/util/DiffGutterOperation
+      78: areturn
+
+  private final com.intellij.openapi.editor.markup.GutterIconRenderer createApplyRenderer(com.intellij.diff.util.Side, boolean);
+    Code:
+       0: aload_0
+       1: invokevirtual #120                // Method getChange:()Lcom/intellij/diff/merge/TextMergeChange;
+       4: aload_1
+       5: invokevirtual #232                // Method com/intellij/diff/merge/TextMergeChange.isResolved:(Lcom/intellij/diff/util/Side;)Z
+       8: ifeq          13
+      11: aconst_null
+      12: areturn
+      13: aload_0
+      14: invokevirtual #120                // Method getChange:()Lcom/intellij/diff/merge/TextMergeChange;
+      17: invokevirtual #235                // Method com/intellij/diff/merge/TextMergeChange.isOnesideAppliedConflict:()Z
+      20: ifeq          30
+      23: aload_1
+      24: invokestatic  #241                // Method com/intellij/diff/util/DiffUtil.getArrowDownIcon:(Lcom/intellij/diff/util/Side;)Ljavax/swing/Icon;
+      27: goto          34
+      30: aload_1
+      31: invokestatic  #244                // Method com/intellij/diff/util/DiffUtil.getArrowIcon:(Lcom/intellij/diff/util/Side;)Ljavax/swing/Icon;
+      34: astore        4
+      36: aload         4
+      38: invokestatic  #247                // Method kotlin/jvm/internal/Intrinsics.checkNotNull:(Ljava/lang/Object;)V
+      41: aload         4
+      43: astore_3
+      44: getstatic     #251                // Field Companion:Lcom/intellij/diff/merge/ThreesideMergeHighlighters$Companion;
+      47: ldc           #253                // String action.presentation.diff.accept.text
+      49: iconst_0
+      50: anewarray     #255                // class java/lang/Object
+      53: invokestatic  #261                // Method com/intellij/openapi/diff/DiffBundle.message:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      56: dup
+      57: ldc_w         #263                // String message(...)
+      60: invokestatic  #135                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      63: aload_3
+      64: aload_0
+      65: invokevirtual #120                // Method getChange:()Lcom/intellij/diff/merge/TextMergeChange;
+      68: invokevirtual #266                // Method com/intellij/diff/merge/TextMergeChange.isConflict:()Z
+      71: aload_0
+      72: aload_1
+      73: iload_2
+      74: invokedynamic #276,  0            // InvokeDynamic #3:run:(Lcom/intellij/diff/merge/ThreesideMergeHighlighters;Lcom/intellij/diff/util/Side;Z)Ljava/lang/Runnable;
+      79: invokevirtual #282                // Method com/intellij/diff/merge/ThreesideMergeHighlighters$Companion.createIconRenderer$intellij_platform_diff_impl:(Ljava/lang/String;Ljavax/swing/Icon;ZLjava/lang/Runnable;)Lcom/intellij/openapi/editor/markup/GutterIconRenderer;
+      82: areturn
+
+  private final com.intellij.openapi.editor.markup.GutterIconRenderer createIgnoreRenderer(com.intellij.diff.util.Side, boolean);
+    Code:
+       0: aload_0
+       1: invokevirtual #120                // Method getChange:()Lcom/intellij/diff/merge/TextMergeChange;
+       4: aload_1
+       5: invokevirtual #232                // Method com/intellij/diff/merge/TextMergeChange.isResolved:(Lcom/intellij/diff/util/Side;)Z
+       8: ifeq          13
+      11: aconst_null
+      12: areturn
+      13: getstatic     #251                // Field Companion:Lcom/intellij/diff/merge/ThreesideMergeHighlighters$Companion;
+      16: ldc_w         #291                // String action.presentation.merge.ignore.text
+      19: iconst_0
+      20: anewarray     #255                // class java/lang/Object
+      23: invokestatic  #261                // Method com/intellij/openapi/diff/DiffBundle.message:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      26: dup
+      27: ldc_w         #263                // String message(...)
+      30: invokestatic  #135                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      33: getstatic     #296                // Field com/intellij/icons/AllIcons$Diff.Remove:Ljavax/swing/Icon;
+      36: dup
+      37: ldc_w         #297                // String Remove
+      40: invokestatic  #135                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      43: aload_0
+      44: invokevirtual #120                // Method getChange:()Lcom/intellij/diff/merge/TextMergeChange;
+      47: invokevirtual #266                // Method com/intellij/diff/merge/TextMergeChange.isConflict:()Z
+      50: aload_0
+      51: aload_1
+      52: iload_2
+      53: invokedynamic #302,  0            // InvokeDynamic #4:run:(Lcom/intellij/diff/merge/ThreesideMergeHighlighters;Lcom/intellij/diff/util/Side;Z)Ljava/lang/Runnable;
+      58: invokevirtual #282                // Method com/intellij/diff/merge/ThreesideMergeHighlighters$Companion.createIconRenderer$intellij_platform_diff_impl:(Ljava/lang/String;Ljavax/swing/Icon;ZLjava/lang/Runnable;)Lcom/intellij/openapi/editor/markup/GutterIconRenderer;
+      61: areturn
+
+  private final com.intellij.openapi.editor.markup.GutterIconRenderer createResolveRenderer();
+    Code:
+       0: aload_0
+       1: invokevirtual #120                // Method getChange:()Lcom/intellij/diff/merge/TextMergeChange;
+       4: invokevirtual #266                // Method com/intellij/diff/merge/TextMergeChange.isConflict:()Z
+       7: ifeq          33
+      10: aload_0
+      11: getfield      #36                 // Field viewer:Lcom/intellij/diff/merge/MergeThreesideViewer;
+      14: invokevirtual #307                // Method com/intellij/diff/merge/MergeThreesideViewer.getModel:()Lcom/intellij/diff/merge/MergeConflictModel;
+      17: aload_0
+      18: invokevirtual #120                // Method getChange:()Lcom/intellij/diff/merge/TextMergeChange;
+      21: invokevirtual #311                // Method com/intellij/diff/merge/TextMergeChange.getIndex:()I
+      24: getstatic     #169                // Field com/intellij/diff/util/ThreeSide.BASE:Lcom/intellij/diff/util/ThreeSide;
+      27: invokevirtual #317                // Method com/intellij/diff/merge/MergeConflictModel.canResolveChangeAutomatically:(ILcom/intellij/diff/util/ThreeSide;)Z
+      30: ifne          35
+      33: aconst_null
+      34: areturn
+      35: getstatic     #251                // Field Companion:Lcom/intellij/diff/merge/ThreesideMergeHighlighters$Companion;
+      38: ldc_w         #319                // String action.presentation.merge.resolve.text
+      41: iconst_0
+      42: anewarray     #255                // class java/lang/Object
+      45: invokestatic  #261                // Method com/intellij/openapi/diff/DiffBundle.message:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      48: dup
+      49: ldc_w         #263                // String message(...)
+      52: invokestatic  #135                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      55: getstatic     #322                // Field com/intellij/icons/AllIcons$Diff.MagicResolve:Ljavax/swing/Icon;
+      58: dup
+      59: ldc_w         #323                // String MagicResolve
+      62: invokestatic  #135                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      65: iconst_0
+      66: aload_0
+      67: invokedynamic #331,  0            // InvokeDynamic #5:run:(Lcom/intellij/diff/merge/ThreesideMergeHighlighters;)Ljava/lang/Runnable;
+      72: invokevirtual #282                // Method com/intellij/diff/merge/ThreesideMergeHighlighters$Companion.createIconRenderer$intellij_platform_diff_impl:(Ljava/lang/String;Ljavax/swing/Icon;ZLjava/lang/Runnable;)Lcom/intellij/openapi/editor/markup/GutterIconRenderer;
+      75: areturn
+
+  private static final com.intellij.openapi.editor.markup.GutterIconRenderer createResolveOperation$lambda$0(com.intellij.diff.merge.ThreesideMergeHighlighters, boolean, boolean, boolean);
+    Code:
+       0: aload_0
+       1: invokespecial #333                // Method createResolveRenderer:()Lcom/intellij/openapi/editor/markup/GutterIconRenderer;
+       4: areturn
+
+  private static final com.intellij.openapi.editor.markup.GutterIconRenderer createAcceptOperation$lambda$0(com.intellij.diff.merge.ThreesideMergeHighlighters, com.intellij.diff.util.Side, com.intellij.diff.merge.ThreesideMergeHighlighters$OperationType, boolean, boolean, boolean);
+    Code:
+       0: aload_0
+       1: invokevirtual #120                // Method getChange:()Lcom/intellij/diff/merge/TextMergeChange;
+       4: aload_1
+       5: invokevirtual #337                // Method com/intellij/diff/merge/TextMergeChange.isChange:(Lcom/intellij/diff/util/Side;)Z
+       8: ifne          13
+      11: aconst_null
+      12: areturn
+      13: aload_2
+      14: getstatic     #103                // Field com/intellij/diff/merge/ThreesideMergeHighlighters$OperationType.APPLY:Lcom/intellij/diff/merge/ThreesideMergeHighlighters$OperationType;
+      17: if_acmpne     27
+      20: aload_0
+      21: aload_1
+      22: iload_3
+      23: invokespecial #339                // Method createApplyRenderer:(Lcom/intellij/diff/util/Side;Z)Lcom/intellij/openapi/editor/markup/GutterIconRenderer;
+      26: areturn
+      27: aload_0
+      28: aload_1
+      29: iload_3
+      30: invokespecial #341                // Method createIgnoreRenderer:(Lcom/intellij/diff/util/Side;Z)Lcom/intellij/openapi/editor/markup/GutterIconRenderer;
+      33: areturn
+
+  private static final void createResetOperation$lambda$0$0$0(com.intellij.diff.merge.ThreesideMergeHighlighters);
+    Code:
+       0: aload_0
+       1: getfield      #36                 // Field viewer:Lcom/intellij/diff/merge/MergeThreesideViewer;
+       4: invokevirtual #307                // Method com/intellij/diff/merge/MergeThreesideViewer.getModel:()Lcom/intellij/diff/merge/MergeConflictModel;
+       7: dup
+       8: ldc_w         #347                // String getModel(...)
+      11: invokestatic  #135                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      14: aload_0
+      15: invokevirtual #120                // Method getChange:()Lcom/intellij/diff/merge/TextMergeChange;
+      18: invokevirtual #311                // Method com/intellij/diff/merge/TextMergeChange.getIndex:()I
+      21: iconst_0
+      22: iconst_2
+      23: aconst_null
+      24: invokestatic  #351                // Method com/intellij/diff/merge/MergeConflictModel.resetResolvedChange$default:(Lcom/intellij/diff/merge/MergeConflictModel;IZILjava/lang/Object;)V
+      27: return
+
+  private static final void createResetOperation$lambda$0$0(com.intellij.diff.merge.ThreesideMergeHighlighters);
+    Code:
+       0: aload_0
+       1: getfield      #36                 // Field viewer:Lcom/intellij/diff/merge/MergeThreesideViewer;
+       4: ldc_w         #354                // String merge.dialog.reset.change.command
+       7: iconst_0
+       8: anewarray     #255                // class java/lang/Object
+      11: invokestatic  #261                // Method com/intellij/openapi/diff/DiffBundle.message:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      14: iconst_1
+      15: anewarray     #122                // class com/intellij/diff/merge/TextMergeChange
+      18: astore_1
+      19: aload_1
+      20: iconst_0
+      21: aload_0
+      22: invokevirtual #120                // Method getChange:()Lcom/intellij/diff/merge/TextMergeChange;
+      25: aastore
+      26: aload_1
+      27: invokestatic  #360                // Method kotlin/collections/CollectionsKt.mutableListOf:([Ljava/lang/Object;)Ljava/util/List;
+      30: aload_0
+      31: invokedynamic #364,  0            // InvokeDynamic #6:run:(Lcom/intellij/diff/merge/ThreesideMergeHighlighters;)Ljava/lang/Runnable;
+      36: invokevirtual #368                // Method com/intellij/diff/merge/MergeThreesideViewer.executeMergeCommand:(Ljava/lang/String;Ljava/util/List;Ljava/lang/Runnable;)Z
+      39: pop
+      40: return
+
+  private static final com.intellij.openapi.editor.markup.GutterIconRenderer createResetOperation$lambda$0(com.intellij.diff.merge.ThreesideMergeHighlighters);
+    Code:
+       0: getstatic     #251                // Field Companion:Lcom/intellij/diff/merge/ThreesideMergeHighlighters$Companion;
+       3: ldc_w         #370                // String action.presentation.diff.revert.text
+       6: iconst_0
+       7: anewarray     #255                // class java/lang/Object
+      10: invokestatic  #261                // Method com/intellij/openapi/diff/DiffBundle.message:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      13: dup
+      14: ldc_w         #263                // String message(...)
+      17: invokestatic  #135                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      20: getstatic     #373                // Field com/intellij/icons/AllIcons$Diff.Revert:Ljavax/swing/Icon;
+      23: dup
+      24: ldc_w         #374                // String Revert
+      27: invokestatic  #135                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      30: iconst_0
+      31: aload_0
+      32: invokedynamic #378,  0            // InvokeDynamic #7:run:(Lcom/intellij/diff/merge/ThreesideMergeHighlighters;)Ljava/lang/Runnable;
+      37: invokevirtual #282                // Method com/intellij/diff/merge/ThreesideMergeHighlighters$Companion.createIconRenderer$intellij_platform_diff_impl:(Ljava/lang/String;Ljavax/swing/Icon;ZLjava/lang/Runnable;)Lcom/intellij/openapi/editor/markup/GutterIconRenderer;
+      40: areturn
+
+  private static final void createApplyRenderer$lambda$0$0(com.intellij.diff.merge.ThreesideMergeHighlighters, com.intellij.diff.util.Side, boolean);
+    Code:
+       0: aload_0
+       1: getfield      #36                 // Field viewer:Lcom/intellij/diff/merge/MergeThreesideViewer;
+       4: aload_0
+       5: invokevirtual #120                // Method getChange:()Lcom/intellij/diff/merge/TextMergeChange;
+       8: aload_1
+       9: iload_2
+      10: invokevirtual #383                // Method com/intellij/diff/merge/MergeThreesideViewer.replaceSingleChange:(Lcom/intellij/diff/merge/TextMergeChange;Lcom/intellij/diff/util/Side;Z)V
+      13: return
+
+  private static final void createApplyRenderer$lambda$0(com.intellij.diff.merge.ThreesideMergeHighlighters, com.intellij.diff.util.Side, boolean);
+    Code:
+       0: aload_0
+       1: getfield      #36                 // Field viewer:Lcom/intellij/diff/merge/MergeThreesideViewer;
+       4: ldc_w         #387                // String merge.dialog.accept.change.command
+       7: iconst_0
+       8: anewarray     #255                // class java/lang/Object
+      11: invokestatic  #261                // Method com/intellij/openapi/diff/DiffBundle.message:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      14: iconst_1
+      15: anewarray     #122                // class com/intellij/diff/merge/TextMergeChange
+      18: astore_3
+      19: aload_3
+      20: iconst_0
+      21: aload_0
+      22: invokevirtual #120                // Method getChange:()Lcom/intellij/diff/merge/TextMergeChange;
+      25: aastore
+      26: aload_3
+      27: invokestatic  #360                // Method kotlin/collections/CollectionsKt.mutableListOf:([Ljava/lang/Object;)Ljava/util/List;
+      30: aload_0
+      31: aload_1
+      32: iload_2
+      33: invokedynamic #391,  0            // InvokeDynamic #8:run:(Lcom/intellij/diff/merge/ThreesideMergeHighlighters;Lcom/intellij/diff/util/Side;Z)Ljava/lang/Runnable;
+      38: invokevirtual #368                // Method com/intellij/diff/merge/MergeThreesideViewer.executeMergeCommand:(Ljava/lang/String;Ljava/util/List;Ljava/lang/Runnable;)Z
+      41: pop
+      42: return
+
+  private static final void createIgnoreRenderer$lambda$0$0(com.intellij.diff.merge.ThreesideMergeHighlighters, com.intellij.diff.util.Side, boolean);
+    Code:
+       0: aload_0
+       1: getfield      #36                 // Field viewer:Lcom/intellij/diff/merge/MergeThreesideViewer;
+       4: invokevirtual #307                // Method com/intellij/diff/merge/MergeThreesideViewer.getModel:()Lcom/intellij/diff/merge/MergeConflictModel;
+       7: aload_0
+       8: invokevirtual #120                // Method getChange:()Lcom/intellij/diff/merge/TextMergeChange;
+      11: invokevirtual #311                // Method com/intellij/diff/merge/TextMergeChange.getIndex:()I
+      14: aload_1
+      15: iload_2
+      16: invokevirtual #396                // Method com/intellij/diff/merge/MergeConflictModel.ignoreChange:(ILcom/intellij/diff/util/Side;Z)V
+      19: return
+
+  private static final void createIgnoreRenderer$lambda$0(com.intellij.diff.merge.ThreesideMergeHighlighters, com.intellij.diff.util.Side, boolean);
+    Code:
+       0: aload_0
+       1: getfield      #36                 // Field viewer:Lcom/intellij/diff/merge/MergeThreesideViewer;
+       4: ldc_w         #398                // String merge.dialog.ignore.change.command
+       7: iconst_0
+       8: anewarray     #255                // class java/lang/Object
+      11: invokestatic  #261                // Method com/intellij/openapi/diff/DiffBundle.message:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      14: iconst_1
+      15: anewarray     #122                // class com/intellij/diff/merge/TextMergeChange
+      18: astore_3
+      19: aload_3
+      20: iconst_0
+      21: aload_0
+      22: invokevirtual #120                // Method getChange:()Lcom/intellij/diff/merge/TextMergeChange;
+      25: aastore
+      26: aload_3
+      27: invokestatic  #360                // Method kotlin/collections/CollectionsKt.mutableListOf:([Ljava/lang/Object;)Ljava/util/List;
+      30: aload_0
+      31: aload_1
+      32: iload_2
+      33: invokedynamic #402,  0            // InvokeDynamic #9:run:(Lcom/intellij/diff/merge/ThreesideMergeHighlighters;Lcom/intellij/diff/util/Side;Z)Ljava/lang/Runnable;
+      38: invokevirtual #368                // Method com/intellij/diff/merge/MergeThreesideViewer.executeMergeCommand:(Ljava/lang/String;Ljava/util/List;Ljava/lang/Runnable;)Z
+      41: pop
+      42: return
+
+  private static final void createResolveRenderer$lambda$0$0(com.intellij.diff.merge.ThreesideMergeHighlighters);
+    Code:
+       0: aload_0
+       1: getfield      #36                 // Field viewer:Lcom/intellij/diff/merge/MergeThreesideViewer;
+       4: aload_0
+       5: invokevirtual #120                // Method getChange:()Lcom/intellij/diff/merge/TextMergeChange;
+       8: getstatic     #169                // Field com/intellij/diff/util/ThreeSide.BASE:Lcom/intellij/diff/util/ThreeSide;
+      11: invokevirtual #407                // Method com/intellij/diff/merge/MergeThreesideViewer.resolveSingleChangeAutomatically:(Lcom/intellij/diff/merge/TextMergeChange;Lcom/intellij/diff/util/ThreeSide;)V
+      14: return
+
+  private static final void createResolveRenderer$lambda$0(com.intellij.diff.merge.ThreesideMergeHighlighters);
+    Code:
+       0: aload_0
+       1: getfield      #36                 // Field viewer:Lcom/intellij/diff/merge/MergeThreesideViewer;
+       4: ldc_w         #409                // String merge.dialog.resolve.conflict.command
+       7: iconst_0
+       8: anewarray     #255                // class java/lang/Object
+      11: invokestatic  #261                // Method com/intellij/openapi/diff/DiffBundle.message:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      14: iconst_1
+      15: anewarray     #122                // class com/intellij/diff/merge/TextMergeChange
+      18: astore_1
+      19: aload_1
+      20: iconst_0
+      21: aload_0
+      22: invokevirtual #120                // Method getChange:()Lcom/intellij/diff/merge/TextMergeChange;
+      25: aastore
+      26: aload_1
+      27: invokestatic  #360                // Method kotlin/collections/CollectionsKt.mutableListOf:([Ljava/lang/Object;)Ljava/util/List;
+      30: aload_0
+      31: invokedynamic #413,  0            // InvokeDynamic #10:run:(Lcom/intellij/diff/merge/ThreesideMergeHighlighters;)Ljava/lang/Runnable;
+      36: invokevirtual #368                // Method com/intellij/diff/merge/MergeThreesideViewer.executeMergeCommand:(Ljava/lang/String;Ljava/util/List;Ljava/lang/Runnable;)Z
+      39: pop
+      40: return
+
+  public com.intellij.diff.tools.simple.ThreesideDiffChangeBase getChange();
+    Code:
+       0: aload_0
+       1: invokevirtual #120                // Method getChange:()Lcom/intellij/diff/merge/TextMergeChange;
+       4: checkcast     #20                 // class com/intellij/diff/tools/simple/ThreesideDiffChangeBase
+       7: areturn
+
+  static {};
+    Code:
+       0: new           #278                // class com/intellij/diff/merge/ThreesideMergeHighlighters$Companion
+       3: dup
+       4: aconst_null
+       5: invokespecial #418                // Method com/intellij/diff/merge/ThreesideMergeHighlighters$Companion."<init>":(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+       8: putstatic     #251                // Field Companion:Lcom/intellij/diff/merge/ThreesideMergeHighlighters$Companion;
+      11: return
+}

@@ -1,0 +1,912 @@
+Compiled from "MergeDiffBuilder.kt"
+public final class com.intellij.diff.merge.MergeDiffBuilder {
+  public static final com.intellij.diff.merge.MergeDiffBuilder$Companion Companion;
+
+  private final com.intellij.openapi.project.Project project;
+
+  private final com.intellij.diff.merge.TextMergeRequest mergeRequest;
+
+  private final com.intellij.diff.merge.LangSpecificMergeConflictResolverWrapper conflictResolver;
+
+  private static final com.intellij.openapi.diagnostic.Logger LOG;
+
+  public com.intellij.diff.merge.MergeDiffBuilder(com.intellij.openapi.project.Project, com.intellij.diff.merge.TextMergeRequest, com.intellij.diff.merge.LangSpecificMergeConflictResolverWrapper);
+    Code:
+       0: aload_2
+       1: ldc           #10                 // String mergeRequest
+       3: invokestatic  #16                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_3
+       7: ldc           #18                 // String conflictResolver
+       9: invokestatic  #16                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      12: aload_0
+      13: invokespecial #21                 // Method java/lang/Object."<init>":()V
+      16: aload_0
+      17: aload_1
+      18: putfield      #25                 // Field project:Lcom/intellij/openapi/project/Project;
+      21: aload_0
+      22: aload_2
+      23: putfield      #28                 // Field mergeRequest:Lcom/intellij/diff/merge/TextMergeRequest;
+      26: aload_0
+      27: aload_3
+      28: putfield      #31                 // Field conflictResolver:Lcom/intellij/diff/merge/LangSpecificMergeConflictResolverWrapper;
+      31: return
+
+  public final java.lang.Object rediff(com.intellij.diff.tools.util.base.IgnorePolicy, boolean, kotlin.coroutines.Continuation<? super com.intellij.diff.merge.MergeDiffData>) throws com.intellij.diff.comparison.DiffTooBigException;
+    Code:
+       0: aload_3
+       1: instanceof    #40                 // class com/intellij/diff/merge/MergeDiffBuilder$rediff$1
+       4: ifeq          39
+       7: aload_3
+       8: checkcast     #40                 // class com/intellij/diff/merge/MergeDiffBuilder$rediff$1
+      11: astore        22
+      13: aload         22
+      15: getfield      #44                 // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.label:I
+      18: ldc           #45                 // int -2147483648
+      20: iand
+      21: ifeq          39
+      24: aload         22
+      26: dup
+      27: getfield      #44                 // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.label:I
+      30: ldc           #45                 // int -2147483648
+      32: isub
+      33: putfield      #44                 // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.label:I
+      36: goto          50
+      39: new           #40                 // class com/intellij/diff/merge/MergeDiffBuilder$rediff$1
+      42: dup
+      43: aload_0
+      44: aload_3
+      45: invokespecial #48                 // Method com/intellij/diff/merge/MergeDiffBuilder$rediff$1."<init>":(Lcom/intellij/diff/merge/MergeDiffBuilder;Lkotlin/coroutines/Continuation;)V
+      48: astore        22
+      50: aload         22
+      52: getfield      #52                 // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.result:Ljava/lang/Object;
+      55: astore        21
+      57: invokestatic  #58                 // Method kotlin/coroutines/intrinsics/IntrinsicsKt.getCOROUTINE_SUSPENDED:()Ljava/lang/Object;
+      60: astore        23
+      62: aload         22
+      64: getfield      #44                 // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.label:I
+      67: tableswitch   { // 0 to 4
+                     0: 100
+                     1: 137
+                     2: 270
+                     3: 399
+                     4: 805
+               default: 935
+          }
+     100: aload         21
+     102: invokestatic  #64                 // Method kotlin/ResultKt.throwOnFailure:(Ljava/lang/Object;)V
+     105: aload         22
+     107: aload         22
+     109: aload_1
+     110: putfield      #67                 // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$0:Ljava/lang/Object;
+     113: aload         22
+     115: iload_2
+     116: putfield      #71                 // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.Z$0:Z
+     119: aload         22
+     121: iconst_1
+     122: putfield      #44                 // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.label:I
+     125: invokestatic  #77                 // Method com/intellij/openapi/progress/CoroutinesKt.checkCanceled:(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+     128: dup
+     129: aload         23
+     131: if_acmpne     159
+     134: aload         23
+     136: areturn
+     137: aload         22
+     139: getfield      #71                 // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.Z$0:Z
+     142: istore_2
+     143: aload         22
+     145: getfield      #67                 // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$0:Ljava/lang/Object;
+     148: checkcast     #79                 // class com/intellij/diff/tools/util/base/IgnorePolicy
+     151: astore_1
+     152: aload         21
+     154: invokestatic  #64                 // Method kotlin/ResultKt.throwOnFailure:(Ljava/lang/Object;)V
+     157: aload         21
+     159: pop
+     160: new           #81                 // class java/util/ArrayList
+     163: dup
+     164: iconst_3
+     165: invokespecial #84                 // Method java/util/ArrayList."<init>":(I)V
+     168: astore        4
+     170: new           #86                 // class kotlin/jvm/internal/Ref$ObjectRef
+     173: dup
+     174: invokespecial #87                 // Method kotlin/jvm/internal/Ref$ObjectRef."<init>":()V
+     177: astore        5
+     179: aload         5
+     181: invokestatic  #93                 // Method kotlin/collections/CollectionsKt.emptyList:()Ljava/util/List;
+     184: putfield      #96                 // Field kotlin/jvm/internal/Ref$ObjectRef.element:Ljava/lang/Object;
+     187: new           #98                 // class kotlin/jvm/internal/Ref$BooleanRef
+     190: dup
+     191: invokespecial #99                 // Method kotlin/jvm/internal/Ref$BooleanRef."<init>":()V
+     194: astore        6
+     196: aload         4
+     198: aload_0
+     199: iload_2
+     200: ifeq          207
+     203: iconst_1
+     204: goto          208
+     207: iconst_0
+     208: aload         5
+     210: aload         6
+     212: invokedynamic #118,  0            // InvokeDynamic #0:invoke:(Ljava/util/ArrayList;Lcom/intellij/diff/merge/MergeDiffBuilder;ZLkotlin/jvm/internal/Ref$ObjectRef;Lkotlin/jvm/internal/Ref$BooleanRef;)Lkotlin/jvm/functions/Function0;
+     217: aload         22
+     219: aload         22
+     221: aload_1
+     222: putfield      #67                 // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$0:Ljava/lang/Object;
+     225: aload         22
+     227: aload         4
+     229: putfield      #121                // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$1:Ljava/lang/Object;
+     232: aload         22
+     234: aload         5
+     236: putfield      #124                // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$2:Ljava/lang/Object;
+     239: aload         22
+     241: aload         6
+     243: putfield      #127                // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$3:Ljava/lang/Object;
+     246: aload         22
+     248: iload_2
+     249: putfield      #71                 // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.Z$0:Z
+     252: aload         22
+     254: iconst_2
+     255: putfield      #44                 // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.label:I
+     258: invokestatic  #133                // Method com/intellij/openapi/application/CoroutinesKt.readAction:(Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+     261: dup
+     262: aload         23
+     264: if_acmpne     322
+     267: aload         23
+     269: areturn
+     270: aload         22
+     272: getfield      #71                 // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.Z$0:Z
+     275: istore_2
+     276: aload         22
+     278: getfield      #127                // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$3:Ljava/lang/Object;
+     281: checkcast     #98                 // class kotlin/jvm/internal/Ref$BooleanRef
+     284: astore        6
+     286: aload         22
+     288: getfield      #124                // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$2:Ljava/lang/Object;
+     291: checkcast     #86                 // class kotlin/jvm/internal/Ref$ObjectRef
+     294: astore        5
+     296: aload         22
+     298: getfield      #121                // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$1:Ljava/lang/Object;
+     301: checkcast     #81                 // class java/util/ArrayList
+     304: astore        4
+     306: aload         22
+     308: getfield      #67                 // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$0:Ljava/lang/Object;
+     311: checkcast     #79                 // class com/intellij/diff/tools/util/base/IgnorePolicy
+     314: astore_1
+     315: aload         21
+     317: invokestatic  #64                 // Method kotlin/ResultKt.throwOnFailure:(Ljava/lang/Object;)V
+     320: aload         21
+     322: checkcast     #135                // class com/intellij/diff/util/MergeRange
+     325: astore        7
+     327: aload_0
+     328: aload         4
+     330: checkcast     #137                // class java/util/List
+     333: aload         7
+     335: aload_1
+     336: aload         22
+     338: aload         22
+     340: aload_1
+     341: putfield      #67                 // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$0:Ljava/lang/Object;
+     344: aload         22
+     346: aload         4
+     348: putfield      #121                // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$1:Ljava/lang/Object;
+     351: aload         22
+     353: aload         5
+     355: putfield      #124                // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$2:Ljava/lang/Object;
+     358: aload         22
+     360: aload         6
+     362: putfield      #127                // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$3:Ljava/lang/Object;
+     365: aload         22
+     367: aload         7
+     369: invokestatic  #143                // Method kotlin/coroutines/jvm/internal/SpillingKt.nullOutSpilledVariable:(Ljava/lang/Object;)Ljava/lang/Object;
+     372: putfield      #146                // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$4:Ljava/lang/Object;
+     375: aload         22
+     377: iload_2
+     378: putfield      #71                 // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.Z$0:Z
+     381: aload         22
+     383: iconst_3
+     384: putfield      #44                 // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.label:I
+     387: invokespecial #150                // Method getLineFragments:(Ljava/util/List;Lcom/intellij/diff/util/MergeRange;Lcom/intellij/diff/tools/util/base/IgnorePolicy;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+     390: dup
+     391: aload         23
+     393: if_acmpne     461
+     396: aload         23
+     398: areturn
+     399: aload         22
+     401: getfield      #71                 // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.Z$0:Z
+     404: istore_2
+     405: aload         22
+     407: getfield      #146                // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$4:Ljava/lang/Object;
+     410: checkcast     #135                // class com/intellij/diff/util/MergeRange
+     413: astore        7
+     415: aload         22
+     417: getfield      #127                // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$3:Ljava/lang/Object;
+     420: checkcast     #98                 // class kotlin/jvm/internal/Ref$BooleanRef
+     423: astore        6
+     425: aload         22
+     427: getfield      #124                // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$2:Ljava/lang/Object;
+     430: checkcast     #86                 // class kotlin/jvm/internal/Ref$ObjectRef
+     433: astore        5
+     435: aload         22
+     437: getfield      #121                // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$1:Ljava/lang/Object;
+     440: checkcast     #81                 // class java/util/ArrayList
+     443: astore        4
+     445: aload         22
+     447: getfield      #67                 // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$0:Ljava/lang/Object;
+     450: checkcast     #79                 // class com/intellij/diff/tools/util/base/IgnorePolicy
+     453: astore_1
+     454: aload         21
+     456: invokestatic  #64                 // Method kotlin/ResultKt.throwOnFailure:(Ljava/lang/Object;)V
+     459: aload         21
+     461: checkcast     #152                // class com/intellij/diff/merge/MergeLineFragmentsWithImportMetadata
+     464: astore        8
+     466: aload         4
+     468: checkcast     #154                // class java/lang/Iterable
+     471: astore        10
+     473: iconst_0
+     474: istore        11
+     476: aload         10
+     478: astore        12
+     480: new           #81                 // class java/util/ArrayList
+     483: dup
+     484: aload         10
+     486: bipush        10
+     488: invokestatic  #158                // Method kotlin/collections/CollectionsKt.collectionSizeOrDefault:(Ljava/lang/Iterable;I)I
+     491: invokespecial #84                 // Method java/util/ArrayList."<init>":(I)V
+     494: checkcast     #160                // class java/util/Collection
+     497: astore        13
+     499: iconst_0
+     500: istore        14
+     502: aload         12
+     504: invokeinterface #164,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+     509: astore        15
+     511: aload         15
+     513: invokeinterface #170,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     518: ifeq          561
+     521: aload         15
+     523: invokeinterface #173,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     528: astore        16
+     530: aload         13
+     532: aload         16
+     534: checkcast     #175                // class java/lang/CharSequence
+     537: astore        17
+     539: astore        20
+     541: iconst_0
+     542: istore        18
+     544: aload         17
+     546: invokestatic  #181                // Method com/intellij/diff/tools/util/text/LineOffsetsUtil.create:(Ljava/lang/CharSequence;)Lcom/intellij/diff/tools/util/text/LineOffsets;
+     549: aload         20
+     551: swap
+     552: invokeinterface #185,  2          // InterfaceMethod java/util/Collection.add:(Ljava/lang/Object;)Z
+     557: pop
+     558: goto          511
+     561: aload         13
+     563: checkcast     #137                // class java/util/List
+     566: nop
+     567: astore        9
+     569: aload         8
+     571: invokevirtual #188                // Method com/intellij/diff/merge/MergeLineFragmentsWithImportMetadata.getFragments:()Ljava/util/List;
+     574: checkcast     #154                // class java/lang/Iterable
+     577: astore        11
+     579: iconst_0
+     580: istore        12
+     582: aload         11
+     584: astore        13
+     586: new           #81                 // class java/util/ArrayList
+     589: dup
+     590: aload         11
+     592: bipush        10
+     594: invokestatic  #158                // Method kotlin/collections/CollectionsKt.collectionSizeOrDefault:(Ljava/lang/Iterable;I)I
+     597: invokespecial #84                 // Method java/util/ArrayList."<init>":(I)V
+     600: checkcast     #160                // class java/util/Collection
+     603: astore        14
+     605: iconst_0
+     606: istore        15
+     608: aload         13
+     610: invokeinterface #164,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+     615: astore        16
+     617: aload         16
+     619: invokeinterface #170,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     624: ifeq          684
+     627: aload         16
+     629: invokeinterface #173,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     634: astore        17
+     636: aload         14
+     638: aload         17
+     640: checkcast     #190                // class com/intellij/diff/fragments/MergeLineFragment
+     643: astore        18
+     645: astore        20
+     647: iconst_0
+     648: istore        19
+     650: aload         18
+     652: aload         4
+     654: checkcast     #137                // class java/util/List
+     657: aload         9
+     659: aload_1
+     660: invokevirtual #194                // Method com/intellij/diff/tools/util/base/IgnorePolicy.getComparisonPolicy:()Lcom/intellij/diff/comparison/ComparisonPolicy;
+     663: dup
+     664: ldc           #196                // String getComparisonPolicy(...)
+     666: invokestatic  #199                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+     669: invokestatic  #205                // Method com/intellij/diff/util/MergeRangeUtil.getLineMergeType:(Lcom/intellij/diff/fragments/MergeLineFragment;Ljava/util/List;Ljava/util/List;Lcom/intellij/diff/comparison/ComparisonPolicy;)Lcom/intellij/diff/util/MergeConflictType;
+     672: aload         20
+     674: swap
+     675: invokeinterface #185,  2          // InterfaceMethod java/util/Collection.add:(Ljava/lang/Object;)Z
+     680: pop
+     681: goto          617
+     684: aload         14
+     686: checkcast     #137                // class java/util/List
+     689: nop
+     690: astore        10
+     692: invokestatic  #211                // Method kotlinx/coroutines/Dispatchers.getDefault:()Lkotlinx/coroutines/CoroutineDispatcher;
+     695: checkcast     #213                // class kotlin/coroutines/CoroutineContext
+     698: new           #215                // class com/intellij/diff/merge/MergeDiffBuilder$rediff$2
+     701: dup
+     702: aload_0
+     703: aload         9
+     705: aload         8
+     707: aload         5
+     709: aload         10
+     711: aconst_null
+     712: invokespecial #218                // Method com/intellij/diff/merge/MergeDiffBuilder$rediff$2."<init>":(Lcom/intellij/diff/merge/MergeDiffBuilder;Ljava/util/List;Lcom/intellij/diff/merge/MergeLineFragmentsWithImportMetadata;Lkotlin/jvm/internal/Ref$ObjectRef;Ljava/util/List;Lkotlin/coroutines/Continuation;)V
+     715: checkcast     #220                // class kotlin/jvm/functions/Function2
+     718: aload         22
+     720: aload         22
+     722: aload_1
+     723: putfield      #67                 // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$0:Ljava/lang/Object;
+     726: aload         22
+     728: aload         4
+     730: invokestatic  #143                // Method kotlin/coroutines/jvm/internal/SpillingKt.nullOutSpilledVariable:(Ljava/lang/Object;)Ljava/lang/Object;
+     733: putfield      #121                // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$1:Ljava/lang/Object;
+     736: aload         22
+     738: aload         5
+     740: putfield      #124                // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$2:Ljava/lang/Object;
+     743: aload         22
+     745: aload         6
+     747: putfield      #127                // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$3:Ljava/lang/Object;
+     750: aload         22
+     752: aload         7
+     754: invokestatic  #143                // Method kotlin/coroutines/jvm/internal/SpillingKt.nullOutSpilledVariable:(Ljava/lang/Object;)Ljava/lang/Object;
+     757: putfield      #146                // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$4:Ljava/lang/Object;
+     760: aload         22
+     762: aload         8
+     764: putfield      #223                // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$5:Ljava/lang/Object;
+     767: aload         22
+     769: aload         9
+     771: putfield      #226                // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$6:Ljava/lang/Object;
+     774: aload         22
+     776: aload         10
+     778: putfield      #229                // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$7:Ljava/lang/Object;
+     781: aload         22
+     783: iload_2
+     784: putfield      #71                 // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.Z$0:Z
+     787: aload         22
+     789: iconst_4
+     790: putfield      #44                 // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.label:I
+     793: invokestatic  #235                // Method kotlinx/coroutines/BuildersKt.withContext:(Lkotlin/coroutines/CoroutineContext;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+     796: dup
+     797: aload         23
+     799: if_acmpne     897
+     802: aload         23
+     804: areturn
+     805: aload         22
+     807: getfield      #71                 // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.Z$0:Z
+     810: istore_2
+     811: aload         22
+     813: getfield      #229                // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$7:Ljava/lang/Object;
+     816: checkcast     #137                // class java/util/List
+     819: astore        10
+     821: aload         22
+     823: getfield      #226                // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$6:Ljava/lang/Object;
+     826: checkcast     #137                // class java/util/List
+     829: astore        9
+     831: aload         22
+     833: getfield      #223                // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$5:Ljava/lang/Object;
+     836: checkcast     #152                // class com/intellij/diff/merge/MergeLineFragmentsWithImportMetadata
+     839: astore        8
+     841: aload         22
+     843: getfield      #146                // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$4:Ljava/lang/Object;
+     846: checkcast     #135                // class com/intellij/diff/util/MergeRange
+     849: astore        7
+     851: aload         22
+     853: getfield      #127                // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$3:Ljava/lang/Object;
+     856: checkcast     #98                 // class kotlin/jvm/internal/Ref$BooleanRef
+     859: astore        6
+     861: aload         22
+     863: getfield      #124                // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$2:Ljava/lang/Object;
+     866: checkcast     #86                 // class kotlin/jvm/internal/Ref$ObjectRef
+     869: astore        5
+     871: aload         22
+     873: getfield      #121                // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$1:Ljava/lang/Object;
+     876: checkcast     #81                 // class java/util/ArrayList
+     879: astore        4
+     881: aload         22
+     883: getfield      #67                 // Field com/intellij/diff/merge/MergeDiffBuilder$rediff$1.L$0:Ljava/lang/Object;
+     886: checkcast     #79                 // class com/intellij/diff/tools/util/base/IgnorePolicy
+     889: astore_1
+     890: aload         21
+     892: invokestatic  #64                 // Method kotlin/ResultKt.throwOnFailure:(Ljava/lang/Object;)V
+     895: aload         21
+     897: pop
+     898: new           #237                // class com/intellij/diff/merge/MergeDiffData
+     901: dup
+     902: aload         8
+     904: aload         10
+     906: aload         9
+     908: aload         5
+     910: getfield      #96                 // Field kotlin/jvm/internal/Ref$ObjectRef.element:Ljava/lang/Object;
+     913: checkcast     #137                // class java/util/List
+     916: aload_1
+     917: iload_2
+     918: ifeq          925
+     921: iconst_1
+     922: goto          926
+     925: iconst_0
+     926: aload         6
+     928: getfield      #239                // Field kotlin/jvm/internal/Ref$BooleanRef.element:Z
+     931: invokespecial #242                // Method com/intellij/diff/merge/MergeDiffData."<init>":(Lcom/intellij/diff/merge/MergeLineFragmentsWithImportMetadata;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lcom/intellij/diff/tools/util/base/IgnorePolicy;ZZ)V
+     934: areturn
+     935: new           #244                // class java/lang/IllegalStateException
+     938: dup
+     939: ldc           #246                // String call to \'resume\' before \'invoke\' with coroutine
+     941: invokespecial #249                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+     944: athrow
+
+  private final java.lang.Object getLineFragments(java.util.List<? extends java.lang.CharSequence>, com.intellij.diff.util.MergeRange, com.intellij.diff.tools.util.base.IgnorePolicy, kotlin.coroutines.Continuation<? super com.intellij.diff.merge.MergeLineFragmentsWithImportMetadata>);
+    Code:
+       0: aload_2
+       1: aload_1
+       2: aload_3
+       3: invokedynamic #297,  0            // InvokeDynamic #1:invoke:(Lcom/intellij/diff/util/MergeRange;Ljava/util/List;Lcom/intellij/diff/tools/util/base/IgnorePolicy;)Lkotlin/jvm/functions/Function1;
+       8: aload         4
+      10: invokestatic  #301                // Method com/intellij/openapi/progress/CoroutinesKt.coroutineToIndicator:(Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+      13: areturn
+
+  private final java.util.List<com.intellij.psi.PsiFile> initPsiFiles(com.intellij.openapi.project.Project, com.intellij.diff.merge.TextMergeRequest);
+    Code:
+       0: aload_1
+       1: ifnonnull     8
+       4: invokestatic  #93                 // Method kotlin/collections/CollectionsKt.emptyList:()Ljava/util/List;
+       7: areturn
+       8: invokestatic  #310                // Method com/intellij/diff/util/ThreeSide.getEntries:()Lkotlin/enums/EnumEntries;
+      11: checkcast     #154                // class java/lang/Iterable
+      14: astore_3
+      15: iconst_0
+      16: istore        4
+      18: aload_3
+      19: astore        5
+      21: new           #81                 // class java/util/ArrayList
+      24: dup
+      25: invokespecial #311                // Method java/util/ArrayList."<init>":()V
+      28: checkcast     #160                // class java/util/Collection
+      31: astore        6
+      33: iconst_0
+      34: istore        7
+      36: aload         5
+      38: astore        8
+      40: iconst_0
+      41: istore        9
+      43: aload         8
+      45: invokeinterface #164,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+      50: astore        10
+      52: aload         10
+      54: invokeinterface #170,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      59: ifeq          125
+      62: aload         10
+      64: invokeinterface #173,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      69: astore        11
+      71: aload         11
+      73: astore        12
+      75: iconst_0
+      76: istore        13
+      78: aload         12
+      80: checkcast     #306                // class com/intellij/diff/util/ThreeSide
+      83: astore        14
+      85: iconst_0
+      86: istore        15
+      88: getstatic     #317                // Field com/intellij/diff/merge/MergeImportUtil.Companion:Lcom/intellij/diff/merge/MergeImportUtil$Companion;
+      91: aload         14
+      93: aload_1
+      94: aload_2
+      95: invokevirtual #323                // Method com/intellij/diff/merge/MergeImportUtil$Companion.getPsiFile:(Lcom/intellij/diff/util/ThreeSide;Lcom/intellij/openapi/project/Project;Lcom/intellij/diff/merge/TextMergeRequest;)Lcom/intellij/psi/PsiFile;
+      98: dup
+      99: ifnull        120
+     102: astore        16
+     104: iconst_0
+     105: istore        17
+     107: aload         6
+     109: aload         16
+     111: invokeinterface #185,  2          // InterfaceMethod java/util/Collection.add:(Ljava/lang/Object;)Z
+     116: pop
+     117: goto          121
+     120: pop
+     121: nop
+     122: goto          52
+     125: nop
+     126: aload         6
+     128: checkcast     #137                // class java/util/List
+     131: nop
+     132: areturn
+
+  private final boolean canImportsBeProcessedAutomatically(com.intellij.openapi.project.Project, java.util.List<? extends com.intellij.psi.PsiFile>);
+    Code:
+       0: aload_1
+       1: ifnull        23
+       4: getstatic     #353                // Field com/intellij/openapi/project/DumbService.Companion:Lcom/intellij/openapi/project/DumbService$Companion;
+       7: aload_1
+       8: invokevirtual #359                // Method com/intellij/openapi/project/DumbService$Companion.isDumb:(Lcom/intellij/openapi/project/Project;)Z
+      11: ifne          23
+      14: aload_2
+      15: invokeinterface #362,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+      20: ifeq          25
+      23: iconst_0
+      24: ireturn
+      25: getstatic     #366                // Field LOG:Lcom/intellij/openapi/diagnostic/Logger;
+      28: astore_3
+      29: iconst_0
+      30: istore        4
+      32: aload_3
+      33: astore        5
+      35: nop
+      36: getstatic     #371                // Field kotlin/Result.Companion:Lkotlin/Result$Companion;
+      39: pop
+      40: aload         5
+      42: astore        6
+      44: iconst_0
+      45: istore        7
+      47: iconst_0
+      48: istore        8
+      50: aload_0
+      51: getstatic     #374                // Field com/intellij/diff/util/ThreeSide.LEFT:Lcom/intellij/diff/util/ThreeSide;
+      54: aload_2
+      55: invokespecial #378                // Method canSideBeProcessed:(Lcom/intellij/diff/util/ThreeSide;Ljava/util/List;)Z
+      58: ifeq          76
+      61: aload_0
+      62: getstatic     #381                // Field com/intellij/diff/util/ThreeSide.RIGHT:Lcom/intellij/diff/util/ThreeSide;
+      65: aload_2
+      66: invokespecial #378                // Method canSideBeProcessed:(Lcom/intellij/diff/util/ThreeSide;Ljava/util/List;)Z
+      69: ifeq          76
+      72: iconst_1
+      73: goto          77
+      76: iconst_0
+      77: invokestatic  #387                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      80: invokestatic  #390                // Method kotlin/Result."constructor-impl":(Ljava/lang/Object;)Ljava/lang/Object;
+      83: astore        6
+      85: goto          104
+      88: astore        7
+      90: getstatic     #371                // Field kotlin/Result.Companion:Lkotlin/Result$Companion;
+      93: pop
+      94: aload         7
+      96: invokestatic  #394                // Method kotlin/ResultKt.createFailure:(Ljava/lang/Throwable;)Ljava/lang/Object;
+      99: invokestatic  #390                // Method kotlin/Result."constructor-impl":(Ljava/lang/Object;)Ljava/lang/Object;
+     102: astore        6
+     104: aload         6
+     106: aload_3
+     107: invokestatic  #400                // Method com/intellij/openapi/diagnostic/LoggerKt.getOrLogException:(Ljava/lang/Object;Lcom/intellij/openapi/diagnostic/Logger;)Ljava/lang/Object;
+     110: nop
+     111: checkcast     #383                // class java/lang/Boolean
+     114: dup
+     115: ifnull        124
+     118: invokevirtual #403                // Method java/lang/Boolean.booleanValue:()Z
+     121: goto          126
+     124: pop
+     125: iconst_0
+     126: ireturn
+    Exception table:
+       from    to  target type
+          35    85    88   Class java/lang/Throwable
+
+  private final boolean canSideBeProcessed(com.intellij.diff.util.ThreeSide, java.util.List<? extends com.intellij.psi.PsiFile>);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokevirtual #415                // Method com/intellij/diff/util/ThreeSide.select:(Ljava/util/List;)Ljava/lang/Object;
+       5: checkcast     #343                // class com/intellij/psi/PsiFile
+       8: astore_3
+       9: new           #417                // class java/util/concurrent/atomic/AtomicBoolean
+      12: dup
+      13: iconst_0
+      14: invokespecial #420                // Method java/util/concurrent/atomic/AtomicBoolean."<init>":(Z)V
+      17: astore        4
+      19: aload_3
+      20: checkcast     #422                // class com/intellij/psi/PsiElement
+      23: invokestatic  #428                // Method com/intellij/psi/SyntaxTraverser.psiTraverser:(Lcom/intellij/psi/PsiElement;)Lcom/intellij/psi/SyntaxTraverser;
+      26: getstatic     #434                // Field com/intellij/util/containers/TreeTraversal.PLAIN_BFS:Lcom/intellij/util/containers/TreeTraversal;
+      29: invokevirtual #438                // Method com/intellij/psi/SyntaxTraverser.traverse:(Lcom/intellij/util/containers/TreeTraversal;)Lcom/intellij/util/containers/JBIterable;
+      32: aload         4
+      34: invokedynamic #448,  0            // InvokeDynamic #2:invoke:(Ljava/util/concurrent/atomic/AtomicBoolean;)Lkotlin/jvm/functions/Function1;
+      39: invokedynamic #458,  0            // InvokeDynamic #3:process:(Lkotlin/jvm/functions/Function1;)Lcom/intellij/util/Processor;
+      44: invokevirtual #464                // Method com/intellij/util/containers/JBIterable.processEach:(Lcom/intellij/util/Processor;)Z
+      47: ifeq          62
+      50: aload         4
+      52: invokevirtual #467                // Method java/util/concurrent/atomic/AtomicBoolean.get:()Z
+      55: ifeq          62
+      58: iconst_1
+      59: goto          63
+      62: iconst_0
+      63: ireturn
+
+  private final void patchConflictTypes(java.util.List<? extends com.intellij.diff.util.MergeConflictType>, com.intellij.diff.merge.LangSpecificMergeConflictResolverWrapper);
+    Code:
+       0: aload_1
+       1: checkcast     #154                // class java/lang/Iterable
+       4: astore_3
+       5: iconst_0
+       6: istore        4
+       8: iconst_0
+       9: istore        5
+      11: aload_3
+      12: invokeinterface #164,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+      17: astore        6
+      19: aload         6
+      21: invokeinterface #170,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      26: ifeq          97
+      29: aload         6
+      31: invokeinterface #173,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      36: astore        7
+      38: iload         5
+      40: iinc          5, 1
+      43: istore        8
+      45: iload         8
+      47: ifge          53
+      50: invokestatic  #478                // Method kotlin/collections/CollectionsKt.throwIndexOverflow:()V
+      53: iload         8
+      55: aload         7
+      57: checkcast     #480                // class com/intellij/diff/util/MergeConflictType
+      60: astore        9
+      62: istore        10
+      64: iconst_0
+      65: istore        11
+      67: aload         9
+      69: invokevirtual #483                // Method com/intellij/diff/util/MergeConflictType.canBeResolved:()Z
+      72: ifne          92
+      75: aload_2
+      76: iload         10
+      78: invokevirtual #489                // Method com/intellij/diff/merge/LangSpecificMergeConflictResolverWrapper.canResolveConflictSemantically:(I)Z
+      81: ifeq          92
+      84: aload         9
+      86: getstatic     #495                // Field com/intellij/diff/util/MergeConflictResolutionStrategy.SEMANTIC:Lcom/intellij/diff/util/MergeConflictResolutionStrategy;
+      89: invokevirtual #499                // Method com/intellij/diff/util/MergeConflictType.setResolutionStrategy:(Lcom/intellij/diff/util/MergeConflictResolutionStrategy;)V
+      92: nop
+      93: nop
+      94: goto          19
+      97: nop
+      98: return
+
+  private static final com.intellij.diff.util.MergeRange rediff$lambda$0(java.util.ArrayList, com.intellij.diff.merge.MergeDiffBuilder, boolean, kotlin.jvm.internal.Ref$ObjectRef, kotlin.jvm.internal.Ref$BooleanRef);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: getfield      #28                 // Field mergeRequest:Lcom/intellij/diff/merge/TextMergeRequest;
+       5: invokevirtual #510                // Method com/intellij/diff/merge/TextMergeRequest.getContents:()Ljava/util/List;
+       8: dup
+       9: ldc_w         #512                // String getContents(...)
+      12: invokestatic  #199                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      15: checkcast     #154                // class java/lang/Iterable
+      18: astore        5
+      20: astore        14
+      22: iconst_0
+      23: istore        6
+      25: aload         5
+      27: astore        7
+      29: new           #81                 // class java/util/ArrayList
+      32: dup
+      33: aload         5
+      35: bipush        10
+      37: invokestatic  #158                // Method kotlin/collections/CollectionsKt.collectionSizeOrDefault:(Ljava/lang/Iterable;I)I
+      40: invokespecial #84                 // Method java/util/ArrayList."<init>":(I)V
+      43: checkcast     #160                // class java/util/Collection
+      46: astore        8
+      48: iconst_0
+      49: istore        9
+      51: aload         7
+      53: invokeinterface #164,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+      58: astore        10
+      60: aload         10
+      62: invokeinterface #170,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      67: ifeq          117
+      70: aload         10
+      72: invokeinterface #173,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      77: astore        11
+      79: aload         8
+      81: aload         11
+      83: checkcast     #514                // class com/intellij/diff/contents/DocumentContent
+      86: astore        12
+      88: astore        15
+      90: iconst_0
+      91: istore        13
+      93: aload         12
+      95: invokeinterface #518,  1          // InterfaceMethod com/intellij/diff/contents/DocumentContent.getDocument:()Lcom/intellij/openapi/editor/Document;
+     100: invokeinterface #524,  1          // InterfaceMethod com/intellij/openapi/editor/Document.getImmutableCharSequence:()Ljava/lang/CharSequence;
+     105: aload         15
+     107: swap
+     108: invokeinterface #185,  2          // InterfaceMethod java/util/Collection.add:(Ljava/lang/Object;)Z
+     113: pop
+     114: goto          60
+     117: aload         8
+     119: checkcast     #137                // class java/util/List
+     122: nop
+     123: aload         14
+     125: swap
+     126: checkcast     #160                // class java/util/Collection
+     129: invokevirtual #528                // Method java/util/ArrayList.addAll:(Ljava/util/Collection;)Z
+     132: pop
+     133: aload_1
+     134: getfield      #31                 // Field conflictResolver:Lcom/intellij/diff/merge/LangSpecificMergeConflictResolverWrapper;
+     137: invokevirtual #531                // Method com/intellij/diff/merge/LangSpecificMergeConflictResolverWrapper.isAvailable:()Z
+     140: ifne          147
+     143: iload_2
+     144: ifeq          163
+     147: aload_3
+     148: aload_1
+     149: aload_1
+     150: getfield      #25                 // Field project:Lcom/intellij/openapi/project/Project;
+     153: aload_1
+     154: getfield      #28                 // Field mergeRequest:Lcom/intellij/diff/merge/TextMergeRequest;
+     157: invokespecial #533                // Method initPsiFiles:(Lcom/intellij/openapi/project/Project;Lcom/intellij/diff/merge/TextMergeRequest;)Ljava/util/List;
+     160: putfield      #96                 // Field kotlin/jvm/internal/Ref$ObjectRef.element:Ljava/lang/Object;
+     163: iload_2
+     164: ifeq          213
+     167: aload         4
+     169: aload_1
+     170: aload_1
+     171: getfield      #25                 // Field project:Lcom/intellij/openapi/project/Project;
+     174: aload_3
+     175: getfield      #96                 // Field kotlin/jvm/internal/Ref$ObjectRef.element:Ljava/lang/Object;
+     178: checkcast     #137                // class java/util/List
+     181: invokespecial #535                // Method canImportsBeProcessedAutomatically:(Lcom/intellij/openapi/project/Project;Ljava/util/List;)Z
+     184: putfield      #239                // Field kotlin/jvm/internal/Ref$BooleanRef.element:Z
+     187: aload         4
+     189: getfield      #239                // Field kotlin/jvm/internal/Ref$BooleanRef.element:Z
+     192: ifeq          213
+     195: getstatic     #317                // Field com/intellij/diff/merge/MergeImportUtil.Companion:Lcom/intellij/diff/merge/MergeImportUtil$Companion;
+     198: aload_1
+     199: getfield      #25                 // Field project:Lcom/intellij/openapi/project/Project;
+     202: aload_3
+     203: getfield      #96                 // Field kotlin/jvm/internal/Ref$ObjectRef.element:Ljava/lang/Object;
+     206: checkcast     #137                // class java/util/List
+     209: invokevirtual #539                // Method com/intellij/diff/merge/MergeImportUtil$Companion.getImportMergeRange:(Lcom/intellij/openapi/project/Project;Ljava/util/List;)Lcom/intellij/diff/util/MergeRange;
+     212: areturn
+     213: aconst_null
+     214: areturn
+
+  private static final com.intellij.diff.merge.MergeLineFragmentsWithImportMetadata getLineFragments$lambda$0(com.intellij.diff.util.MergeRange, java.util.List, com.intellij.diff.tools.util.base.IgnorePolicy, com.intellij.openapi.progress.ProgressIndicator);
+    Code:
+       0: aload_3
+       1: ldc_w         #548                // String indicator
+       4: invokestatic  #16                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       7: aload_0
+       8: ifnull        33
+      11: getstatic     #317                // Field com/intellij/diff/merge/MergeImportUtil.Companion:Lcom/intellij/diff/merge/MergeImportUtil$Companion;
+      14: aload_1
+      15: aload_2
+      16: invokevirtual #194                // Method com/intellij/diff/tools/util/base/IgnorePolicy.getComparisonPolicy:()Lcom/intellij/diff/comparison/ComparisonPolicy;
+      19: dup
+      20: ldc           #196                // String getComparisonPolicy(...)
+      22: invokestatic  #199                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      25: aload_0
+      26: aload_3
+      27: invokevirtual #552                // Method com/intellij/diff/merge/MergeImportUtil$Companion.getDividedFromImportsFragments:(Ljava/util/List;Lcom/intellij/diff/comparison/ComparisonPolicy;Lcom/intellij/diff/util/MergeRange;Lcom/intellij/openapi/progress/ProgressIndicator;)Lcom/intellij/diff/merge/MergeLineFragmentsWithImportMetadata;
+      30: goto          92
+      33: invokestatic  #558                // Method com/intellij/diff/comparison/ComparisonManager.getInstance:()Lcom/intellij/diff/comparison/ComparisonManager;
+      36: aload_1
+      37: iconst_0
+      38: invokeinterface #561,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      43: checkcast     #175                // class java/lang/CharSequence
+      46: aload_1
+      47: iconst_1
+      48: invokeinterface #561,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      53: checkcast     #175                // class java/lang/CharSequence
+      56: aload_1
+      57: iconst_2
+      58: invokeinterface #561,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      63: checkcast     #175                // class java/lang/CharSequence
+      66: aload_2
+      67: invokevirtual #194                // Method com/intellij/diff/tools/util/base/IgnorePolicy.getComparisonPolicy:()Lcom/intellij/diff/comparison/ComparisonPolicy;
+      70: aload_3
+      71: invokevirtual #565                // Method com/intellij/diff/comparison/ComparisonManager.mergeLines:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Lcom/intellij/diff/comparison/ComparisonPolicy;Lcom/intellij/openapi/progress/ProgressIndicator;)Ljava/util/List;
+      74: dup
+      75: ldc_w         #567                // String mergeLines(...)
+      78: invokestatic  #199                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      81: astore        4
+      83: new           #152                // class com/intellij/diff/merge/MergeLineFragmentsWithImportMetadata
+      86: dup
+      87: aload         4
+      89: invokespecial #570                // Method com/intellij/diff/merge/MergeLineFragmentsWithImportMetadata."<init>":(Ljava/util/List;)V
+      92: areturn
+
+  private static final boolean canSideBeProcessed$lambda$0(java.util.concurrent.atomic.AtomicBoolean, com.intellij.psi.PsiElement);
+    Code:
+       0: aload_1
+       1: invokeinterface #578,  1          // InterfaceMethod com/intellij/psi/PsiElement.getReference:()Lcom/intellij/psi/PsiReference;
+       6: astore_2
+       7: aload_2
+       8: ifnonnull     13
+      11: iconst_1
+      12: ireturn
+      13: aload_0
+      14: iconst_1
+      15: invokevirtual #581                // Method java/util/concurrent/atomic/AtomicBoolean.set:(Z)V
+      18: aload_2
+      19: invokeinterface #586,  1          // InterfaceMethod com/intellij/psi/PsiReference.isSoft:()Z
+      24: ifeq          29
+      27: iconst_1
+      28: ireturn
+      29: aload_2
+      30: instanceof    #588                // class com/intellij/psi/PsiPolyVariantReference
+      33: ifeq          74
+      36: aload_2
+      37: checkcast     #588                // class com/intellij/psi/PsiPolyVariantReference
+      40: iconst_0
+      41: invokeinterface #592,  2          // InterfaceMethod com/intellij/psi/PsiPolyVariantReference.multiResolve:(Z)[Lcom/intellij/psi/ResolveResult;
+      46: dup
+      47: ldc_w         #594                // String multiResolve(...)
+      50: invokestatic  #199                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      53: checkcast     #596                // class "[Ljava/lang/Object;"
+      56: arraylength
+      57: ifne          64
+      60: iconst_1
+      61: goto          65
+      64: iconst_0
+      65: ifne          72
+      68: iconst_1
+      69: goto          73
+      72: iconst_0
+      73: ireturn
+      74: aload_2
+      75: invokeinterface #600,  1          // InterfaceMethod com/intellij/psi/PsiReference.resolve:()Lcom/intellij/psi/PsiElement;
+      80: astore_3
+      81: aload_3
+      82: ifnull        89
+      85: iconst_1
+      86: goto          90
+      89: iconst_0
+      90: ireturn
+
+  private static final boolean canSideBeProcessed$lambda$1(kotlin.jvm.functions.Function1, java.lang.Object);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokeinterface #609,  2          // InterfaceMethod kotlin/jvm/functions/Function1.invoke:(Ljava/lang/Object;)Ljava/lang/Object;
+       7: checkcast     #383                // class java/lang/Boolean
+      10: invokevirtual #403                // Method java/lang/Boolean.booleanValue:()Z
+      13: ireturn
+
+  public static final com.intellij.diff.merge.LangSpecificMergeConflictResolverWrapper access$getConflictResolver$p(com.intellij.diff.merge.MergeDiffBuilder);
+    Code:
+       0: aload_0
+       1: getfield      #31                 // Field conflictResolver:Lcom/intellij/diff/merge/LangSpecificMergeConflictResolverWrapper;
+       4: areturn
+
+  public static final void access$patchConflictTypes(com.intellij.diff.merge.MergeDiffBuilder, java.util.List, com.intellij.diff.merge.LangSpecificMergeConflictResolverWrapper);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: invokespecial #618                // Method patchConflictTypes:(Ljava/util/List;Lcom/intellij/diff/merge/LangSpecificMergeConflictResolverWrapper;)V
+       6: return
+
+  public static final java.lang.Object access$getLineFragments(com.intellij.diff.merge.MergeDiffBuilder, java.util.List, com.intellij.diff.util.MergeRange, com.intellij.diff.tools.util.base.IgnorePolicy, kotlin.coroutines.Continuation);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_3
+       4: aload         4
+       6: invokespecial #150                // Method getLineFragments:(Ljava/util/List;Lcom/intellij/diff/util/MergeRange;Lcom/intellij/diff/tools/util/base/IgnorePolicy;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+       9: areturn
+
+  static {};
+    Code:
+       0: new           #623                // class com/intellij/diff/merge/MergeDiffBuilder$Companion
+       3: dup
+       4: aconst_null
+       5: invokespecial #626                // Method com/intellij/diff/merge/MergeDiffBuilder$Companion."<init>":(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+       8: putstatic     #629                // Field Companion:Lcom/intellij/diff/merge/MergeDiffBuilder$Companion;
+      11: iconst_0
+      12: istore_0
+      13: ldc           #2                  // class com/intellij/diff/merge/MergeDiffBuilder
+      15: invokestatic  #632                // Method com/intellij/openapi/diagnostic/Logger.getInstance:(Ljava/lang/Class;)Lcom/intellij/openapi/diagnostic/Logger;
+      18: dup
+      19: ldc_w         #634                // String getInstance(...)
+      22: invokestatic  #199                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      25: putstatic     #366                // Field LOG:Lcom/intellij/openapi/diagnostic/Logger;
+      28: return
+}

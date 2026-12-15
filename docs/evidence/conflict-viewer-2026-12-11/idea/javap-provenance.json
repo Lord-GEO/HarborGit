@@ -1,0 +1,325 @@
+[
+  {
+    "output": "javap/com.intellij.diff.merge.TextMergeViewer.txt",
+    "output_sha256": "9985d0ce5b6c1c932f35769dce87e49bb97c530feb48d84f2cdd28d940ac96a5",
+    "source_jar": "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+    "member": "com/intellij/diff/merge/TextMergeViewer.class",
+    "member_sha256": "2fb5e7b4c64b140e0534be63af03c7ecee2d90c9de48f80e80a70fd25ee1a68d",
+    "arguments": [
+      "-J-Duser.language=en",
+      "-J-Duser.country=US",
+      "-p",
+      "-c",
+      "-classpath",
+      "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+      "com.intellij.diff.merge.TextMergeViewer"
+    ],
+    "stderr": ""
+  },
+  {
+    "output": "javap/com.intellij.diff.merge.MergeThreesideViewer.txt",
+    "output_sha256": "f7d2c2724c2535675267fe8544976b508768392e2be9567abc71585ce5941a5c",
+    "source_jar": "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+    "member": "com/intellij/diff/merge/MergeThreesideViewer.class",
+    "member_sha256": "54884014d43f3cbbdefde9d5c2fc1aa5b8318255ad9b3c5edad4e72efe83385a",
+    "arguments": [
+      "-J-Duser.language=en",
+      "-J-Duser.country=US",
+      "-p",
+      "-c",
+      "-classpath",
+      "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+      "com.intellij.diff.merge.MergeThreesideViewer"
+    ],
+    "stderr": ""
+  },
+  {
+    "output": "javap/com.intellij.diff.merge.ThreesideMergeHighlighters.txt",
+    "output_sha256": "b01d5f75efc5a695c5e357e90692cdc38a1f5559db01a697fb9ce662a3affd72",
+    "source_jar": "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+    "member": "com/intellij/diff/merge/ThreesideMergeHighlighters.class",
+    "member_sha256": "2cd4aa57190e876e39f98f170de3382a998273fe1cd627e96351c5a526e9ff04",
+    "arguments": [
+      "-J-Duser.language=en",
+      "-J-Duser.country=US",
+      "-p",
+      "-c",
+      "-classpath",
+      "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+      "com.intellij.diff.merge.ThreesideMergeHighlighters"
+    ],
+    "stderr": ""
+  },
+  {
+    "output": "javap/com.intellij.diff.merge.ThreesideMergeHighlighters$Companion.txt",
+    "output_sha256": "02ef2791fd389af726acc1e3b06c7dc88af94415291747a6d8e54a30ae9dfd15",
+    "source_jar": "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+    "member": "com/intellij/diff/merge/ThreesideMergeHighlighters$Companion.class",
+    "member_sha256": "42cd63010950588ce07eb067fc340188afadb06f0cc05575bdfad11810997c5c",
+    "arguments": [
+      "-J-Duser.language=en",
+      "-J-Duser.country=US",
+      "-p",
+      "-c",
+      "-classpath",
+      "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+      "com.intellij.diff.merge.ThreesideMergeHighlighters$Companion"
+    ],
+    "stderr": ""
+  },
+  {
+    "output": "javap/com.intellij.diff.merge.TextMergeChange.txt",
+    "output_sha256": "bec270c7f8efaae754143cdef74eaaf067386f7498616d04a1184c0ffe964df2",
+    "source_jar": "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+    "member": "com/intellij/diff/merge/TextMergeChange.class",
+    "member_sha256": "58cae99986d9430e2d7af8d716d46c956af5c10fb0f02c829a8543a967f74da0",
+    "arguments": [
+      "-J-Duser.language=en",
+      "-J-Duser.country=US",
+      "-p",
+      "-c",
+      "-classpath",
+      "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+      "com.intellij.diff.merge.TextMergeChange"
+    ],
+    "stderr": ""
+  },
+  {
+    "output": "javap/com.intellij.diff.merge.MergeConflictModel.txt",
+    "output_sha256": "774c0f9f242f614724d2c610243096e33573cbc1fa3e527d0fce5eeb581a1a0a",
+    "source_jar": "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+    "member": "com/intellij/diff/merge/MergeConflictModel.class",
+    "member_sha256": "b9504ce019f09e01d1996458723026020bb38312838f8d5bfc36e4e61329bdf2",
+    "arguments": [
+      "-J-Duser.language=en",
+      "-J-Duser.country=US",
+      "-p",
+      "-c",
+      "-classpath",
+      "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+      "com.intellij.diff.merge.MergeConflictModel"
+    ],
+    "stderr": ""
+  },
+  {
+    "output": "javap/com.intellij.diff.merge.ApplySelectedChangesActionBase.txt",
+    "output_sha256": "690307d43b2789cc43d89d3ff21801ff203c66b69d11d3ef72b35333275d7351",
+    "source_jar": "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+    "member": "com/intellij/diff/merge/ApplySelectedChangesActionBase.class",
+    "member_sha256": "2c8348498f707a9b52ffa0f2bac7d2493d5a84fbda2205eb3a2660aee1e9932c",
+    "arguments": [
+      "-J-Duser.language=en",
+      "-J-Duser.country=US",
+      "-p",
+      "-c",
+      "-classpath",
+      "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+      "com.intellij.diff.merge.ApplySelectedChangesActionBase"
+    ],
+    "stderr": ""
+  },
+  {
+    "output": "javap/com.intellij.diff.merge.ApplySelectedChangesAction.txt",
+    "output_sha256": "5e7ae9204ff9975c0ab962246a121218793333db6085aaec0cce2a9a1a2d95f9",
+    "source_jar": "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+    "member": "com/intellij/diff/merge/ApplySelectedChangesAction.class",
+    "member_sha256": "11e65cb86bba8100d98d1ee5e30b5c99297db47114dd3c8c34095b249fe46657",
+    "arguments": [
+      "-J-Duser.language=en",
+      "-J-Duser.country=US",
+      "-p",
+      "-c",
+      "-classpath",
+      "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+      "com.intellij.diff.merge.ApplySelectedChangesAction"
+    ],
+    "stderr": ""
+  },
+  {
+    "output": "javap/com.intellij.diff.merge.IgnoreSelectedChangesSideAction.txt",
+    "output_sha256": "733c7223a633f7e49b6ce8d534c0ec6362c32339390c7c43ff70920aac4223d9",
+    "source_jar": "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+    "member": "com/intellij/diff/merge/IgnoreSelectedChangesSideAction.class",
+    "member_sha256": "836e7ad64bc02a26d7d25baaaa93f2b2b5b64f3d33b77a7747d00db9049a601f",
+    "arguments": [
+      "-J-Duser.language=en",
+      "-J-Duser.country=US",
+      "-p",
+      "-c",
+      "-classpath",
+      "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+      "com.intellij.diff.merge.IgnoreSelectedChangesSideAction"
+    ],
+    "stderr": ""
+  },
+  {
+    "output": "javap/com.intellij.diff.merge.NavigateToChangeMarkerAction.txt",
+    "output_sha256": "87ef416f4f64ac6728a1ca5e67f7b0f18d0d9622c2dfb921d928631f7c7cc9b5",
+    "source_jar": "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+    "member": "com/intellij/diff/merge/NavigateToChangeMarkerAction.class",
+    "member_sha256": "d416b2d25b3777acdf76491f1c6afa6354b82fc51c043e904812c2108ecd0bba",
+    "arguments": [
+      "-J-Duser.language=en",
+      "-J-Duser.country=US",
+      "-p",
+      "-c",
+      "-classpath",
+      "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+      "com.intellij.diff.merge.NavigateToChangeMarkerAction"
+    ],
+    "stderr": ""
+  },
+  {
+    "output": "javap/com.intellij.diff.merge.MergeModelBase.txt",
+    "output_sha256": "11cac13732b1a84590bc4942e6c96633273ef2a71f506bd31d2fa82aa0ef82ad",
+    "source_jar": "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+    "member": "com/intellij/diff/merge/MergeModelBase.class",
+    "member_sha256": "4896d98fbbb2ce1e92905b0b365496c552ec5e640194cef28be689c59ce0a8ee",
+    "arguments": [
+      "-J-Duser.language=en",
+      "-J-Duser.country=US",
+      "-p",
+      "-c",
+      "-classpath",
+      "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+      "com.intellij.diff.merge.MergeModelBase"
+    ],
+    "stderr": ""
+  },
+  {
+    "output": "javap/com.intellij.diff.merge.MergeDiffBuilder.txt",
+    "output_sha256": "2fc78c1d91286c79d4acd44c82d4b129278dbd82f6fd098a73ccde98a2c19a7c",
+    "source_jar": "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+    "member": "com/intellij/diff/merge/MergeDiffBuilder.class",
+    "member_sha256": "47d1c16b139ad2f4b0d7cff75a681ee6dd18434b7dfccb520629ba95cdc6efab",
+    "arguments": [
+      "-J-Duser.language=en",
+      "-J-Duser.country=US",
+      "-p",
+      "-c",
+      "-classpath",
+      "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+      "com.intellij.diff.merge.MergeDiffBuilder"
+    ],
+    "stderr": ""
+  },
+  {
+    "output": "javap/com.intellij.diff.merge.TextMergeViewer$Companion.txt",
+    "output_sha256": "a5e6960af1baec3fd4b51545ee457d57214aed04bab34e86662b9ffc4d2339f3",
+    "source_jar": "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+    "member": "com/intellij/diff/merge/TextMergeViewer$Companion.class",
+    "member_sha256": "614a588d74d6515ec3fe302f72038b31814e499a38042c6065332b7d11f6554b",
+    "arguments": [
+      "-J-Duser.language=en",
+      "-J-Duser.country=US",
+      "-p",
+      "-c",
+      "-classpath",
+      "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+      "com.intellij.diff.merge.TextMergeViewer$Companion"
+    ],
+    "stderr": ""
+  },
+  {
+    "output": "javap/com.intellij.diff.tools.simple.DiffViewerHighlighters.txt",
+    "output_sha256": "3ed7b99bf091d5df484380851ca3b99fee6b47e0e670a26fe1a6779edca92c51",
+    "source_jar": "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+    "member": "com/intellij/diff/tools/simple/DiffViewerHighlighters.class",
+    "member_sha256": "783b2e1d335a766da3673a1d1e73413e0b0a6c89691d8ad80118e979d4c05d32",
+    "arguments": [
+      "-J-Duser.language=en",
+      "-J-Duser.country=US",
+      "-p",
+      "-c",
+      "-classpath",
+      "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+      "com.intellij.diff.tools.simple.DiffViewerHighlighters"
+    ],
+    "stderr": ""
+  },
+  {
+    "output": "javap/com.intellij.diff.tools.simple.ThreesideTextDiffViewerEx.txt",
+    "output_sha256": "ce6012655704821680d0229a2f22fa3046c68d2de33dadcb9abc75205795a794",
+    "source_jar": "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+    "member": "com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx.class",
+    "member_sha256": "0b99869e128a083d7641cae2feaa6a27f5b84b4d40662ac92f24e713d073448b",
+    "arguments": [
+      "-J-Duser.language=en",
+      "-J-Duser.country=US",
+      "-p",
+      "-c",
+      "-classpath",
+      "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+      "com.intellij.diff.tools.simple.ThreesideTextDiffViewerEx"
+    ],
+    "stderr": ""
+  },
+  {
+    "output": "javap/com.intellij.diff.tools.simple.ThreesideTextDiffViewerEx$MyPrevNextDifferenceIterable.txt",
+    "output_sha256": "1bc7825738dbf732c708793e65a85b52f108f9ed92fa252615d785f1aa469e79",
+    "source_jar": "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+    "member": "com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyPrevNextDifferenceIterable.class",
+    "member_sha256": "c48b3a7df443f56ba15b0f6bf97b39c004610e87605a174a24da280ae45bdf62",
+    "arguments": [
+      "-J-Duser.language=en",
+      "-J-Duser.country=US",
+      "-p",
+      "-c",
+      "-classpath",
+      "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+      "com.intellij.diff.tools.simple.ThreesideTextDiffViewerEx$MyPrevNextDifferenceIterable"
+    ],
+    "stderr": ""
+  },
+  {
+    "output": "javap/com.intellij.diff.tools.simple.ThreesideTextDiffViewerEx$MyPrevNextConflictIterable.txt",
+    "output_sha256": "f5c3a21d201191afa5842ab3f5ff018f02ec2a9e631f089cecae057bf8f7d68c",
+    "source_jar": "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+    "member": "com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$MyPrevNextConflictIterable.class",
+    "member_sha256": "36a9555b81636b29e1ed8a2386ef1c4caa9ca91f68e83d3503f04528bf88e0c9",
+    "arguments": [
+      "-J-Duser.language=en",
+      "-J-Duser.country=US",
+      "-p",
+      "-c",
+      "-classpath",
+      "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+      "com.intellij.diff.tools.simple.ThreesideTextDiffViewerEx$MyPrevNextConflictIterable"
+    ],
+    "stderr": ""
+  },
+  {
+    "output": "javap/com.intellij.diff.tools.simple.ThreesideTextDiffViewerEx$NextConflictAction.txt",
+    "output_sha256": "69cc1b581e4813d153be723ede639ea2fbc2ad7af89a728ae0980b29cb890567",
+    "source_jar": "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+    "member": "com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$NextConflictAction.class",
+    "member_sha256": "4b2711562b4a65d80362c5dcd6446ed69efe432df6e7bcd2c4cb2cb2b9fc6a01",
+    "arguments": [
+      "-J-Duser.language=en",
+      "-J-Duser.country=US",
+      "-p",
+      "-c",
+      "-classpath",
+      "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+      "com.intellij.diff.tools.simple.ThreesideTextDiffViewerEx$NextConflictAction"
+    ],
+    "stderr": ""
+  },
+  {
+    "output": "javap/com.intellij.diff.tools.simple.ThreesideTextDiffViewerEx$PrevConflictAction.txt",
+    "output_sha256": "e218f6ccdec285eaff90cd6c0899adb833264d74263ab3322fa5cdbb9bf6ec76",
+    "source_jar": "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+    "member": "com/intellij/diff/tools/simple/ThreesideTextDiffViewerEx$PrevConflictAction.class",
+    "member_sha256": "ef61b68883a6e3aa6ee938c076f1de51b56f58e1c385f83b6968cf15e9680439",
+    "arguments": [
+      "-J-Duser.language=en",
+      "-J-Duser.country=US",
+      "-p",
+      "-c",
+      "-classpath",
+      "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.1.3\\lib\\intellij.platform.diff.impl.jar",
+      "com.intellij.diff.tools.simple.ThreesideTextDiffViewerEx$PrevConflictAction"
+    ],
+    "stderr": ""
+  }
+]

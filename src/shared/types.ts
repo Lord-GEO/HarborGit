@@ -18,7 +18,7 @@ export interface Diff { text: string; binary: boolean; truncated: boolean; }
 export interface Branch { name: string; current: boolean; remote: boolean; upstream: string; subject: string; hash: string; }
 export interface Remote { name: string; fetch: string; push: string; }
 export interface GitTag { name: string; objectId: string; kind: 'annotated' | 'lightweight'; target: string; targetType: string; date: string; }
-export interface Conflict { path: string; base: string | null; ours: string | null; theirs: string | null; worktree: string; binary: boolean; truncated: boolean; }
+export interface Conflict { path: string; base: string | null; ours: string | null; theirs: string | null; worktree: string; binary: boolean; truncated: boolean; markerSize?: number; }
 export interface Activity { id: string; sessionId?: string; command: string; kind: 'start' | 'progress' | 'finish'; text: string; time: string; exitCode?: number; }
 export interface Failure { message: string; code?: number | string; command?: string; stderr?: string; stdout?: string; cancelled?: boolean; checkout?: CheckoutPrompt; }
 export interface TerminalInfo { id: string; sessionId: string; terminalKey: string; pid: number; shell: string; cwd: string; running: boolean; }

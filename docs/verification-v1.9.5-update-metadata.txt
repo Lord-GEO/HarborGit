@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "version": "1.9.5",
+  "setup": "HarborGit-1.9.5-Setup-x64.exe",
+  "bytes": 129122566,
+  "sha256": "8eac786b35debba988fd4a751b2930341dcaa539944d1558e4535884808ffb17",
+  "sha512": "nLdof8yHHdPoymmwoQjIauyhQPZ8n6KWOsUoFuAGzCLis8168QvN9mj93d5Wc7Jol2IRVY+Ue8nm5s4fjninLQ==",
+  "feed": {
+    "owner": "Lord-GEO",
+    "repo": "HarborGit",
+    "provider": "github",
+    "releaseType": "release",
+    "channel": "latest",
+    "updaterCacheDirName": "harbor-git-updater"
+  },
+  "metadata": {
+    "version": "1.9.5",
+    "files": [
+      {
+        "url": "HarborGit-1.9.5-Setup-x64.exe",
+        "sha512": "nLdof8yHHdPoymmwoQjIauyhQPZ8n6KWOsUoFuAGzCLis8168QvN9mj93d5Wc7Jol2IRVY+Ue8nm5s4fjninLQ==",
+        "size": 129122566
+      }
+    ],
+    "path": "HarborGit-1.9.5-Setup-x64.exe",
+    "sha512": "nLdof8yHHdPoymmwoQjIauyhQPZ8n6KWOsUoFuAGzCLis8168QvN9mj93d5Wc7Jol2IRVY+Ue8nm5s4fjninLQ==",
+    "releaseNotes": "# HarborGit v1.9.5\r\n\r\n- 冲突编辑器使用三栏。左侧为当前内容，中间可编辑合并结果，右侧显示传入内容。\r\n- 对应的行并排显示。插入和删除使用空白对齐，三栏纵向联动滚动。\r\n- 保留逐块取用、上下冲突跳转、撤销和共同祖先查看。\r\n",
+    "releaseDate": "2026-12-11T09:11:58.243Z"
+  },
+  "note": "Verified actual installer bytes against published metadata; no upload performed."
+}

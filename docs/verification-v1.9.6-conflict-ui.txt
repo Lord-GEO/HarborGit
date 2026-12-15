@@ -1,0 +1,12 @@
+{
+  "version": "1.9.6",
+  "status": "passed",
+  "mode": "packaged",
+  "checks": [
+    "Marker-free result in the larger layout; per-block arrows can resolve the second block first, undo, and preserve two independently chosen sides; alignment and scrolling kept",
+    "Local dev merge automatically saves three dirty configuration files and untracked WIP; merge commit excludes private WIP",
+    "Branch conflict -> merge commit -> separate WIP conflict -> manual confirmation and save; staged split explicitly checked and adjusted after restore conflict; source tip, untracked file and backups preserved; no renderer errors"
+  ],
+  "fullRegressionRun": false,
+  "fixtureRemoved": true
+}

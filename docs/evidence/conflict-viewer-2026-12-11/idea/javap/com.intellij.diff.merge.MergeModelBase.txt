@@ -1,0 +1,845 @@
+Compiled from "MergeModelBase.kt"
+public abstract class com.intellij.diff.merge.MergeModelBase<S extends com.intellij.diff.merge.MergeModelBase$State> implements com.intellij.openapi.Disposable {
+  public static final com.intellij.diff.merge.MergeModelBase$Companion Companion;
+
+  private final com.intellij.openapi.project.Project project;
+
+  private final com.intellij.openapi.editor.Document document;
+
+  private final com.intellij.openapi.command.undo.UndoManager undoManager;
+
+  private final it.unimi.dsi.fastutil.ints.IntList startLines;
+
+  private final it.unimi.dsi.fastutil.ints.IntList endLines;
+
+  private final it.unimi.dsi.fastutil.ints.IntSet changesToUpdate;
+
+  private int bulkChangeUpdateDepth;
+
+  private boolean isInsideCommand;
+
+  private boolean isDisposed;
+
+  private static final com.intellij.openapi.diagnostic.Logger LOG;
+
+  public com.intellij.diff.merge.MergeModelBase(com.intellij.openapi.project.Project, com.intellij.openapi.editor.Document);
+    Code:
+       0: aload_2
+       1: ldc           #13                 // String document
+       3: invokestatic  #19                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: invokespecial #22                 // Method java/lang/Object."<init>":()V
+      10: aload_0
+      11: aload_1
+      12: putfield      #26                 // Field project:Lcom/intellij/openapi/project/Project;
+      15: aload_0
+      16: aload_2
+      17: putfield      #29                 // Field document:Lcom/intellij/openapi/editor/Document;
+      20: aload_0
+      21: aload_0
+      22: getfield      #26                 // Field project:Lcom/intellij/openapi/project/Project;
+      25: ifnull        44
+      28: aload_0
+      29: getfield      #26                 // Field project:Lcom/intellij/openapi/project/Project;
+      32: invokestatic  #35                 // Method com/intellij/openapi/command/undo/UndoManager.getInstance:(Lcom/intellij/openapi/project/Project;)Lcom/intellij/openapi/command/undo/UndoManager;
+      35: dup
+      36: ldc           #37                 // String getInstance(...)
+      38: invokestatic  #40                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      41: goto          53
+      44: invokestatic  #44                 // Method com/intellij/openapi/command/undo/UndoManager.getGlobalInstance:()Lcom/intellij/openapi/command/undo/UndoManager;
+      47: dup
+      48: ldc           #46                 // String getGlobalInstance(...)
+      50: invokestatic  #40                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      53: putfield      #50                 // Field undoManager:Lcom/intellij/openapi/command/undo/UndoManager;
+      56: aload_0
+      57: new           #52                 // class it/unimi/dsi/fastutil/ints/IntArrayList
+      60: dup
+      61: invokespecial #53                 // Method it/unimi/dsi/fastutil/ints/IntArrayList."<init>":()V
+      64: checkcast     #55                 // class it/unimi/dsi/fastutil/ints/IntList
+      67: putfield      #59                 // Field startLines:Lit/unimi/dsi/fastutil/ints/IntList;
+      70: aload_0
+      71: new           #52                 // class it/unimi/dsi/fastutil/ints/IntArrayList
+      74: dup
+      75: invokespecial #53                 // Method it/unimi/dsi/fastutil/ints/IntArrayList."<init>":()V
+      78: checkcast     #55                 // class it/unimi/dsi/fastutil/ints/IntList
+      81: putfield      #62                 // Field endLines:Lit/unimi/dsi/fastutil/ints/IntList;
+      84: aload_0
+      85: new           #64                 // class it/unimi/dsi/fastutil/ints/IntOpenHashSet
+      88: dup
+      89: invokespecial #65                 // Method it/unimi/dsi/fastutil/ints/IntOpenHashSet."<init>":()V
+      92: checkcast     #67                 // class it/unimi/dsi/fastutil/ints/IntSet
+      95: putfield      #71                 // Field changesToUpdate:Lit/unimi/dsi/fastutil/ints/IntSet;
+      98: nop
+      99: aload_0
+     100: getfield      #29                 // Field document:Lcom/intellij/openapi/editor/Document;
+     103: new           #73                 // class com/intellij/diff/merge/MergeModelBase$DocumentListener
+     106: dup
+     107: aload_0
+     108: invokespecial #76                 // Method com/intellij/diff/merge/MergeModelBase$DocumentListener."<init>":(Lcom/intellij/diff/merge/MergeModelBase;)V
+     111: checkcast     #78                 // class com/intellij/openapi/editor/event/DocumentListener
+     114: aload_0
+     115: checkcast     #7                  // class com/intellij/openapi/Disposable
+     118: invokeinterface #84,  3           // InterfaceMethod com/intellij/openapi/editor/Document.addDocumentListener:(Lcom/intellij/openapi/editor/event/DocumentListener;Lcom/intellij/openapi/Disposable;)V
+     123: nop
+     124: return
+
+  private final int getChangesCount();
+    Code:
+       0: aload_0
+       1: getfield      #59                 // Field startLines:Lit/unimi/dsi/fastutil/ints/IntList;
+       4: invokeinterface #93,  1           // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.size:()I
+       9: ireturn
+
+  public void dispose();
+    Code:
+       0: aload_0
+       1: getfield      #99                 // Field isDisposed:Z
+       4: ifeq          8
+       7: return
+       8: aload_0
+       9: iconst_1
+      10: putfield      #99                 // Field isDisposed:Z
+      13: getstatic     #103                // Field LOG:Lcom/intellij/openapi/diagnostic/Logger;
+      16: aload_0
+      17: getfield      #107                // Field bulkChangeUpdateDepth:I
+      20: ifne          27
+      23: iconst_1
+      24: goto          28
+      27: iconst_0
+      28: invokevirtual #113                // Method com/intellij/openapi/diagnostic/Logger.assertTrue:(Z)Z
+      31: pop
+      32: aload_0
+      33: invokespecial #116                // Method clearAll:()V
+      36: return
+
+  public final int getLineStart(int);
+    Code:
+       0: aload_0
+       1: getfield      #59                 // Field startLines:Lit/unimi/dsi/fastutil/ints/IntList;
+       4: iload_1
+       5: invokeinterface #121,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.getInt:(I)I
+      10: ireturn
+
+  public final int getLineEnd(int);
+    Code:
+       0: aload_0
+       1: getfield      #62                 // Field endLines:Lit/unimi/dsi/fastutil/ints/IntList;
+       4: iload_1
+       5: invokeinterface #121,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.getInt:(I)I
+      10: ireturn
+
+  public final void setChanges(java.util.List<com.intellij.diff.util.LineRange>);
+    Code:
+       0: aload_1
+       1: ldc           #128                // String changes
+       3: invokestatic  #19                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: invokespecial #116                // Method clearAll:()V
+      10: aload_1
+      11: invokeinterface #134,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      16: astore_2
+      17: aload_2
+      18: invokeinterface #140,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      23: ifeq          67
+      26: aload_2
+      27: invokeinterface #144,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      32: checkcast     #146                // class com/intellij/diff/util/LineRange
+      35: astore_3
+      36: aload_0
+      37: getfield      #59                 // Field startLines:Lit/unimi/dsi/fastutil/ints/IntList;
+      40: aload_3
+      41: getfield      #149                // Field com/intellij/diff/util/LineRange.start:I
+      44: invokeinterface #153,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.add:(I)Z
+      49: pop
+      50: aload_0
+      51: getfield      #62                 // Field endLines:Lit/unimi/dsi/fastutil/ints/IntList;
+      54: aload_3
+      55: getfield      #156                // Field com/intellij/diff/util/LineRange.end:I
+      58: invokeinterface #153,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.add:(I)Z
+      63: pop
+      64: goto          17
+      67: return
+
+  private final void setLineStart(int, int);
+    Code:
+       0: aload_0
+       1: getfield      #59                 // Field startLines:Lit/unimi/dsi/fastutil/ints/IntList;
+       4: iload_1
+       5: iload_2
+       6: invokeinterface #165,  3          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.set:(II)I
+      11: pop
+      12: return
+
+  private final void setLineEnd(int, int);
+    Code:
+       0: aload_0
+       1: getfield      #62                 // Field endLines:Lit/unimi/dsi/fastutil/ints/IntList;
+       4: iload_1
+       5: iload_2
+       6: invokeinterface #165,  3          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.set:(II)I
+      11: pop
+      12: return
+
+  private final void clearAll();
+    Code:
+       0: aload_0
+       1: getfield      #59                 // Field startLines:Lit/unimi/dsi/fastutil/ints/IntList;
+       4: invokeinterface #170,  1          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.clear:()V
+       9: aload_0
+      10: getfield      #62                 // Field endLines:Lit/unimi/dsi/fastutil/ints/IntList;
+      13: invokeinterface #170,  1          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.clear:()V
+      18: return
+
+  public final void invalidateChange(int);
+    Code:
+       0: aload_0
+       1: getfield      #107                // Field bulkChangeUpdateDepth:I
+       4: ifle          21
+       7: aload_0
+       8: getfield      #71                 // Field changesToUpdate:Lit/unimi/dsi/fastutil/ints/IntSet;
+      11: iload_1
+      12: invokeinterface #173,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntSet.add:(I)Z
+      17: pop
+      18: goto          26
+      21: aload_0
+      22: iload_1
+      23: invokevirtual #176                // Method onChangeUpdated:(I)V
+      26: return
+
+  private final void enterBulkChangeUpdateBlock();
+    Code:
+       0: aload_0
+       1: getfield      #107                // Field bulkChangeUpdateDepth:I
+       4: istore_1
+       5: aload_0
+       6: iload_1
+       7: iconst_1
+       8: iadd
+       9: putfield      #107                // Field bulkChangeUpdateDepth:I
+      12: return
+
+  private final void exitBulkChangeUpdateBlock();
+    Code:
+       0: aload_0
+       1: getfield      #107                // Field bulkChangeUpdateDepth:I
+       4: istore_1
+       5: aload_0
+       6: iload_1
+       7: iconst_m1
+       8: iadd
+       9: putfield      #107                // Field bulkChangeUpdateDepth:I
+      12: getstatic     #103                // Field LOG:Lcom/intellij/openapi/diagnostic/Logger;
+      15: aload_0
+      16: getfield      #107                // Field bulkChangeUpdateDepth:I
+      19: iflt          26
+      22: iconst_1
+      23: goto          27
+      26: iconst_0
+      27: invokevirtual #113                // Method com/intellij/openapi/diagnostic/Logger.assertTrue:(Z)Z
+      30: pop
+      31: aload_0
+      32: getfield      #107                // Field bulkChangeUpdateDepth:I
+      35: ifne          66
+      38: aload_0
+      39: getfield      #71                 // Field changesToUpdate:Lit/unimi/dsi/fastutil/ints/IntSet;
+      42: aload_0
+      43: invokedynamic #195,  0            // InvokeDynamic #0:accept:(Lcom/intellij/diff/merge/MergeModelBase;)Ljava/util/function/IntConsumer;
+      48: invokeinterface #199,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntSet.forEach:(Ljava/util/function/IntConsumer;)V
+      53: aload_0
+      54: getfield      #71                 // Field changesToUpdate:Lit/unimi/dsi/fastutil/ints/IntSet;
+      57: invokeinterface #200,  1          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntSet.clear:()V
+      62: aload_0
+      63: invokevirtual #203                // Method onBulkUpdateFinished:()V
+      66: return
+
+  protected abstract void onChangeUpdated(int);
+
+  protected void onBulkUpdateFinished();
+    Code:
+       0: return
+
+  protected abstract S storeChangeState(int);
+
+  protected void restoreChangeState(S);
+    Code:
+       0: aload_1
+       1: ldc           #211                // String state
+       3: invokestatic  #19                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: aload_1
+       8: invokevirtual #216                // Method com/intellij/diff/merge/MergeModelBase$State.getIndex:()I
+      11: aload_1
+      12: invokevirtual #219                // Method com/intellij/diff/merge/MergeModelBase$State.getStartLine:()I
+      15: invokespecial #221                // Method setLineStart:(II)V
+      18: aload_0
+      19: aload_1
+      20: invokevirtual #216                // Method com/intellij/diff/merge/MergeModelBase$State.getIndex:()I
+      23: aload_1
+      24: invokevirtual #224                // Method com/intellij/diff/merge/MergeModelBase$State.getEndLine:()I
+      27: invokespecial #226                // Method setLineEnd:(II)V
+      30: return
+
+  protected S processDocumentChange(int, int, int, int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: invokevirtual #232                // Method getLineStart:(I)I
+       5: istore        5
+       7: aload_0
+       8: iload_1
+       9: invokevirtual #234                // Method getLineEnd:(I)I
+      12: istore        6
+      14: iload         5
+      16: iload         6
+      18: iload_2
+      19: iload_3
+      20: iload         4
+      22: invokestatic  #240                // Method com/intellij/diff/util/DiffUtil.updateRangeOnModification:(IIIII)Lcom/intellij/diff/util/DiffUtil$UpdatedLineRange;
+      25: dup
+      26: ldc           #242                // String updateRangeOnModification(...)
+      28: invokestatic  #40                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      31: astore        7
+      33: aload         7
+      35: getfield      #247                // Field com/intellij/diff/util/DiffUtil$UpdatedLineRange.damaged:Z
+      38: ifne          53
+      41: iload_3
+      42: iload         5
+      44: if_icmplt     57
+      47: iload_2
+      48: iload         6
+      50: if_icmpgt     57
+      53: iconst_1
+      54: goto          58
+      57: iconst_0
+      58: istore        8
+      60: aload         7
+      62: getfield      #247                // Field com/intellij/diff/util/DiffUtil$UpdatedLineRange.damaged:Z
+      65: ifne          80
+      68: iload_3
+      69: iload         5
+      71: if_icmple     84
+      74: iload_2
+      75: iload         6
+      77: if_icmpge     84
+      80: iconst_1
+      81: goto          85
+      84: iconst_0
+      85: istore        9
+      87: iload         9
+      89: ifeq          114
+      92: aload_0
+      93: getfield      #250                // Field isInsideCommand:Z
+      96: ifne          114
+      99: aload_0
+     100: getfield      #50                 // Field undoManager:Lcom/intellij/openapi/command/undo/UndoManager;
+     103: invokevirtual #253                // Method com/intellij/openapi/command/undo/UndoManager.isUndoOrRedoInProgress:()Z
+     106: ifne          114
+     109: aload_0
+     110: iload_1
+     111: invokevirtual #256                // Method onRangeManuallyEdit:(I)V
+     114: iload         8
+     116: ifeq          127
+     119: aload_0
+     120: iload_1
+     121: invokevirtual #258                // Method storeChangeState:(I)Lcom/intellij/diff/merge/MergeModelBase$State;
+     124: goto          128
+     127: aconst_null
+     128: astore        10
+     130: aload_0
+     131: iload_1
+     132: aload         7
+     134: getfield      #261                // Field com/intellij/diff/util/DiffUtil$UpdatedLineRange.startLine:I
+     137: invokespecial #221                // Method setLineStart:(II)V
+     140: aload_0
+     141: iload_1
+     142: aload         7
+     144: getfield      #264                // Field com/intellij/diff/util/DiffUtil$UpdatedLineRange.endLine:I
+     147: invokespecial #226                // Method setLineEnd:(II)V
+     150: aload         10
+     152: areturn
+
+  protected void onRangeManuallyEdit(int);
+    Code:
+       0: return
+
+  public final boolean executeMergeCommand(java.lang.String, java.lang.String, com.intellij.openapi.command.UndoConfirmationPolicy, boolean, it.unimi.dsi.fastutil.ints.IntList, java.lang.Runnable);
+    Code:
+       0: aload_3
+       1: ldc_w         #279                // String confirmationPolicy
+       4: invokestatic  #19                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       7: aload         6
+       9: ldc_w         #281                // String task
+      12: invokestatic  #19                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      15: aload         5
+      17: dup
+      18: ifnull        29
+      21: aload_0
+      22: swap
+      23: invokespecial #285                // Method collectAffectedChanges:(Lit/unimi/dsi/fastutil/ints/IntList;)Lit/unimi/dsi/fastutil/ints/IntList;
+      26: goto          33
+      29: pop
+      30: invokestatic  #291                // Method it/unimi/dsi/fastutil/ints/IntLists.emptyList:()Lit/unimi/dsi/fastutil/ints/IntList;
+      33: astore        7
+      35: aload_0
+      36: getfield      #26                 // Field project:Lcom/intellij/openapi/project/Project;
+      39: aload_0
+      40: getfield      #29                 // Field document:Lcom/intellij/openapi/editor/Document;
+      43: aload_1
+      44: aload_2
+      45: aload_3
+      46: iload         4
+      48: aload_0
+      49: aload         7
+      51: aload         6
+      53: invokedynamic #301,  0            // InvokeDynamic #1:run:(Lcom/intellij/diff/merge/MergeModelBase;Lit/unimi/dsi/fastutil/ints/IntList;Ljava/lang/Runnable;)Ljava/lang/Runnable;
+      58: invokestatic  #305                // Method com/intellij/diff/util/DiffUtil.executeWriteCommand:(Lcom/intellij/openapi/project/Project;Lcom/intellij/openapi/editor/Document;Ljava/lang/String;Ljava/lang/String;Lcom/intellij/openapi/command/UndoConfirmationPolicy;ZLjava/lang/Runnable;)Z
+      61: ireturn
+
+  private final void registerUndoRedo(boolean, it.unimi.dsi.fastutil.ints.IntList);
+    Code:
+       0: aconst_null
+       1: astore_3
+       2: aload_2
+       3: checkcast     #317                // class java/util/Collection
+       6: invokeinterface #320,  1          // InterfaceMethod java/util/Collection.isEmpty:()Z
+      11: ifne          18
+      14: iconst_1
+      15: goto          19
+      18: iconst_0
+      19: ifeq          55
+      22: new           #322                // class java/util/ArrayList
+      25: dup
+      26: aload_2
+      27: invokeinterface #93,  1           // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.size:()I
+      32: invokespecial #324                // Method java/util/ArrayList."<init>":(I)V
+      35: checkcast     #130                // class java/util/List
+      38: astore_3
+      39: aload_2
+      40: aload_3
+      41: aload_0
+      42: invokedynamic #332,  0            // InvokeDynamic #2:accept:(Ljava/util/List;Lcom/intellij/diff/merge/MergeModelBase;)Ljava/util/function/IntConsumer;
+      47: invokeinterface #333,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.forEach:(Ljava/util/function/IntConsumer;)V
+      52: goto          106
+      55: new           #322                // class java/util/ArrayList
+      58: dup
+      59: aload_0
+      60: invokespecial #335                // Method getChangesCount:()I
+      63: invokespecial #324                // Method java/util/ArrayList."<init>":(I)V
+      66: checkcast     #130                // class java/util/List
+      69: astore_3
+      70: iconst_0
+      71: istore        4
+      73: aload_0
+      74: invokespecial #335                // Method getChangesCount:()I
+      77: istore        5
+      79: iload         4
+      81: iload         5
+      83: if_icmpge     106
+      86: aload_3
+      87: checkcast     #322                // class java/util/ArrayList
+      90: aload_0
+      91: iload         4
+      93: invokevirtual #258                // Method storeChangeState:(I)Lcom/intellij/diff/merge/MergeModelBase$State;
+      96: invokevirtual #338                // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+      99: pop
+     100: iinc          4, 1
+     103: goto          79
+     106: aload_0
+     107: getfield      #50                 // Field undoManager:Lcom/intellij/openapi/command/undo/UndoManager;
+     110: new           #340                // class com/intellij/diff/merge/MergeModelBase$UndoableAction
+     113: dup
+     114: aload_0
+     115: aload_3
+     116: iload_1
+     117: invokespecial #343                // Method com/intellij/diff/merge/MergeModelBase$UndoableAction."<init>":(Lcom/intellij/diff/merge/MergeModelBase;Ljava/util/List;Z)V
+     120: checkcast     #345                // class com/intellij/openapi/command/undo/UndoableAction
+     123: invokevirtual #349                // Method com/intellij/openapi/command/undo/UndoManager.undoableActionPerformed:(Lcom/intellij/openapi/command/undo/UndoableAction;)V
+     126: return
+
+  public final void replaceChange(int, java.util.List<? extends java.lang.CharSequence>);
+    Code:
+       0: aload_2
+       1: ldc_w         #357                // String newContent
+       4: invokestatic  #19                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       7: getstatic     #103                // Field LOG:Lcom/intellij/openapi/diagnostic/Logger;
+      10: aload_0
+      11: getfield      #250                // Field isInsideCommand:Z
+      14: invokevirtual #113                // Method com/intellij/openapi/diagnostic/Logger.assertTrue:(Z)Z
+      17: pop
+      18: aload_0
+      19: iload_1
+      20: invokevirtual #232                // Method getLineStart:(I)I
+      23: istore_3
+      24: aload_0
+      25: iload_1
+      26: invokevirtual #234                // Method getLineEnd:(I)I
+      29: istore        4
+      31: aload_0
+      32: getfield      #29                 // Field document:Lcom/intellij/openapi/editor/Document;
+      35: iload_3
+      36: iload         4
+      38: aload_2
+      39: invokestatic  #361                // Method com/intellij/diff/util/DiffUtil.applyModification:(Lcom/intellij/openapi/editor/Document;IILjava/util/List;)V
+      42: iload_3
+      43: iload         4
+      45: if_icmpne     66
+      48: iload_3
+      49: aload_2
+      50: invokeinterface #362,  1          // InterfaceMethod java/util/List.size:()I
+      55: iadd
+      56: istore        5
+      58: aload_0
+      59: iload_1
+      60: iload_3
+      61: iload         5
+      63: invokespecial #366                // Method moveChangesAfterInsertion:(III)V
+      66: return
+
+  public final void appendChange(int, java.util.List<? extends java.lang.CharSequence>);
+    Code:
+       0: aload_2
+       1: ldc_w         #357                // String newContent
+       4: invokestatic  #19                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       7: getstatic     #103                // Field LOG:Lcom/intellij/openapi/diagnostic/Logger;
+      10: aload_0
+      11: getfield      #250                // Field isInsideCommand:Z
+      14: invokevirtual #113                // Method com/intellij/openapi/diagnostic/Logger.assertTrue:(Z)Z
+      17: pop
+      18: aload_0
+      19: iload_1
+      20: invokevirtual #232                // Method getLineStart:(I)I
+      23: istore_3
+      24: aload_0
+      25: iload_1
+      26: invokevirtual #234                // Method getLineEnd:(I)I
+      29: istore        4
+      31: aload_0
+      32: getfield      #29                 // Field document:Lcom/intellij/openapi/editor/Document;
+      35: iload         4
+      37: iload         4
+      39: aload_2
+      40: invokestatic  #361                // Method com/intellij/diff/util/DiffUtil.applyModification:(Lcom/intellij/openapi/editor/Document;IILjava/util/List;)V
+      43: iload         4
+      45: aload_2
+      46: invokeinterface #362,  1          // InterfaceMethod java/util/List.size:()I
+      51: iadd
+      52: istore        5
+      54: aload_0
+      55: iload_1
+      56: iload_3
+      57: iload         5
+      59: invokespecial #366                // Method moveChangesAfterInsertion:(III)V
+      62: return
+
+  private final void moveChangesAfterInsertion(int, int, int);
+    Code:
+       0: getstatic     #103                // Field LOG:Lcom/intellij/openapi/diagnostic/Logger;
+       3: aload_0
+       4: getfield      #250                // Field isInsideCommand:Z
+       7: invokevirtual #113                // Method com/intellij/openapi/diagnostic/Logger.assertTrue:(Z)Z
+      10: pop
+      11: aload_0
+      12: iload_1
+      13: invokevirtual #232                // Method getLineStart:(I)I
+      16: iload_2
+      17: if_icmpne     29
+      20: aload_0
+      21: iload_1
+      22: invokevirtual #234                // Method getLineEnd:(I)I
+      25: iload_3
+      26: if_icmpeq     46
+      29: aload_0
+      30: iload_1
+      31: iload_2
+      32: invokespecial #221                // Method setLineStart:(II)V
+      35: aload_0
+      36: iload_1
+      37: iload_3
+      38: invokespecial #226                // Method setLineEnd:(II)V
+      41: aload_0
+      42: iload_1
+      43: invokevirtual #372                // Method invalidateChange:(I)V
+      46: iconst_1
+      47: istore        4
+      49: iconst_0
+      50: istore        5
+      52: aload_0
+      53: invokespecial #335                // Method getChangesCount:()I
+      56: istore        6
+      58: iload         5
+      60: iload         6
+      62: if_icmpge     186
+      65: aload_0
+      66: iload         5
+      68: invokevirtual #232                // Method getLineStart:(I)I
+      71: istore        7
+      73: aload_0
+      74: iload         5
+      76: invokevirtual #234                // Method getLineEnd:(I)I
+      79: istore        8
+      81: iload         8
+      83: iload_2
+      84: if_icmplt     180
+      87: iload         7
+      89: iload_3
+      90: if_icmpgt     186
+      93: iload_1
+      94: iload         5
+      96: if_icmpne     105
+      99: iconst_0
+     100: istore        4
+     102: goto          180
+     105: iload         4
+     107: ifeq          119
+     110: iload         7
+     112: iload_2
+     113: invokestatic  #377                // Method java/lang/Math.min:(II)I
+     116: goto          120
+     119: iload_3
+     120: istore        9
+     122: iload         4
+     124: ifeq          136
+     127: iload         8
+     129: iload_2
+     130: invokestatic  #377                // Method java/lang/Math.min:(II)I
+     133: goto          142
+     136: iload         8
+     138: iload_3
+     139: invokestatic  #380                // Method java/lang/Math.max:(II)I
+     142: istore        10
+     144: iload         7
+     146: iload         9
+     148: if_icmpne     158
+     151: iload         8
+     153: iload         10
+     155: if_icmpeq     180
+     158: aload_0
+     159: iload         5
+     161: iload         9
+     163: invokespecial #221                // Method setLineStart:(II)V
+     166: aload_0
+     167: iload         5
+     169: iload         10
+     171: invokespecial #226                // Method setLineEnd:(II)V
+     174: aload_0
+     175: iload         5
+     177: invokevirtual #372                // Method invalidateChange:(I)V
+     180: iinc          5, 1
+     183: goto          58
+     186: return
+
+  private final it.unimi.dsi.fastutil.ints.IntList collectAffectedChanges(it.unimi.dsi.fastutil.ints.IntList);
+    Code:
+       0: new           #52                 // class it/unimi/dsi/fastutil/ints/IntArrayList
+       3: dup
+       4: aload_1
+       5: invokeinterface #93,  1           // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.size:()I
+      10: invokespecial #386                // Method it/unimi/dsi/fastutil/ints/IntArrayList."<init>":(I)V
+      13: checkcast     #55                 // class it/unimi/dsi/fastutil/ints/IntList
+      16: astore_2
+      17: iconst_0
+      18: istore_3
+      19: iconst_0
+      20: istore        4
+      22: iload_3
+      23: aload_1
+      24: invokeinterface #93,  1           // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.size:()I
+      29: if_icmpge     145
+      32: iload         4
+      34: aload_0
+      35: invokespecial #335                // Method getChangesCount:()I
+      38: if_icmpge     145
+      41: aload_1
+      42: iload_3
+      43: invokeinterface #121,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.getInt:(I)I
+      48: istore        5
+      50: iload         5
+      52: iload         4
+      54: if_icmpne     72
+      57: aload_2
+      58: iload         5
+      60: invokeinterface #153,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.add:(I)Z
+      65: pop
+      66: iinc          4, 1
+      69: goto          22
+      72: aload_0
+      73: iload         5
+      75: invokevirtual #232                // Method getLineStart:(I)I
+      78: istore        6
+      80: aload_0
+      81: iload         5
+      83: invokevirtual #234                // Method getLineEnd:(I)I
+      86: istore        7
+      88: aload_0
+      89: iload         4
+      91: invokevirtual #232                // Method getLineStart:(I)I
+      94: istore        8
+      96: aload_0
+      97: iload         4
+      99: invokevirtual #234                // Method getLineEnd:(I)I
+     102: istore        9
+     104: iload         9
+     106: iload         6
+     108: if_icmpge     117
+     111: iinc          4, 1
+     114: goto          22
+     117: iload         8
+     119: iload         7
+     121: if_icmple     130
+     124: iinc          3, 1
+     127: goto          22
+     130: aload_2
+     131: iload         4
+     133: invokeinterface #153,  2          // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.add:(I)Z
+     138: pop
+     139: iinc          4, 1
+     142: goto          22
+     145: getstatic     #103                // Field LOG:Lcom/intellij/openapi/diagnostic/Logger;
+     148: aload_1
+     149: invokeinterface #93,  1           // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.size:()I
+     154: aload_2
+     155: invokeinterface #93,  1           // InterfaceMethod it/unimi/dsi/fastutil/ints/IntList.size:()I
+     160: if_icmpgt     167
+     163: iconst_1
+     164: goto          168
+     167: iconst_0
+     168: invokevirtual #113                // Method com/intellij/openapi/diagnostic/Logger.assertTrue:(Z)Z
+     171: pop
+     172: aload_2
+     173: areturn
+
+  private static final void exitBulkChangeUpdateBlock$lambda$0(com.intellij.diff.merge.MergeModelBase, int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: invokevirtual #176                // Method onChangeUpdated:(I)V
+       5: return
+
+  private static final void executeMergeCommand$lambda$0(com.intellij.diff.merge.MergeModelBase, it.unimi.dsi.fastutil.ints.IntList, java.lang.Runnable);
+    Code:
+       0: getstatic     #103                // Field LOG:Lcom/intellij/openapi/diagnostic/Logger;
+       3: aload_0
+       4: getfield      #250                // Field isInsideCommand:Z
+       7: ifne          14
+      10: iconst_1
+      11: goto          15
+      14: iconst_0
+      15: invokevirtual #113                // Method com/intellij/openapi/diagnostic/Logger.assertTrue:(Z)Z
+      18: pop
+      19: aload_0
+      20: iconst_1
+      21: putfield      #250                // Field isInsideCommand:Z
+      24: aload_0
+      25: invokespecial #397                // Method enterBulkChangeUpdateBlock:()V
+      28: nop
+      29: aload_0
+      30: iconst_1
+      31: aload_1
+      32: invokestatic  #401                // Method kotlin/jvm/internal/Intrinsics.checkNotNull:(Ljava/lang/Object;)V
+      35: aload_1
+      36: invokespecial #403                // Method registerUndoRedo:(ZLit/unimi/dsi/fastutil/ints/IntList;)V
+      39: nop
+      40: aload_2
+      41: invokeinterface #407,  1          // InterfaceMethod java/lang/Runnable.run:()V
+      46: aload_0
+      47: iconst_0
+      48: aload_1
+      49: invokespecial #403                // Method registerUndoRedo:(ZLit/unimi/dsi/fastutil/ints/IntList;)V
+      52: goto          64
+      55: astore_3
+      56: aload_0
+      57: iconst_0
+      58: aload_1
+      59: invokespecial #403                // Method registerUndoRedo:(ZLit/unimi/dsi/fastutil/ints/IntList;)V
+      62: aload_3
+      63: athrow
+      64: aload_0
+      65: invokespecial #409                // Method exitBulkChangeUpdateBlock:()V
+      68: aload_0
+      69: iconst_0
+      70: putfield      #250                // Field isInsideCommand:Z
+      73: goto          88
+      76: astore_3
+      77: aload_0
+      78: invokespecial #409                // Method exitBulkChangeUpdateBlock:()V
+      81: aload_0
+      82: iconst_0
+      83: putfield      #250                // Field isInsideCommand:Z
+      86: aload_3
+      87: athrow
+      88: return
+    Exception table:
+       from    to  target type
+          39    46    55   any
+          55    56    55   any
+          28    64    76   any
+          76    77    76   any
+
+  private static final void registerUndoRedo$lambda$0(java.util.List, com.intellij.diff.merge.MergeModelBase, int);
+    Code:
+       0: aload_0
+       1: checkcast     #322                // class java/util/ArrayList
+       4: aload_1
+       5: iload_2
+       6: invokevirtual #258                // Method storeChangeState:(I)Lcom/intellij/diff/merge/MergeModelBase$State;
+       9: invokevirtual #338                // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+      12: pop
+      13: return
+
+  public static final boolean access$isDisposed$p(com.intellij.diff.merge.MergeModelBase);
+    Code:
+       0: aload_0
+       1: getfield      #99                 // Field isDisposed:Z
+       4: ireturn
+
+  public static final void access$enterBulkChangeUpdateBlock(com.intellij.diff.merge.MergeModelBase);
+    Code:
+       0: aload_0
+       1: invokespecial #397                // Method enterBulkChangeUpdateBlock:()V
+       4: return
+
+  public static final int access$getChangesCount(com.intellij.diff.merge.MergeModelBase);
+    Code:
+       0: aload_0
+       1: invokespecial #335                // Method getChangesCount:()I
+       4: ireturn
+
+  public static final boolean access$isInsideCommand$p(com.intellij.diff.merge.MergeModelBase);
+    Code:
+       0: aload_0
+       1: getfield      #250                // Field isInsideCommand:Z
+       4: ireturn
+
+  public static final com.intellij.openapi.command.undo.UndoManager access$getUndoManager$p(com.intellij.diff.merge.MergeModelBase);
+    Code:
+       0: aload_0
+       1: getfield      #50                 // Field undoManager:Lcom/intellij/openapi/command/undo/UndoManager;
+       4: areturn
+
+  public static final void access$exitBulkChangeUpdateBlock(com.intellij.diff.merge.MergeModelBase);
+    Code:
+       0: aload_0
+       1: invokespecial #409                // Method exitBulkChangeUpdateBlock:()V
+       4: return
+
+  public static final com.intellij.openapi.editor.Document access$getDocument$p(com.intellij.diff.merge.MergeModelBase);
+    Code:
+       0: aload_0
+       1: getfield      #29                 // Field document:Lcom/intellij/openapi/editor/Document;
+       4: areturn
+
+  static {};
+    Code:
+       0: new           #429                // class com/intellij/diff/merge/MergeModelBase$Companion
+       3: dup
+       4: aconst_null
+       5: invokespecial #432                // Method com/intellij/diff/merge/MergeModelBase$Companion."<init>":(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+       8: putstatic     #436                // Field Companion:Lcom/intellij/diff/merge/MergeModelBase$Companion;
+      11: ldc           #2                  // class com/intellij/diff/merge/MergeModelBase
+      13: invokestatic  #439                // Method com/intellij/openapi/diagnostic/Logger.getInstance:(Ljava/lang/Class;)Lcom/intellij/openapi/diagnostic/Logger;
+      16: dup
+      17: ldc           #37                 // String getInstance(...)
+      19: invokestatic  #40                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      22: putstatic     #103                // Field LOG:Lcom/intellij/openapi/diagnostic/Logger;
+      25: return
+}
