@@ -120,3 +120,8 @@ html:has(.panel-divider[data-resizing]) *{cursor:col-resize!important;user-selec
 :root[data-theme=light] .sidebar,:root[data-theme=light] .changes-list,:root[data-theme=light] .history-list,:root[data-theme=light] .panel-top{background:var(--surface)}
 @media(max-width:1150px){.main-shell{padding:0 10px 10px}.workspace-toolbar{padding:14px 2px 16px}.toolbar-buttons{gap:6px}.toolbar-buttons .compact{padding:8px 10px}.branch-row{padding:16px}.history-commit-actions button{padding:7px 9px}.project-strip-actions{gap:5px}.project-strip{gap:10px}}
 @media(max-height:780px){.sidebar-top{padding:18px 16px}.sidebar-bottom{padding-top:16px}.workspace-toolbar{padding-top:12px;padding-bottom:14px}.commit-box{padding:14px}.commit-box textarea{min-height:80px}.commit-detail-header{max-height:190px}.history-files{max-height:120px}.welcome{padding:24px}.recent-list{margin-top:24px}}
+
+.deleted-branches { margin-bottom: 24px; }
+.deleted-branches summary { cursor: pointer; padding: 12px 18px; font-size: var(--font-sm); }
+.deleted-commits { padding: 0 18px 16px; line-height: 1.9; overflow-wrap: anywhere; max-height: 260px; overflow: auto; }
+.deleted-commits code { margin-right: 8px; }

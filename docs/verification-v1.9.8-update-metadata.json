@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "version": "1.9.8",
+  "setup": "HarborGit-1.9.8-Setup-x64.exe",
+  "bytes": 129134320,
+  "sha256": "6619df97a774d2bdda96083fc595fa500aa821108dfcba4bc43bb2a004c9c4de",
+  "sha512": "fvYNWMt9R5/GPntWC8z3hlsMVH7P2l+U7ORukzP7pIPquH9r+D8lBHfnWlDEmF0A1h8CYiaPOgrl78Eo2YAMOA==",
+  "feed": {
+    "owner": "Lord-GEO",
+    "repo": "HarborGit",
+    "provider": "github",
+    "releaseType": "release",
+    "channel": "latest",
+    "updaterCacheDirName": "harbor-git-updater"
+  },
+  "metadata": {
+    "version": "1.9.8",
+    "files": [
+      {
+        "url": "HarborGit-1.9.8-Setup-x64.exe",
+        "sha512": "fvYNWMt9R5/GPntWC8z3hlsMVH7P2l+U7ORukzP7pIPquH9r+D8lBHfnWlDEmF0A1h8CYiaPOgrl78Eo2YAMOA==",
+        "size": 129134320
+      }
+    ],
+    "path": "HarborGit-1.9.8-Setup-x64.exe",
+    "sha512": "fvYNWMt9R5/GPntWC8z3hlsMVH7P2l+U7ORukzP7pIPquH9r+D8lBHfnWlDEmF0A1h8CYiaPOgrl78Eo2YAMOA==",
+    "releaseNotes": "# HarborGit v1.9.8\r\n\r\n- 确认删除本地分支后，HarborGit 会先备份分支。遇到未完全合并的提示会自动重试删除。\r\n- 在分支管理的「已删除分支」中查看当前 HEAD 尚未包含的提交，或恢复原分支。重启后仍可使用。\r\n- 恢复会重建本地分支及其提交，原有的上游跟踪配置需要重新设置。\r\n",
+    "releaseDate": "2026-12-15T05:11:34.702Z"
+  },
+  "note": "Verified actual installer bytes against published metadata; no upload performed."
+}

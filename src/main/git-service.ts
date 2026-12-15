@@ -4,7 +4,7 @@ import { createReadStream } from 'node:fs';
 import * as fs from 'node:fs/promises';
 import path from 'node:path';
 import { hasConflictMarkers } from '../shared/conflict-blocks';
-import type { Activity, Branch, Commit, CommitFile, Conflict, Diff, Failure, FileChange, GitTag, Remote, Repository, RepositoryOperation, RebaseSavedChanges, Requests, Responses, MergeWorkspace, MergeIntoResult, StagedSnapshot, AiSuggestion } from '../shared/types';
+import type { Activity, Branch, DeletedBranch, Commit, CommitFile, Conflict, Diff, Failure, FileChange, GitTag, Remote, Repository, RepositoryOperation, RebaseSavedChanges, Requests, Responses, MergeWorkspace, MergeIntoResult, StagedSnapshot, AiSuggestion } from '../shared/types';
 
 export class GitError extends Error {
   readonly details: Failure;
@@ -1086,6 +1086,67 @@ export class GitService {
     if (!branch) throw new GitError({ message: '分支不存在，请刷新后重试' });
     return branch;
   }
+  private async deleteBranch(name: string, expectedHash: unknown) {
+    const branch = await this.branchExists(name, true);
+    if (branch.current) throw new GitError({ message: '请先切换到其他分支' });
+    if (expectedHash !== undefined && expectedHash !== branch.hash) {
+      throw new GitError({ message: '分支提交已变化，请刷新后重新确认删除' });
+    }
+    const backup = 'refs/harborgit/deleted/' + Date.now() + '-' + randomUUID() + '/' + name;
+    await this.git(['update-ref', '--stdin'], {
+      input: 'verify refs/heads/' + name + ' ' + branch.hash + '\ncreate ' + backup + ' ' + branch.hash + '\n',
+    });
+    try {
+      try {
+        await this.git(['branch', '-d', '--', name]);
+      } catch (error) {
+        // Only the confirmed UI request may retry Git's specific unmerged-branch refusal.
+        if (!expectedHash || !(error instanceof GitError) || error.details.cancelled ||
+            error.details.code !== 1 || !error.details.stderr?.split('\n').some(line =>
+              line === "error: the branch '" + name + "' is not fully merged" ||
+              line === "error: The branch '" + name + "' is not fully merged.")) throw error;
+        const latest = await this.branchExists(name, true);
+        if (latest.current || latest.hash !== branch.hash) throw new GitError({ message: '分支已变化，请刷新后重试' });
+        await this.git(['branch', '-D', '--', name]);
+      }
+    } catch (error) {
+      // Keep the recovery ref if Git may already have removed the branch.
+      const remaining = await this.branchExists(name, true).catch(() => undefined);
+      if (remaining?.hash === branch.hash) await this.git(['update-ref', '-d', backup, branch.hash]).catch(() => undefined);
+      throw error;
+    }
+    return this.snapshot();
+  }
+
+  private async deletedBranches(): Promise<DeletedBranch[]> {
+    const result = await this.git(['for-each-ref', '--sort=-refname', '--format=%(refname)%00%(objectname)%00%(subject)', 'refs/harborgit/deleted/']);
+    const records: DeletedBranch[] = [];
+    for (const line of result.stdout.split('\n')) {
+      const [reference, oid, subject] = line.split('\0');
+      const match = /^refs\/harborgit\/deleted\/(\d{13})-[a-f0-9-]{36}\/(.+)$/.exec(reference);
+      if (match && oid) records.push({ ref: reference, hash: oid, name: match[2], time: Number(match[1]), subject });
+    }
+    return records;
+  }
+
+  private async deletedBranch(reference: unknown) {
+    const record = (await this.deletedBranches()).find(item => item.ref === reference);
+    if (!record) throw new GitError({ message: '找不到分支备份，请刷新后重试' });
+    return record;
+  }
+
+  private async restoreBranch(reference: unknown, expectedHash: unknown) {
+    const record = await this.deletedBranch(reference);
+    if (record.hash !== expectedHash) throw new GitError({ message: '备份已变化，请刷新后重试' });
+    const name = ref(record.name);
+    if ((await this.branches()).some(branch => !branch.remote && branch.name === name)) {
+      throw new GitError({ message: '本地已有同名分支，请先重命名现有分支' });
+    }
+    await this.git(['branch', '--no-track', '--', name, record.hash]);
+    await this.git(['update-ref', '-d', record.ref, record.hash]);
+    return this.snapshot();
+  }
+
   private async branches(): Promise<Branch[]> {
     const out = (await this.git(['for-each-ref', '--format=%(refname)%00%(HEAD)%00%(upstream:short)%00%(subject)%00%(objectname)', 'refs/heads/', 'refs/remotes/'])).stdout;
     return out.split('\n').filter(Boolean).map(line => {
@@ -1143,12 +1204,12 @@ export class GitService {
     return this.snapshot();
   }
   private async parents(id: string) { return (await this.git(['rev-list', '--parents', '-n', '1', id])).stdout.trim().split(' ').slice(1); }
-  private async history(skip = 0, limit = 100, scope: 'current' | 'all' = 'current'): Promise<Commit[]> {
+  private async history(skip = 0, limit = 100, scope: 'current' | 'all' = 'current', deletedTip?: string): Promise<Commit[]> {
     if (!Number.isInteger(skip) || skip < 0 || !Number.isInteger(limit) || limit < 1 || limit > 300) throw new GitError({ message: '历史分页参数无效' });
     if (!['current', 'all'].includes(scope)) throw new GitError({ message: '历史范围无效' });
     const hasHead = await this.hasHead();
-    if (!hasHead && (scope === 'current' || !(await this.git(['for-each-ref', '--count=1', '--format=%(objectname)'])).stdout.trim())) return [];
-    const revisions = scope === 'all' ? ['--branches', '--remotes', '--tags', ...(hasHead ? ['HEAD'] : [])] : ['HEAD'];
+    if (!deletedTip && !hasHead && (scope === 'current' || !(await this.git(['for-each-ref', '--count=1', '--format=%(objectname)'])).stdout.trim())) return [];
+    const revisions = deletedTip ? [deletedTip, ...(hasHead ? ['^HEAD'] : [])] : scope === 'all' ? ['--branches', '--remotes', '--tags', ...(hasHead ? ['HEAD'] : [])] : ['HEAD'];
     const r = await this.git(['log', '-z', '--topo-order', '--decorate=full', `--skip=${skip}`, `--max-count=${limit}`, '--date=iso-strict', '--format=%H%x00%h%x00%P%x00%an%x00%ae%x00%aI%x00%s%x00%b%x00%D', ...revisions, '--']);
     if (r.truncated) throw new GitError({ message: '历史内容过大，请减小每页提交数量' });
     const fields = r.stdout.split('\0'), commits: Commit[] = [];
@@ -1289,7 +1350,7 @@ export class GitService {
     const p = payload as Record<string, unknown>;
     if (this.root && operation !== 'open' && operation !== 'clone') {
       const active = await this.operationState();
-      const permitted = new Set<keyof Requests>(['refresh', 'diff', 'history', 'commitFiles', 'branches', 'tags', 'remotes', 'stagedSnapshot', 'stagedTree', 'generateCommit', 'stage', 'unstage', 'resolve', 'conflict', 'identity', 'rebaseAction', 'revertAction']);
+      const permitted = new Set<keyof Requests>(['refresh', 'diff', 'history', 'commitFiles', 'branches', 'deletedBranches', 'deletedCommits', 'tags', 'remotes', 'stagedSnapshot', 'stagedTree', 'generateCommit', 'stage', 'unstage', 'resolve', 'conflict', 'identity', 'rebaseAction', 'revertAction']);
       if ((active.operation || active.unsupported) && !permitted.has(operation)) throw new GitError({ message: `当前正在进行${active.operation?.kind === 'rebase' ? '变基，请使用变基的继续、跳过或中止' : active.operation?.kind === 'revert' ? '撤销提交，请使用撤销提交的继续或中止' : `${active.unsupported}，请先在外部 Git 工具中完成或中止`}操作` });
       const saved = await this.savedRebaseRecord(active);
       const recoveryPermitted = new Set<keyof Requests>([...permitted, 'rebaseSavedAction']);
@@ -1346,7 +1407,13 @@ export class GitService {
         await this.git(['switch', '-c', name, ...(p.startPoint ? [ref(p.startPoint)] : [])]); return this.snapshot();
       }
       case 'checkout': return this.checkoutBranch(p);
-      case 'deleteBranch': { const name = ref(p.name); await this.branchExists(name, true); await this.git(['branch', '-d', '--', name]); return this.snapshot(); }
+      case 'deleteBranch': return this.deleteBranch(ref(p.name), p.expectedHash);
+      case 'deletedBranches': return this.deletedBranches();
+      case 'restoreBranch': return this.restoreBranch(p.ref, p.expectedHash);
+      case 'deletedCommits': {
+        const record = await this.deletedBranch(p.ref);
+        return this.history(Number(p.skip), 50, 'current', record.hash);
+      }
       case 'remotes': return this.remotes();
       case 'saveRemote': {
         const name = ref(p.name, '远程名称'), url = remoteUrl(p.url), pushUrl = p.pushUrl ? remoteUrl(p.pushUrl) : '';

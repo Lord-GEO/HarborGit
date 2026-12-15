@@ -15,6 +15,7 @@ export interface AiSettingsInput { baseUrl: string; model: string; protocol: 're
 export interface AiSettings extends Omit<AiSettingsInput, 'apiKey' | 'clearApiKey'> { hasApiKey: boolean; keyStorage: 'encrypted' | 'memory' | 'none'; }
 export interface CommitFile { path: string; oldPath?: string; status: string; }
 export interface Diff { text: string; binary: boolean; truncated: boolean; }
+export interface DeletedBranch { ref: string; name: string; hash: string; time: number; subject: string; }
 export interface Branch { name: string; current: boolean; remote: boolean; upstream: string; subject: string; hash: string; }
 export interface Remote { name: string; fetch: string; push: string; }
 export interface GitTag { name: string; objectId: string; kind: 'annotated' | 'lightweight'; target: string; targetType: string; date: string; }
@@ -38,7 +39,10 @@ export interface Requests {
   diff: { path: string; area: Area; commit?: string; oldPath?: string }; stage: { paths: string[] }; unstage: { paths: string[] }; commit: { message: string };
   history: { skip?: number; limit?: number; scope?: 'all' | 'current' }; commitFiles: { hash: string }; branches: Record<string, never>;
   stagedSnapshot: Record<string, never>; stagedTree: Record<string, never>; generateCommit: Record<string, never>;
-  createBranch: { name: string; startPoint?: string }; checkout: { name: string; smart?: boolean; expectedHead?: string; expectedBranch?: string; expectedTargetHead?: string }; deleteBranch: { name: string };
+  createBranch: { name: string; startPoint?: string }; checkout: { name: string; smart?: boolean; expectedHead?: string; expectedBranch?: string; expectedTargetHead?: string }; deleteBranch: { name: string; expectedHash?: string };
+  deletedBranches: Record<string, never>;
+  deletedCommits: { ref: string; skip: number };
+  restoreBranch: { ref: string; expectedHash: string };
   tags: Record<string, never>;
   createTag: { name: string; targetCommit: string; kind: 'annotated' | 'lightweight'; message?: string };
   pushTag: { name: string; remote: string; expectedObjectId: string };
@@ -57,6 +61,7 @@ export interface Requests {
 export interface Responses {
   open: Repository; clone: Repository; refresh: Repository; diff: Diff; stage: Repository; unstage: Repository; commit: Repository;
   history: Commit[]; commitFiles: CommitFile[]; branches: Branch[]; createBranch: Repository; checkout: Repository; deleteBranch: Repository;
+  deletedBranches: DeletedBranch[]; deletedCommits: Commit[]; restoreBranch: Repository;
   stagedSnapshot: StagedSnapshot; stagedTree: string; generateCommit: AiSuggestion;
   tags: GitTag[]; createTag: Repository; pushTag: Repository;
   remotes: Remote[]; remote: Repository; merge: Repository; mergeInto: MergeIntoResult; finishMergeWorkspace: { sourceRoot: string }; conflict: Conflict; resolve: Repository; abortMerge: Repository; identity: Repository;

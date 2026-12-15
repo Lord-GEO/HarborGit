@@ -1,6 +1,6 @@
 {
   "name": "harbor-git",
-  "version": "1.9.7",
+  "version": "1.9.8",
   "description": "An independent desktop Git workspace client",
   "author": "HarborGit contributors",
   "license": "MIT",

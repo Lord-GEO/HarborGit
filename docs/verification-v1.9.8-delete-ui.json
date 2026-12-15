@@ -1,0 +1,10 @@
+{
+  "version": "1.9.8",
+  "status": "passed",
+  "mode": "packaged",
+  "checks": [
+    "Unmerged local branch deleted via confirmation, inspected and restored in the packaged app. Verified exact tip, current HEAD and staged content."
+  ],
+  "fullRegressionRun": false,
+  "fixtureRemoved": true
+}
